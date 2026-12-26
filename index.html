@@ -631,7 +631,7 @@ body.ui-hidden .restore-ui-btn:hover {
 
   <div class="intro-caption" id="intro-caption" aria-live="polite">
     <h1 class="intro-title">Сакура у воды</h1>
-    <p class="intro-line">Коснитесь экрана, чтобы вызвать волну лепестков.</p>
+    <p class="intro-line">Ведите, зажмите или коснитесь воды.</p>
   </div>
 
   <aside class="settings-drawer" id="settings-drawer" aria-hidden="true" aria-label="Настройки сцены">
@@ -685,9 +685,9 @@ body.ui-hidden .restore-ui-btn:hover {
           <div class="slider-row">
             <div class="slider-head">
               <label for="density-slider">Детализация</label>
-              <output id="density-value" for="density-slider">120%</output>
+              <output id="density-value" for="density-slider">130%</output>
             </div>
-            <input id="density-slider" type="range" min="60" max="160" step="5" value="120">
+            <input id="density-slider" type="range" min="60" max="160" step="5" value="130">
           </div>
 
           <div class="slider-row">
@@ -749,145 +749,75 @@ body.ui-hidden .restore-ui-btn:hover {
 
 <script>
 /* === js/palettes.js === */
-/* Restrained, photographic dark palettes for micro-ASCII sakura */
+/* Restrained photographic dark palettes for Sakura v4 (4x micro-ASCII detail) */
 (function () {
-  window.SakuraV2 = window.SakuraV2 || {};
+  window.SakuraV4 = window.SakuraV4 || {};
 
   const PALETTES = {
     ink: {
-      id: 'ink',
-      name: 'Ночная тушь',
-      swatch: ['#050506', '#c8728a', '#f2e8eb'],
-      uiBg: 'rgba(10, 10, 12, 0.88)',
-      uiBorder: 'rgba(255, 255, 255, 0.12)',
-      uiText: '#eae9e4',
-      uiMuted: 'rgba(234, 233, 228, 0.56)',
-      uiAccent: '#eae9e4',
-      uiAccentText: '#0a0a0c',
-      skyTop: [0.008, 0.008, 0.011],
-      skyHorizon: [0.022, 0.018, 0.024],
-      waterDeep: [0.005, 0.005, 0.008],
-      barkDark: [0.14, 0.11, 0.11],
-      barkLit: [0.52, 0.43, 0.42],
-      blossomCore: [1.00, 0.94, 0.92],
-      blossomDeep: [0.62, 0.24, 0.34],
-      blossomMid: [0.84, 0.56, 0.64],
-      blossomEdge: [0.97, 0.90, 0.92],
-      stamen: [0.96, 0.78, 0.42],
-      moon: [0.96, 0.94, 0.89],
-      moonRim: [0.76, 0.74, 0.72],
-      lanternCore: [1.00, 0.92, 0.70],
-      lanternGlow: [0.96, 0.60, 0.28],
-      mist: [0.34, 0.30, 0.34],
-      star: [0.94, 0.93, 0.90]
+      id: 'ink', name: 'Ночная тушь', swatch: ['#040406', '#c86a88', '#f5eaeD'],
+      uiBg: 'rgba(9, 9, 11, 0.90)', uiBorder: 'rgba(255, 255, 255, 0.12)',
+      uiText: '#ecebe6', uiMuted: 'rgba(236, 235, 230, 0.56)', uiAccent: '#ecebe6', uiAccentText: '#09090b',
+      skyTop: [0.006, 0.006, 0.010], skyHorizon: [0.024, 0.018, 0.026], waterDeep: [0.004, 0.004, 0.007],
+      barkDark: [0.13, 0.09, 0.10], barkLit: [0.56, 0.44, 0.44],
+      blossomCore: [1.00, 0.96, 0.94], blossomDeep: [0.68, 0.22, 0.36],
+      blossomMid: [0.90, 0.56, 0.68], blossomEdge: [0.99, 0.91, 0.94],
+      stamen: [1.00, 0.80, 0.40], moon: [0.97, 0.95, 0.90], moonRim: [0.76, 0.72, 0.74],
+      lanternCore: [1.00, 0.93, 0.68], lanternGlow: [0.98, 0.58, 0.24],
+      mist: [0.36, 0.30, 0.36], star: [0.95, 0.94, 0.90],
+      koiA: [0.98, 0.64, 0.28], koiB: [0.96, 0.94, 0.90], stone: [0.34, 0.32, 0.34]
     },
     gold: {
-      id: 'gold',
-      name: 'Тёплое золото',
-      swatch: ['#050504', '#be8b42', '#f4e4bd'],
-      uiBg: 'rgba(11, 10, 8, 0.88)',
-      uiBorder: 'rgba(244, 228, 189, 0.14)',
-      uiText: '#efeadd',
-      uiMuted: 'rgba(239, 234, 221, 0.56)',
-      uiAccent: '#e2c284',
-      uiAccentText: '#0b0a08',
-      skyTop: [0.009, 0.008, 0.006],
-      skyHorizon: [0.026, 0.020, 0.012],
-      waterDeep: [0.005, 0.004, 0.003],
-      barkDark: [0.16, 0.12, 0.08],
-      barkLit: [0.54, 0.40, 0.26],
-      blossomCore: [1.00, 0.95, 0.82],
-      blossomDeep: [0.58, 0.36, 0.14],
-      blossomMid: [0.84, 0.64, 0.32],
-      blossomEdge: [0.98, 0.90, 0.68],
-      stamen: [1.00, 0.88, 0.50],
-      moon: [0.98, 0.93, 0.80],
-      moonRim: [0.80, 0.68, 0.44],
-      lanternCore: [1.00, 0.94, 0.74],
-      lanternGlow: [0.98, 0.64, 0.26],
-      mist: [0.36, 0.28, 0.18],
-      star: [0.96, 0.92, 0.80]
+      id: 'gold', name: 'Тёплое золото', swatch: ['#050403', '#c6903e', '#f8e6be'],
+      uiBg: 'rgba(11, 9, 7, 0.90)', uiBorder: 'rgba(248, 230, 190, 0.14)',
+      uiText: '#f2ece0', uiMuted: 'rgba(242, 236, 224, 0.56)', uiAccent: '#e6c484', uiAccentText: '#0b0907',
+      skyTop: [0.008, 0.007, 0.005], skyHorizon: [0.028, 0.021, 0.012], waterDeep: [0.005, 0.004, 0.003],
+      barkDark: [0.16, 0.11, 0.07], barkLit: [0.58, 0.42, 0.26],
+      blossomCore: [1.00, 0.96, 0.82], blossomDeep: [0.64, 0.38, 0.14],
+      blossomMid: [0.90, 0.66, 0.32], blossomEdge: [1.00, 0.92, 0.68],
+      stamen: [1.00, 0.90, 0.50], moon: [0.99, 0.94, 0.80], moonRim: [0.82, 0.68, 0.42],
+      lanternCore: [1.00, 0.95, 0.72], lanternGlow: [1.00, 0.64, 0.24],
+      mist: [0.40, 0.30, 0.18], star: [0.98, 0.93, 0.80],
+      koiA: [1.00, 0.68, 0.24], koiB: [0.98, 0.94, 0.84], stone: [0.38, 0.32, 0.26]
     },
     moon: {
-      id: 'moon',
-      name: 'Лунный мел',
-      swatch: ['#040609', '#6e8db2', '#e4ecf5'],
-      uiBg: 'rgba(8, 10, 14, 0.88)',
-      uiBorder: 'rgba(220, 232, 246, 0.13)',
-      uiText: '#e6edf4',
-      uiMuted: 'rgba(230, 237, 244, 0.56)',
-      uiAccent: '#c4d6ea',
-      uiAccentText: '#080a0e',
-      skyTop: [0.006, 0.009, 0.016],
-      skyHorizon: [0.018, 0.028, 0.046],
-      waterDeep: [0.004, 0.006, 0.011],
-      barkDark: [0.10, 0.12, 0.16],
-      barkLit: [0.38, 0.46, 0.58],
-      blossomCore: [0.95, 0.97, 1.00],
-      blossomDeep: [0.28, 0.42, 0.62],
-      blossomMid: [0.58, 0.72, 0.88],
-      blossomEdge: [0.90, 0.94, 0.98],
-      stamen: [0.98, 0.88, 0.62],
-      moon: [0.94, 0.96, 1.00],
-      moonRim: [0.64, 0.74, 0.88],
-      lanternCore: [1.00, 0.92, 0.74],
-      lanternGlow: [0.88, 0.76, 0.54],
-      mist: [0.24, 0.32, 0.44],
-      star: [0.90, 0.94, 0.98]
+      id: 'moon', name: 'Лунный мел', swatch: ['#03060a', '#688cb8', '#e6eff8'],
+      uiBg: 'rgba(7, 10, 14, 0.90)', uiBorder: 'rgba(220, 234, 248, 0.13)',
+      uiText: '#e8eff6', uiMuted: 'rgba(232, 239, 246, 0.56)', uiAccent: '#c4d8ee', uiAccentText: '#070a0e',
+      skyTop: [0.005, 0.009, 0.017], skyHorizon: [0.018, 0.030, 0.052], waterDeep: [0.003, 0.006, 0.012],
+      barkDark: [0.09, 0.12, 0.17], barkLit: [0.40, 0.50, 0.64],
+      blossomCore: [0.96, 0.98, 1.00], blossomDeep: [0.28, 0.44, 0.68],
+      blossomMid: [0.60, 0.76, 0.94], blossomEdge: [0.92, 0.96, 1.00],
+      stamen: [0.98, 0.88, 0.62], moon: [0.96, 0.98, 1.00], moonRim: [0.64, 0.76, 0.90],
+      lanternCore: [1.00, 0.92, 0.72], lanternGlow: [0.92, 0.76, 0.50],
+      mist: [0.24, 0.34, 0.48], star: [0.90, 0.95, 1.00],
+      koiA: [0.94, 0.80, 0.56], koiB: [0.94, 0.97, 1.00], stone: [0.28, 0.32, 0.38]
     },
     ember: {
-      id: 'ember',
-      name: 'Угли заката',
-      swatch: ['#070404', '#b85642', '#f2d3be'],
-      uiBg: 'rgba(13, 9, 8, 0.88)',
-      uiBorder: 'rgba(242, 210, 190, 0.14)',
-      uiText: '#f1e7e0',
-      uiMuted: 'rgba(241, 231, 224, 0.56)',
-      uiAccent: '#e2a484',
-      uiAccentText: '#0d0908',
-      skyTop: [0.012, 0.007, 0.008],
-      skyHorizon: [0.042, 0.018, 0.016],
-      waterDeep: [0.006, 0.004, 0.004],
-      barkDark: [0.16, 0.09, 0.08],
-      barkLit: [0.54, 0.32, 0.26],
-      blossomCore: [1.00, 0.92, 0.82],
-      blossomDeep: [0.64, 0.22, 0.18],
-      blossomMid: [0.86, 0.48, 0.36],
-      blossomEdge: [0.98, 0.84, 0.70],
-      stamen: [1.00, 0.84, 0.48],
-      moon: [0.98, 0.88, 0.72],
-      moonRim: [0.84, 0.56, 0.40],
-      lanternCore: [1.00, 0.94, 0.72],
-      lanternGlow: [0.98, 0.58, 0.22],
-      mist: [0.38, 0.22, 0.20],
-      star: [0.96, 0.90, 0.82]
+      id: 'ember', name: 'Угли заката', swatch: ['#060304', '#be563f', '#f4d4be'],
+      uiBg: 'rgba(13, 8, 7, 0.90)', uiBorder: 'rgba(244, 212, 190, 0.14)',
+      uiText: '#f2e8e0', uiMuted: 'rgba(242, 232, 224, 0.56)', uiAccent: '#e6a686', uiAccentText: '#0d0807',
+      skyTop: [0.011, 0.006, 0.008], skyHorizon: [0.046, 0.019, 0.016], waterDeep: [0.005, 0.003, 0.004],
+      barkDark: [0.16, 0.09, 0.08], barkLit: [0.58, 0.34, 0.26],
+      blossomCore: [1.00, 0.93, 0.82], blossomDeep: [0.68, 0.22, 0.18],
+      blossomMid: [0.92, 0.50, 0.36], blossomEdge: [0.99, 0.85, 0.70],
+      stamen: [1.00, 0.86, 0.46], moon: [0.99, 0.90, 0.72], moonRim: [0.86, 0.56, 0.38],
+      lanternCore: [1.00, 0.95, 0.70], lanternGlow: [1.00, 0.56, 0.20],
+      mist: [0.42, 0.22, 0.20], star: [0.97, 0.90, 0.82],
+      koiA: [1.00, 0.58, 0.26], koiB: [0.98, 0.92, 0.86], stone: [0.36, 0.28, 0.26]
     },
     silver: {
-      id: 'silver',
-      name: 'Серебро',
-      swatch: ['#040404', '#86868a', '#f0f0ec'],
-      uiBg: 'rgba(10, 10, 10, 0.88)',
-      uiBorder: 'rgba(255, 255, 255, 0.12)',
-      uiText: '#ededeb',
-      uiMuted: 'rgba(237, 237, 235, 0.54)',
-      uiAccent: '#ededeb',
-      uiAccentText: '#0a0a0a',
-      skyTop: [0.007, 0.007, 0.008],
-      skyHorizon: [0.022, 0.022, 0.025],
-      waterDeep: [0.004, 0.004, 0.005],
-      barkDark: [0.12, 0.12, 0.13],
-      barkLit: [0.44, 0.44, 0.46],
-      blossomCore: [1.00, 1.00, 0.98],
-      blossomDeep: [0.42, 0.42, 0.45],
-      blossomMid: [0.72, 0.72, 0.75],
-      blossomEdge: [0.96, 0.96, 0.94],
-      stamen: [0.98, 0.98, 0.92],
-      moon: [0.96, 0.96, 0.94],
-      moonRim: [0.68, 0.68, 0.72],
-      lanternCore: [1.00, 1.00, 0.96],
-      lanternGlow: [0.80, 0.80, 0.84],
-      mist: [0.28, 0.28, 0.31],
-      star: [0.94, 0.94, 0.92]
+      id: 'silver', name: 'Серебро', swatch: ['#040404', '#8a8a8f', '#f4f4f0'],
+      uiBg: 'rgba(10, 10, 10, 0.90)', uiBorder: 'rgba(255, 255, 255, 0.12)',
+      uiText: '#f0f0ed', uiMuted: 'rgba(240, 240, 237, 0.54)', uiAccent: '#f0f0ed', uiAccentText: '#0a0a0a',
+      skyTop: [0.006, 0.006, 0.008], skyHorizon: [0.022, 0.022, 0.026], waterDeep: [0.004, 0.004, 0.005],
+      barkDark: [0.11, 0.11, 0.13], barkLit: [0.48, 0.48, 0.52],
+      blossomCore: [1.00, 1.00, 0.98], blossomDeep: [0.42, 0.42, 0.46],
+      blossomMid: [0.76, 0.76, 0.80], blossomEdge: [0.98, 0.98, 0.96],
+      stamen: [0.98, 0.98, 0.92], moon: [0.98, 0.98, 0.96], moonRim: [0.68, 0.68, 0.74],
+      lanternCore: [1.00, 1.00, 0.96], lanternGlow: [0.84, 0.84, 0.88],
+      mist: [0.30, 0.30, 0.34], star: [0.95, 0.95, 0.93],
+      koiA: [0.90, 0.90, 0.92], koiB: [0.64, 0.64, 0.68], stone: [0.32, 0.32, 0.34]
     }
   };
 
@@ -904,41 +834,31 @@ body.ui-hidden .restore-ui-btn:hover {
     if (mt) mt.setAttribute('content', p.swatch[0]);
   }
 
-  window.SakuraV2.Palettes = {
-    MAP: PALETTES,
-    ORDER: ['ink', 'gold', 'moon', 'ember', 'silver'],
-    applyCSS
-  };
+  window.SakuraV4.Palettes = { MAP: PALETTES, ORDER: ['ink', 'gold', 'moon', 'ember', 'silver'], applyCSS };
 })();
 
 
-/* === js/sakura_mesh.js === */
-/* Hyper-detailed procedural 3D sakura world geometry builder for WebGL1 */
+/* === js/sakura_world.js === */
+/* Hyper-detailed multi-batch 3D Sakura World builder — Part 1: helpers & environment/skeleton */
 (function () {
-  window.SakuraV2 = window.SakuraV2 || {};
+  window.SakuraV4 = window.SakuraV4 || {};
 
   function rngCreate(seed) {
     let s = seed >>> 0;
-    return function () {
+    return () => {
       s += 0x6d2b79f5;
       let t = Math.imul(s ^ (s >>> 15), 1 | s);
       t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-
-  function vSub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
-  function vAdd(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
-  function vScale(a, s) { return [a[0] * s, a[1] * s, a[2] * s]; }
-  function vCross(a, b) {
-    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  }
-  function vNorm(a) {
-    const l = Math.hypot(a[0], a[1], a[2]) || 1;
-    return [a[0] / l, a[1] / l, a[2] / l];
-  }
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  const vAdd = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const vSub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const vScale = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+  const vCross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const vNorm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 
   function quadPos(p0, p1, p2, t) {
     const i = 1 - t;
@@ -957,26 +877,31 @@ body.ui-hidden .restore-ui-btn:hover {
     ]);
   }
 
-  function makeBuilder() {
-    const data = [];
-    const idx = [];
-    let count = 0;
+  // Auto-splits into WebGL1-safe Uint16 batches (< 62k verts each!) — zero extension dependencies!
+  function createMultiBuilder() {
+    const batches = [];
+    let cur = null;
 
-    function pushV(pos, norm, u, v, mat, reveal, sway, phase) {
-      data.push(
-        pos[0], pos[1], pos[2],
-        norm[0], norm[1], norm[2],
-        u, v,
-        mat, reveal, sway, phase
-      );
-      return count++;
+    function newBatch() {
+      cur = { data: [], idx: [], count: 0 };
+      batches.push(cur);
     }
+    newBatch();
 
-    function pushTri(a, b, c) { idx.push(a, b, c); }
+    function reserve(vertsNeeded) {
+      if (cur.count + vertsNeeded > 62000) newBatch();
+    }
+    function pushV(pos, norm, u, v, mat, reveal, sway, phase) {
+      cur.data.push(pos[0], pos[1], pos[2], norm[0], norm[1], norm[2], u, v, mat, reveal, sway, phase);
+      return cur.count++;
+    }
+    function pushTri(a, b, c) { cur.idx.push(a, b, c); }
 
-    function addTube(p0, p1, p2, r0, r1, segs, sides, mat, rev0, rev1, swayMax, phase) {
+    function addTube(p0, p1, p2, r0, r1, segs, sides, mat, rev0, rev1, swayMax, phase, gnarlAmp) {
+      reserve((segs + 1) * (sides + 1));
       const rings = [];
       let prevUp = [0, 0, 1];
+      const gAmp = gnarlAmp === undefined ? (mat === 0 ? 0.16 : 0) : gnarlAmp;
       for (let i = 0; i <= segs; i++) {
         const t = i / segs;
         const p = quadPos(p0, p1, p2, t);
@@ -985,117 +910,55 @@ body.ui-hidden .restore-ui-btn:hover {
         const side = vNorm(vCross(tan, prevUp));
         const up = vNorm(vCross(side, tan));
         prevUp = up;
-        const r = lerp(r0, r1, Math.pow(t, 0.85));
-        const twist = t * 1.4;
+        const r = lerp(r0, r1, Math.pow(t, 0.84));
+        const twist = t * 1.6;
         const ring = [];
         for (let j = 0; j <= sides; j++) {
           const ang = (j / sides) * Math.PI * 2 + twist;
           const ca = Math.cos(ang), sa = Math.sin(ang);
-          const gnarl = mat === 0 ? 1 + 0.14 * Math.sin(ang * 3 + t * 9 + phase) : 1;
+          const gnarl = 1 + gAmp * Math.sin(ang * 3 + t * 11 + phase) + gAmp * 0.45 * Math.cos(ang * 5 - t * 7);
           const n = vNorm(vAdd(vScale(side, ca), vScale(up, sa)));
-          const vp = vAdd(p, vScale(n, r * gnarl));
-          ring.push(pushV(vp, n, j / sides, t, mat, lerp(rev0, rev1, t), swayMax * t, phase));
+          ring.push(pushV(vAdd(p, vScale(n, r * gnarl)), n, j / sides, t, mat, lerp(rev0, rev1, t), swayMax * t, phase));
         }
         rings.push(ring);
       }
       for (let i = 0; i < segs; i++) {
         for (let j = 0; j < sides; j++) {
-          const a = rings[i][j], b = rings[i][j + 1];
-          const c = rings[i + 1][j], d = rings[i + 1][j + 1];
-          pushTri(a, c, b);
-          pushTri(b, c, d);
+          const a = rings[i][j], b = rings[i][j + 1], c = rings[i + 1][j], d = rings[i + 1][j + 1];
+          pushTri(a, c, b); pushTri(b, c, d);
         }
       }
     }
 
-    // Sculpted 3D 5-petal notched sakura flower with glowing veins & stamens
-    function addFlower(center, forward, scale, mat, reveal, sway, phase, hiRes) {
-      const f = vNorm(forward);
-      const ref = Math.abs(f[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
-      const right = vNorm(vCross(ref, f));
-      const up = vNorm(vCross(f, right));
-      const uSegs = hiRes ? 8 : 5;
-      const vSegs = hiRes ? 5 : 3;
-
-      for (let p = 0; p < 5; p++) {
-        const ang = (p / 5) * Math.PI * 2 + phase * 0.7;
-        const ca = Math.cos(ang), sa = Math.sin(ang);
-        const dir = vNorm(vAdd(vScale(right, ca), vScale(up, sa)));
-        const lat = vNorm(vCross(f, dir));
-        const grid = [];
-        for (let iu = 0; iu <= uSegs; iu++) {
-          const u = iu / uSegs;
-          const notch = u > 0.74 ? 1 - Math.pow((u - 0.74) / 0.26, 2) * 0.34 : 1;
-          const width = Math.sin(Math.pow(u, 0.72) * Math.PI * 0.94) * scale * 0.56;
-          const row = [];
-          for (let iv = 0; iv <= vSegs; iv++) {
-            const v = (iv / vSegs) * 2 - 1;
-            const heartCut = u > 0.8 ? (1 - Math.min(1, Math.abs(v) * 2.1)) * (u - 0.8) * 0.9 : 0;
-            const r = (u - heartCut) * scale * notch;
-            const cup = Math.sin(u * Math.PI * 0.72) * 0.32 * scale - u * u * 0.14 * scale;
-            const curl = (1 - v * v) * -0.07 * scale * u + Math.sin(v * Math.PI * 1.5) * 0.025 * scale * u;
-            const pos = vAdd(
-              vAdd(center, vScale(dir, r)),
-              vAdd(vScale(lat, v * width), vScale(f, cup + curl))
-            );
-            const norm = vNorm(vAdd(vScale(f, 0.85), vAdd(vScale(dir, -0.35 * (u - 0.4)), vScale(lat, -v * 0.28))));
-            row.push(pushV(pos, norm, u, v * 0.5 + 0.5, mat, reveal, sway, phase + p * 0.25));
-          }
-          grid.push(row);
-        }
-        for (let iu = 0; iu < uSegs; iu++) {
-          for (let iv = 0; iv < vSegs; iv++) {
-            const a = grid[iu][iv], b = grid[iu][iv + 1];
-            const c = grid[iu + 1][iv], d = grid[iu + 1][iv + 1];
-            pushTri(a, c, b);
-            pushTri(b, c, d);
-          }
-        }
-      }
-
-      // Delicate glowing golden stamens radiating from throat
-      const stCount = hiRes ? 9 : 4;
-      for (let s = 0; s < stCount; s++) {
-        const a = (s / stCount) * Math.PI * 2 + phase;
-        const dir = vNorm(vAdd(vScale(right, Math.cos(a)), vScale(up, Math.sin(a))));
-        const tip = vAdd(vAdd(center, vScale(dir, scale * 0.34)), vScale(f, scale * 0.44));
-        const base = vAdd(center, vScale(f, scale * 0.03));
-        const mid = vAdd(vAdd(center, vScale(dir, scale * 0.14)), vScale(f, scale * 0.28));
-        addTube(base, mid, tip, scale * 0.022, scale * 0.015, 2, 3, 2.0, reveal + 0.04, reveal + 0.07, sway, phase);
-        // Tiny glowing pollen anther cap
-        const rA = scale * (hiRes ? 0.055 : 0.05);
-        const ax = vScale(right, rA), ay = vScale(up, rA), az = vScale(f, rA);
-        const v0 = pushV(vAdd(tip, az), f, 0.5, 1.0, 2.0, reveal + 0.06, sway, phase);
-        const v1 = pushV(vAdd(tip, ax), right, 1.0, 0.8, 2.0, reveal + 0.06, sway, phase);
-        const v2 = pushV(vAdd(tip, ay), up, 0.8, 0.9, 2.0, reveal + 0.06, sway, phase);
-        const v3 = pushV(vSub(tip, ax), vScale(right, -1), 0.2, 0.8, 2.0, reveal + 0.06, sway, phase);
-        const v4 = pushV(vSub(tip, ay), vScale(up, -1), 0.2, 0.9, 2.0, reveal + 0.06, sway, phase);
-        pushTri(v0, v1, v2); pushTri(v0, v2, v3); pushTri(v0, v3, v4); pushTri(v0, v4, v1);
-      }
-    }
-
-    function addDisk(center, radius, segs, mat, reveal, phase) {
-      const ci = pushV(center, [0, 0, 1], 0.5, 0.5, mat, reveal, 0, phase);
+    function addDisk(center, normal, radius, segs, mat, reveal, sway, phase) {
+      reserve(segs + 2);
+      const n = vNorm(normal);
+      const ref = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+      const rx = vNorm(vCross(ref, n));
+      const ry = vNorm(vCross(n, rx));
+      const ci = pushV(center, n, 0.5, 0.5, mat, reveal, sway, phase);
       const ring = [];
       for (let i = 0; i <= segs; i++) {
         const a = (i / segs) * Math.PI * 2;
         const ca = Math.cos(a), sa = Math.sin(a);
-        const p = [center[0] + ca * radius, center[1] + sa * radius, center[2]];
-        const n = vNorm([ca * 0.45, sa * 0.45, 0.9]);
-        ring.push(pushV(p, n, 0.5 + ca * 0.5, 0.5 + sa * 0.5, mat, reveal, 0, phase));
+        const p = vAdd(center, vAdd(vScale(rx, ca * radius), vScale(ry, sa * radius)));
+        const nn = vNorm(vAdd(n, vScale(vAdd(vScale(rx, ca), vScale(ry, sa)), 0.35)));
+        ring.push(pushV(p, nn, 0.5 + ca * 0.5, 0.5 + sa * 0.5, mat, reveal, sway, phase));
       }
       for (let i = 0; i < segs; i++) pushTri(ci, ring[i], ring[i + 1]);
     }
 
-    function addRibbon(pts, width, mat, reveal, sway, phase) {
+    function addRibbon(pts, widthFn, mat, reveal, sway, phase) {
+      reserve(pts.length * 2);
       const pairs = [];
       for (let i = 0; i < pts.length; i++) {
         const t = i / (pts.length - 1);
-        const w = Math.sin(t * Math.PI) * width;
+        const w = widthFn(t);
         const p = pts[i];
-        const a = pushV([p[0], p[1] + w, p[2]], [0, 0, 1], t, 0, mat, reveal, sway * (0.4 + 0.6 * t), phase);
-        const b = pushV([p[0], p[1] - w, p[2]], [0, 0, 1], t, 1, mat, reveal, sway * (0.4 + 0.6 * t), phase);
-        pairs.push([a, b]);
+        pairs.push([
+          pushV([p[0], p[1] + w, p[2]], [0, 0, 1], t, 0, mat, reveal, sway * (0.35 + 0.65 * t), phase),
+          pushV([p[0], p[1] - w, p[2]], [0, 0, 1], t, 1, mat, reveal, sway * (0.35 + 0.65 * t), phase)
+        ]);
       }
       for (let i = 0; i < pairs.length - 1; i++) {
         pushTri(pairs[i][0], pairs[i][1], pairs[i + 1][0]);
@@ -1103,151 +966,272 @@ body.ui-hidden .restore-ui-btn:hover {
       }
     }
 
-    return { data, idx, addTube, addFlower, addDisk, addRibbon };
+    function addStoneLantern(x, y, z, rev) {
+      // Sculpted Japanese stone tōrō on the mossy left bank
+      addTube([x, y, z], [x, y + 0.14, z], [x, y + 0.28, z], 0.34, 0.22, 4, 6, 8.0, rev, rev + 0.04, 0, 0.2, 0.04);
+      addTube([x, y + 0.28, z], [x, y + 0.62, z], [x, y + 0.94, z], 0.12, 0.11, 5, 6, 8.0, rev + 0.02, rev + 0.06, 0, 0.4, 0.03);
+      addTube([x, y + 0.94, z], [x, y + 1.02, z], [x, y + 1.08, z], 0.24, 0.29, 3, 6, 8.0, rev + 0.04, rev + 0.08, 0, 0.6, 0.02);
+      // Glowing amber flame chamber
+      addTube([x, y + 1.08, z], [x, y + 1.24, z], [x, y + 1.40, z], 0.17, 0.17, 4, 6, 4.0, rev + 0.08, rev + 0.14, 0, 1.2, 0.0);
+      // Curved pagoda roof + jewel finial
+      addTube([x, y + 1.40, z], [x, y + 1.54, z], [x, y + 1.72, z], 0.48, 0.08, 6, 6, 8.0, rev + 0.06, rev + 0.12, 0, 0.8, 0.05);
+      addTube([x, y + 1.72, z], [x, y + 1.80, z], [x, y + 1.88, z], 0.06, 0.015, 3, 5, 8.0, rev + 0.08, rev + 0.14, 0, 1.0, 0.0);
+    }
+
+    function addFlower(center, forward, scale, mat, reveal, sway, phase, tier) {
+      // tier: 0 = compact, 1 = detailed, 2 = ultra-res foreground hero blossom!
+      const f = vNorm(forward);
+      const ref = Math.abs(f[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+      const right = vNorm(vCross(ref, f));
+      const up = vNorm(vCross(f, right));
+      const uSegs = tier === 2 ? 12 : tier === 1 ? 6 : 4;
+      const vSegs = tier === 2 ? 7 : tier === 1 ? 4 : 3;
+
+      reserve(5 * (uSegs + 1) * (vSegs + 1) + (tier === 2 ? 14 : tier === 1 ? 6 : 3) * 18);
+
+      for (let p = 0; p < 5; p++) {
+        const ang = (p / 5) * Math.PI * 2 + phase * 0.7;
+        const dir = vNorm(vAdd(vScale(right, Math.cos(ang)), vScale(up, Math.sin(ang))));
+        const lat = vNorm(vCross(f, dir));
+        const grid = [];
+        for (let iu = 0; iu <= uSegs; iu++) {
+          const u = iu / uSegs;
+          const notch = u > 0.72 ? 1 - Math.pow((u - 0.72) / 0.28, 2) * 0.36 : 1;
+          const width = Math.sin(Math.pow(u, 0.70) * Math.PI * 0.95) * scale * 0.58;
+          const row = [];
+          for (let iv = 0; iv <= vSegs; iv++) {
+            const v = (iv / vSegs) * 2 - 1;
+            const heartCut = u > 0.78 ? (1 - Math.min(1, Math.abs(v) * 2.2)) * (u - 0.78) * 0.95 : 0;
+            const r = (u - heartCut) * scale * notch;
+            const cup = Math.sin(u * Math.PI * 0.74) * 0.34 * scale - u * u * 0.16 * scale;
+            const ruffle = Math.sin(v * Math.PI * 2.0 + p) * 0.032 * scale * u * u;
+            const curl = (1 - v * v) * -0.075 * scale * u + ruffle;
+            const pos = vAdd(vAdd(center, vScale(dir, r)), vAdd(vScale(lat, v * width), vScale(f, cup + curl)));
+            const norm = vNorm(vAdd(vScale(f, 0.84), vAdd(vScale(dir, -0.36 * (u - 0.42)), vScale(lat, -v * 0.30))));
+            row.push(pushV(pos, norm, u, v * 0.5 + 0.5, mat, reveal, sway, phase + p * 0.25));
+          }
+          grid.push(row);
+        }
+        for (let iu = 0; iu < uSegs; iu++) {
+          for (let iv = 0; iv < vSegs; iv++) {
+            const a = grid[iu][iv], b = grid[iu][iv + 1], c = grid[iu + 1][iv], d = grid[iu + 1][iv + 1];
+            pushTri(a, c, b); pushTri(b, c, d);
+          }
+        }
+      }
+
+      // Delicate glowing stamens & pollen anthers
+      const stCount = tier === 2 ? 14 : tier === 1 ? 6 : 3;
+      for (let s = 0; s < stCount; s++) {
+        const a = (s / stCount) * Math.PI * 2 + phase * 1.1;
+        const dir = vNorm(vAdd(vScale(right, Math.cos(a)), vScale(up, Math.sin(a))));
+        const lenK = 0.28 + (s % 3) * 0.06;
+        const tip = vAdd(vAdd(center, vScale(dir, scale * lenK)), vScale(f, scale * (0.38 + (s % 2) * 0.09)));
+        const mid = vAdd(vAdd(center, vScale(dir, scale * lenK * 0.4)), vScale(f, scale * 0.26));
+        addTube(vAdd(center, vScale(f, scale * 0.02)), mid, tip, scale * 0.022, scale * 0.013, 2, 3, 2.0, reveal + 0.03, reveal + 0.07, sway, phase, 0);
+        const rA = scale * (tier === 2 ? 0.048 : 0.045);
+        addDisk(tip, f, rA, 5, 2.0, reveal + 0.06, sway, phase);
+      }
+    }
+
+    function addBud(pos, dir, scale, reveal, sway, phase) {
+      const d = vNorm(dir);
+      const mid = vAdd(pos, vScale(d, scale * 0.55));
+      const tip = vAdd(pos, vScale(d, scale * 1.15));
+      addTube(pos, mid, tip, scale * 0.22, scale * 0.06, 4, 5, 1.0, reveal, reveal + 0.04, sway, phase, 0.04);
+    }
+
+    return {
+      batches, addTube, addDisk, addRibbon, addStoneLantern, addFlower, addBud,
+      rngCreate, vAdd, vScale, vNorm, lerp, clamp, quadPos, quadTan
+    };
   }
 
+  window.SakuraV4._MeshKit = { createMultiBuilder };
+})();
+
+/* Hyper-detailed multi-batch 3D Sakura World builder — Part 2: full scene composition */
+(function () {
+  const { createMultiBuilder } = window.SakuraV4._MeshKit;
+
   function buildWorld() {
-    const rng = rngCreate(20260717);
-    const mb = makeBuilder();
+    const mb = createMultiBuilder();
+    const rng = mb.rngCreate(20260919);
+    const { lerp, clamp, quadPos, quadTan } = mb;
     const blossomAnchors = [];
 
-    // 1. Ethereal silk mist ribbons behind the canopy & moon
-    for (let i = 0; i < 4; i++) {
-      const yBase = 1.6 + i * 1.15;
-      const z = -4.2 - i * 0.7;
+    // 1. Distant atmospheric mountain silhouette ridges (2 depth planes)
+    const ridgeFar = [], ridgeNear = [];
+    for (let i = 0; i <= 36; i++) {
+      const t = i / 36;
+      const x = lerp(-13, 13, t);
+      const hf = 1.65 + 1.15 * Math.sin(t * 7.2 + 0.6) + 0.55 * Math.cos(t * 15.0 + 1.2);
+      const dipF = 0.52 + 0.48 * Math.pow(Math.abs(t - 0.62) * 1.9, 1.3);
+      ridgeFar.push([x, hf * dipF, -8.5]);
+      const hn = 0.85 + 0.55 * Math.sin(t * 9.5 + 2.4) + 0.25 * Math.cos(t * 21.0);
+      const dipN = (t > 0.36 && t < 0.84) ? 0.38 : 0.85;
+      ridgeNear.push([x, hn * dipN, -6.2]);
+    }
+    mb.addRibbon(ridgeFar, (t) => 0.85 + 0.25 * Math.sin(t * Math.PI), 7.0, 0.08, 0.02, 0.5);
+    mb.addRibbon(ridgeNear, (t) => 0.52 + 0.16 * Math.sin(t * Math.PI), 7.0, 0.12, 0.03, 2.2);
+
+    // 2. Swirling silk mist ribbons (behind canopy + hovering low above mirror water)
+    for (let i = 0; i < 6; i++) {
+      const yBase = i < 4 ? 1.55 + i * 1.05 : 0.28 + (i - 4) * 0.42;
+      const z = i < 4 ? -4.2 - i * 0.65 : -1.8 - (i - 4) * 0.8;
       const pts = [];
-      for (let k = 0; k <= 28; k++) {
-        const t = k / 28;
+      for (let k = 0; k <= 34; k++) {
+        const t = k / 34;
         pts.push([
-          lerp(-9.5, 9.5, t),
-          yBase + Math.sin(t * Math.PI * 2.4 + i * 1.3) * 0.85,
-          z + Math.cos(t * Math.PI * 1.7 + i) * 0.5
+          lerp(-10.5, 10.5, t),
+          yBase + Math.sin(t * Math.PI * 2.5 + i * 1.4) * (i < 4 ? 0.72 : 0.22),
+          z + Math.cos(t * Math.PI * 1.8 + i) * 0.45
         ]);
       }
-      mb.addRibbon(pts, 0.58 + (i % 2) * 0.28, 7.0, 0.14 + i * 0.05, 0.45, i * 1.7);
+      mb.addRibbon(pts, (t) => Math.sin(t * Math.PI) * (i < 4 ? 0.46 : 0.26), 7.0, 0.12 + i * 0.04, 0.52, i * 1.6);
     }
 
-    // 2. Sculpted luminous cratered moon (upper-right diagonal balance)
-    mb.addDisk([4.35, 3.65, -3.5], 1.48, 36, 6.0, 0.08, 0.4);
+    // 3. Detailed cratered moon + thin glowing corona halo
+    const moonPos = [4.45, 3.85, -3.8];
+    mb.addDisk(moonPos, [0, 0, 1], 1.52, 48, 6.0, 0.06, 0.0, 0.4);
+    mb.addDisk([4.45, 3.85, -3.95], [0, 0, 1], 2.05, 42, 7.0, 0.10, 0.0, 1.3);
 
-    // 3. Curved left shoreline bank & delicate swaying reeds
-    mb.addTube([-9.2, -0.18, 0.3], [-4.8, -0.05, 0.1], [-1.35, -0.26, -0.2], 0.92, 0.26, 20, 8, 5.0, 0.22, 0.36, 0.0, 0.1);
-    for (let r = 0; r < 18; r++) {
-      const rx = -3.8 + rng() * 3.1;
-      const rz = -0.3 + rng() * 1.1;
-      const h = 0.65 + rng() * 1.15;
-      const lean = (rng() - 0.3) * 0.65;
-      mb.addTube([rx, -0.1, rz], [rx + lean * 0.5, h * 0.55, rz], [rx + lean, h, rz + 0.1], 0.035, 0.008, 5, 3, 5.0, 0.34, 0.48, 0.45, rng() * 6.28);
+    // 4. Curved mossy left bank + stones + traditional Japanese stone lantern (tōrō)
+    mb.addTube([-9.8, -0.22, 0.4], [-5.0, -0.02, 0.12], [-0.95, -0.28, -0.25], 1.05, 0.28, 24, 9, 5.0, 0.18, 0.34, 0, 0.1, 0.08);
+    mb.addTube([-8.2, -0.18, 0.85], [-4.6, -0.08, 0.55], [-2.2, -0.26, 0.35], 0.55, 0.18, 14, 7, 5.0, 0.22, 0.36, 0, 1.4, 0.07);
+    mb.addStoneLantern(-2.65, -0.04, 0.32, 0.30);
+
+    // 5. Delicate swaying shoreline reeds
+    for (let r = 0; r < 28; r++) {
+      const rx = -4.2 + rng() * 3.5;
+      const rz = -0.35 + rng() * 1.25;
+      const h = 0.55 + rng() * 1.25;
+      const lean = (rng() - 0.35) * 0.68;
+      mb.addTube([rx, -0.12, rz], [rx + lean * 0.45, h * 0.55, rz], [rx + lean, h, rz + 0.08], 0.032, 0.007, 5, 3, 5.0, 0.28, 0.44, 0.55, rng() * 6.28, 0);
+      if (r % 3 === 0) mb.addBud([rx + lean, h, rz + 0.08], [lean, 1.0, 0.2], 0.12, 0.40, 0.65, rng() * 6.28);
     }
 
-    // 4. Floating warm glowing paper lantern (Toro) on the mirror pond
-    const lx = 2.65, lz = 0.55;
-    mb.addTube([lx, 0.02, lz], [lx, 0.34, lz], [lx, 0.66, lz], 0.28, 0.30, 8, 10, 4.0, 0.46, 0.62, 0.15, 0.0);
-    mb.addTube([lx, -0.01, lz], [lx, 0.04, lz], [lx, 0.08, lz], 0.46, 0.38, 3, 10, 5.0, 0.44, 0.52, 0.05, 0.0);
+    // 6. Two floating warm paper lanterns (tōrō) on the pond at different depths
+    const lanterns = [
+      { x: 2.75, z: 0.58, s: 1.0 },
+      { x: 5.15, z: -1.65, s: 0.62 }
+    ];
+    for (let i = 0; i < lanterns.length; i++) {
+      const ln = lanterns[i];
+      mb.addTube([ln.x, 0.02, ln.z], [ln.x, 0.34 * ln.s, ln.z], [ln.x, 0.66 * ln.s, ln.z], 0.28 * ln.s, 0.31 * ln.s, 8, 12, 4.0, 0.44 + i * 0.06, 0.58 + i * 0.06, 0.12, i * 2.1, 0);
+      mb.addTube([ln.x, -0.01, ln.z], [ln.x, 0.045 * ln.s, ln.z], [ln.x, 0.09 * ln.s, ln.z], 0.48 * ln.s, 0.39 * ln.s, 3, 12, 8.0, 0.42 + i * 0.06, 0.50 + i * 0.06, 0.04, 0, 0);
+    }
 
-    // 5. Ancient gnarled roots & sweeping 3D weeping sakura trunk
-    mb.addTube([-4.75, 0.45, 0.15], [-5.9, 0.12, 0.5], [-6.8, -0.15, 0.8], 0.42, 0.12, 10, 6, 0.0, 0.18, 0.30, 0.02, 1.1);
-    mb.addTube([-4.45, 0.35, 0.05], [-3.4, 0.05, 0.3], [-2.5, -0.18, 0.4], 0.38, 0.10, 10, 6, 0.0, 0.18, 0.30, 0.02, 2.3);
-    mb.addTube([-4.6, -0.15, 0.0], [-3.75, 2.25, 0.25], [-1.95, 3.85, 0.1], 0.66, 0.30, 26, 10, 0.0, 0.16, 0.44, 0.12, 0.0);
+    // Floating lotus pads resting on the mirror pond
+    const pads = [[-0.4, 0.85, 0.26], [0.55, 0.62, 0.22], [1.45, -0.42, 0.28], [3.85, 0.32, 0.20], [1.85, 0.92, 0.18]];
+    for (let i = 0; i < pads.length; i++) {
+      mb.addDisk([pads[i][0], 0.02, pads[i][1]], [0, 1, 0], pads[i][2], 14, 5.0, 0.40, 0.05, i * 1.4);
+    }
 
-    // 6. Multi-tier arching 3D boughs & twigs
+    // 7. Ancient gnarled roots & sweeping 3D weeping sakura trunk
+    mb.addTube([-4.75, 0.52, 0.15], [-6.0, 0.14, 0.52], [-7.05, -0.18, 0.82], 0.44, 0.12, 12, 8, 0.0, 0.16, 0.28, 0.02, 1.1);
+    mb.addTube([-4.45, 0.42, 0.04], [-3.4, 0.06, 0.30], [-2.25, -0.20, 0.44], 0.40, 0.10, 12, 8, 0.0, 0.16, 0.28, 0.02, 2.3);
+    mb.addTube([-4.55, 0.32, -0.12], [-5.2, 0.05, -0.45], [-6.1, -0.18, -0.68], 0.34, 0.09, 10, 6, 0.0, 0.18, 0.29, 0.02, 3.6);
+    mb.addTube([-4.62, -0.18, 0.0], [-3.82, 2.15, 0.26], [-1.92, 3.92, 0.10], 0.72, 0.32, 32, 12, 0.0, 0.14, 0.42, 0.12, 0.0);
+
+    // 8. Multi-tier arching 3D boughs & rich sub-branching twigs
     const boughs = [
-      { p0: [-1.95, 3.85, 0.10], p1: [0.65, 5.15, 0.35], p2: [3.25, 3.95, 0.65], r0: 0.29, r1: 0.07, cl: 16 },
-      { p0: [-2.45, 3.35, 0.15], p1: [0.15, 3.70, -0.15], p2: [2.45, 2.45, 0.20], r0: 0.22, r1: 0.055, cl: 14 },
-      { p0: [-1.95, 3.85, 0.10], p1: [-1.55, 5.55, -0.30], p2: [0.55, 5.85, -0.10], r0: 0.21, r1: 0.05, cl: 12 },
-      { p0: [-3.15, 2.75, 0.20], p1: [-5.15, 4.15, 0.40], p2: [-6.65, 3.55, 0.05], r0: 0.24, r1: 0.06, cl: 12 },
-      { p0: [-2.60, 3.50, -0.10], p1: [-3.95, 5.20, -0.45], p2: [-5.35, 4.95, -0.20], r0: 0.18, r1: 0.045, cl: 10 },
-      { p0: [-3.75, 1.95, 0.22], p1: [-5.25, 2.45, 0.65], p2: [-6.35, 1.85, 0.45], r0: 0.15, r1: 0.04, cl: 8 }
+      { p0: [-1.92, 3.92, 0.10], p1: [0.68, 5.25, 0.38], p2: [3.48, 3.92, 0.68], r0: 0.30, r1: 0.065, cl: 18 },
+      { p0: [-2.42, 3.42, 0.16], p1: [0.18, 3.78, -0.16], p2: [2.72, 2.40, 0.24], r0: 0.23, r1: 0.052, cl: 16 },
+      { p0: [-1.92, 3.92, 0.10], p1: [-1.52, 5.65, -0.32], p2: [0.75, 5.95, -0.10], r0: 0.22, r1: 0.048, cl: 14 },
+      { p0: [-3.12, 2.82, 0.20], p1: [-5.25, 4.28, 0.42], p2: [-6.85, 3.52, 0.04], r0: 0.25, r1: 0.058, cl: 14 },
+      { p0: [-2.58, 3.52, -0.12], p1: [-4.05, 5.32, -0.48], p2: [-5.52, 5.02, -0.22], r0: 0.19, r1: 0.044, cl: 12 },
+      { p0: [-3.72, 1.98, 0.24], p1: [-5.35, 2.52, 0.68], p2: [-6.55, 1.82, 0.46], r0: 0.16, r1: 0.038, cl: 10 },
+      { p0: [0.25, 4.72, 0.26], p1: [1.95, 5.12, 0.55], p2: [3.85, 4.75, 0.18], r0: 0.14, r1: 0.034, cl: 10 },
+      { p0: [-0.85, 3.58, 0.0], p1: [0.55, 3.05, 0.48], p2: [1.85, 2.18, 0.62], r0: 0.13, r1: 0.032, cl: 9 }
     ];
 
     for (let b = 0; b < boughs.length; b++) {
       const br = boughs[b];
-      mb.addTube(br.p0, br.p1, br.p2, br.r0, br.r1, 18, 6, 0.0, 0.34, 0.56, 0.34, b * 0.9);
+      mb.addTube(br.p0, br.p1, br.p2, br.r0, br.r1, 20, 8, 0.0, 0.30, 0.52, 0.34, b * 0.85);
 
       for (let i = 1; i <= br.cl; i++) {
-        const t = 0.14 + (i / br.cl) * 0.86;
+        const t = 0.12 + (i / br.cl) * 0.88;
         const p = quadPos(br.p0, br.p1, br.p2, t);
         const tan = quadTan(br.p0, br.p1, br.p2, t);
-        const rev = clamp(0.40 + t * 0.34 + rng() * 0.12, 0.38, 0.88);
-        const sw = 0.28 + t * 0.48;
+        const rev = clamp(0.36 + t * 0.34 + rng() * 0.10, 0.34, 0.86);
+        const sw = 0.26 + t * 0.50;
 
-        // Branching twig
-        if (i % 2 === 1 && t < 0.88) {
-          const tx = p[0] + (rng() - 0.3) * 1.4;
-          const ty = p[1] + (rng() - 0.35) * 1.25;
-          const tz = p[2] + (rng() - 0.5) * 1.0;
-          mb.addTube(p, [(p[0] + tx) * 0.5, (p[1] + ty) * 0.5 + 0.15, (p[2] + tz) * 0.5], [tx, ty, tz], 0.065, 0.018, 6, 4, 0.0, rev - 0.08, rev, sw, rng() * 6.28);
-          // 3D 5-petal sakura bloom at twig tip
-          mb.addFlower([tx, ty, tz], [rng() - 0.3, rng() - 0.3, 0.8 + rng() * 0.4], 0.42 + rng() * 0.26, 1.0, rev, sw, rng() * 6.28, false);
+        // Branching fine outer twigs with tip blossom + side bud
+        if (i % 2 === 1 && t < 0.90) {
+          const tx = p[0] + (rng() - 0.32) * 1.45;
+          const ty = p[1] + (rng() - 0.34) * 1.28;
+          const tz = p[2] + (rng() - 0.5) * 1.05;
+          mb.addTube(p, [(p[0] + tx) * 0.5, (p[1] + ty) * 0.5 + 0.16, (p[2] + tz) * 0.5], [tx, ty, tz], 0.062, 0.015, 7, 4, 0.0, rev - 0.08, rev, sw, rng() * 6.28);
+          mb.addFlower([tx, ty, tz], [rng() - 0.3, rng() - 0.3, 0.82 + rng() * 0.4], 0.42 + rng() * 0.24, 1.0, rev, sw, rng() * 6.28, 1);
           blossomAnchors.push([tx, ty, tz]);
+          if (rng() > 0.35) mb.addBud([lerp(p[0], tx, 0.65), lerp(p[1], ty, 0.65), lerp(p[2], tz, 0.65)], [tx - p[0], ty - p[1] + 0.4, 0.6], 0.20 + rng() * 0.1, rev + 0.04, sw, rng() * 6.28);
         }
 
-        // Lush cluster of individual 3D sakura flowers along every bough
-        const fc = 1 + (rng() > 0.35 ? 1 : 0);
+        // Lush layered clusters of individual 3D sakura flowers
+        const fc = 1 + (rng() > 0.28 ? 1 : 0);
         for (let k = 0; k < fc; k++) {
-          const fp = [
-            p[0] + (rng() - 0.5) * 1.15,
-            p[1] + (rng() - 0.42) * 0.95,
-            p[2] + (rng() - 0.5) * 1.15
-          ];
-          const sc = 0.38 + rng() * 0.34;
-          const dir = [tan[0] * 0.2 + (rng() - 0.5) * 0.7, (rng() - 0.3) * 0.65, 0.75 + rng() * 0.5];
-          mb.addFlower(fp, dir, sc, 1.0, rev, sw, rng() * 6.28, false);
+          const fp = [p[0] + (rng() - 0.5) * 1.18, p[1] + (rng() - 0.40) * 0.96, p[2] + (rng() - 0.5) * 1.15];
+          const sc = 0.34 + rng() * 0.34;
+          const dir = [tan[0] * 0.2 + (rng() - 0.5) * 0.72, (rng() - 0.28) * 0.65, 0.76 + rng() * 0.5];
+          mb.addFlower(fp, dir, sc, 1.0, rev, sw, rng() * 6.28, rng() > 0.52 ? 1 : 0);
           blossomAnchors.push(fp);
         }
 
-        // Weeping beaded blossom garlands hanging toward the water
-        if (i % 3 === 0 && t > 0.35 && p[1] > 2.2) {
-          const gLen = 1.0 + rng() * 1.65;
+        // Graceful weeping shidare-zakura garlands hanging toward the water
+        if (i % 3 === 0 && t > 0.30 && p[1] > 2.15) {
+          const gLen = 1.05 + rng() * 1.85;
           const gTop = [p[0] + (rng() - 0.5) * 0.5, p[1], p[2] + (rng() - 0.5) * 0.5];
-          const gBot = [gTop[0] + 0.12, Math.max(0.85, gTop[1] - gLen), gTop[2]];
-          mb.addTube(gTop, [(gTop[0] + gBot[0]) * 0.5, (gTop[1] + gBot[1]) * 0.5, gTop[2]], gBot, 0.015, 0.008, 6, 3, 3.0, rev + 0.05, rev + 0.14, sw * 1.3, rng() * 6.28);
-          const beads = Math.max(2, Math.round(gLen * 2.1));
+          const gBot = [gTop[0] + 0.14, Math.max(0.75, gTop[1] - gLen), gTop[2]];
+          mb.addTube(gTop, [(gTop[0] + gBot[0]) * 0.5, (gTop[1] + gBot[1]) * 0.5, gTop[2]], gBot, 0.015, 0.007, 7, 3, 3.0, rev + 0.04, rev + 0.14, sw * 1.35, rng() * 6.28, 0);
+          const beads = Math.max(3, Math.round(gLen * 2.4));
           for (let bd = 1; bd <= beads; bd++) {
             const bt = bd / beads;
             mb.addFlower(
               [lerp(gTop[0], gBot[0], bt), lerp(gTop[1], gBot[1], bt), gTop[2]],
               [rng() - 0.5, -0.2, 0.9],
-              lerp(0.28, 0.18, bt),
+              lerp(0.28, 0.16, bt),
               3.0,
-              clamp(rev + bt * 0.12, 0.45, 0.9),
-              sw * (1 + bt * 0.9),
+              clamp(rev + bt * 0.12, 0.42, 0.9),
+              sw * (1 + bt * 0.95),
               rng() * 6.28,
-              false
+              0
             );
           }
         }
       }
     }
 
-    // 7. Three high-resolution foreground HERO 3D sakura blossoms (lily-level anatomical detail!)
-    mb.addFlower([-3.35, 3.65, 1.55], [0.22, -0.05, 0.96], 0.96, 1.0, 0.54, 0.28, 0.25, true);
-    mb.addFlower([-0.65, 4.35, 1.35], [0.10, -0.18, 0.96], 0.86, 1.0, 0.60, 0.34, 1.45, true);
-    mb.addFlower([1.85, 3.25, 1.25], [-0.14, -0.12, 0.97], 0.78, 1.0, 0.66, 0.42, 2.75, true);
+    // 9. Five ultra-high-resolution foreground HERO blossoms (tier 2: 12x7 ruffled petals + 14 stamens!)
+    mb.addFlower([-3.55, 3.68, 1.62], [0.24, -0.06, 0.96], 0.98, 1.0, 0.48, 0.28, 0.25, 2);
+    mb.addFlower([-0.68, 4.42, 1.42], [0.12, -0.18, 0.96], 0.92, 1.0, 0.54, 0.34, 1.45, 2);
+    mb.addFlower([1.92, 3.30, 1.32], [-0.14, -0.12, 0.97], 0.84, 1.0, 0.60, 0.42, 2.75, 2);
+    mb.addFlower([-4.85, 4.35, 1.28], [0.32, 0.08, 0.94], 0.76, 1.0, 0.58, 0.36, 3.90, 2);
+    mb.addFlower([0.82, 2.65, 1.18], [-0.08, 0.14, 0.98], 0.72, 1.0, 0.64, 0.44, 5.10, 2);
 
-    return {
-      vertices: new Float32Array(mb.data),
-      indices: new Uint16Array(mb.idx),
-      vertexCount: mb.data.length / 12,
-      indexCount: mb.idx.length,
-      blossomAnchors
-    };
+    const outBatches = mb.batches.map((b) => ({
+      vertices: new Float32Array(b.data),
+      indices: new Uint16Array(b.idx),
+      vertexCount: b.count,
+      indexCount: b.idx.length
+    }));
+
+    return { batches: outBatches, blossomAnchors, lanterns, moonPos };
   }
 
-  window.SakuraV2.Mesh = { buildWorld };
+  window.SakuraV4.Mesh = { buildWorld };
 })();
 
 
-/* === js/gl_core.js === */
-/* WebGL1 micro-ASCII + multi-pass HDR Bloom core — Part 1: glyph atlas, FBOs, shaders */
+/* === js/gl_engine.js === */
+/* WebGL1 v4 micro-ASCII + dual-scale HDR Bloom engine — Part 1: atlas, FBOs, shaders */
 (function () {
-  window.SakuraV2 = window.SakuraV2 || {};
+  window.SakuraV4 = window.SakuraV4 || {};
 
-  // Monotonic beaded glyph ramp (sharp micro-grid cells like diamond-art ASCII)
   const GLYPHS = [' ', '.', '·', ':', '-', '~', '+', '*', '=', 'c', 'o', 'x', '#', '%', 'W', '@'];
 
   function createGlyphAtlas(gl) {
-    const cell = 32;
+    const cell = 48;
     const c = document.createElement('canvas');
     c.width = cell * GLYPHS.length;
     c.height = cell;
@@ -1257,9 +1241,9 @@ body.ui-hidden .restore-ui-btn:hover {
     g.fillStyle = '#fff';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.font = '700 25px "JetBrains Mono","Fira Code",ui-monospace,Menlo,Consolas,monospace';
+    g.font = '700 37px "IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace';
     for (let i = 0; i < GLYPHS.length; i++) {
-      g.fillText(GLYPHS[i], i * cell + cell * 0.5, cell * 0.53);
+      g.fillText(GLYPHS[i], i * cell + cell * 0.5, cell * 0.52);
     }
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -1276,7 +1260,7 @@ body.ui-hidden .restore-ui-btn:hover {
     gl.shaderSource(sh, src);
     gl.compileShader(sh);
     if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      const log = gl.getShaderInfoLog(sh) || 'unknown compile error';
+      const log = gl.getShaderInfoLog(sh) || 'compile error';
       gl.deleteShader(sh);
       throw new Error(`Shader ${label}: ${log}`);
     }
@@ -1291,8 +1275,7 @@ body.ui-hidden .restore-ui-btn:hover {
     gl.attachShader(p, fs);
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
-      const log = gl.getProgramInfoLog(p) || 'unknown link error';
-      throw new Error(`Program ${label}: ${log}`);
+      throw new Error(`Program ${label}: ${gl.getProgramInfoLog(p) || 'link error'}`);
     }
     return p;
   }
@@ -1337,26 +1320,31 @@ body.ui-hidden .restore-ui-btn:hover {
     uniform float uWind;
     uniform float uMirror;
     uniform vec4 uPulse;
+    uniform vec4 uTouchForce;
     varying vec3 vNorm;
     varying vec3 vWorld;
     varying vec2 vUv;
     varying vec4 vMeta;
     void main() {
       vec3 p = aPos;
-      float sway = aMeta.z * (0.28 + uWind * 1.15);
+      float sway = aMeta.z * (0.30 + uWind * 1.25);
       if (sway > 0.001) {
-        p.x += sin(uTime * 0.95 + p.y * 0.65 + aMeta.w) * 0.14 * sway;
-        p.y += cos(uTime * 0.72 + p.x * 0.55 + aMeta.w) * 0.06 * sway;
-        p.z += sin(uTime * 0.8 + p.x * 0.4 + aMeta.w) * 0.08 * sway;
+        float gust = sin(uTime * 0.55 - p.x * 0.35) * 0.5 + 0.5;
+        p.x += sin(uTime * 1.05 + p.y * 0.62 + aMeta.w) * (0.11 + gust * 0.10) * sway;
+        p.y += cos(uTime * 0.78 + p.x * 0.52 + aMeta.w) * 0.055 * sway;
+        p.z += sin(uTime * 0.85 + p.x * 0.38 + aMeta.w) * 0.075 * sway;
+        // Interactive drag breeze bends nearby branches & garlands!
+        float td = distance(p.xy, uTouchForce.xy);
+        float push = exp(-td * td * 0.16) * sway;
+        p.x += uTouchForce.z * push * 0.65;
+        p.y += uTouchForce.w * push * 0.45;
       }
-      if (aMeta.x > 3.5 && aMeta.x < 4.5) {
-        p.y += sin(uTime * 1.9) * 0.05;
-      }
+      if (aMeta.x > 3.5 && aMeta.x < 4.5) p.y += sin(uTime * 1.9 + aMeta.w) * 0.045;
       if (uMirror > 0.5) {
         float depth = max(0.0, p.y);
         p.y = -p.y;
-        p.x += sin(depth * 3.8 - uTime * (2.6 + uWind * 1.5)) * (0.06 + depth * 0.045);
-        p.x += sin(depth * 1.9 + p.z * 2.0 + uTime * 1.4) * 0.04;
+        p.x += sin(depth * 4.2 - uTime * (2.6 + uWind * 1.5)) * (0.045 + depth * 0.036);
+        p.x += sin(depth * 2.1 + p.z * 2.0 + uTime * 1.4) * 0.03;
       }
       vWorld = p;
       vNorm = normalize(vec3(aNorm.x, uMirror > 0.5 ? -aNorm.y : aNorm.y, aNorm.z));
@@ -1375,26 +1363,30 @@ body.ui-hidden .restore-ui-btn:hover {
     uniform float uTime;
     uniform float uIntro;
     uniform float uMirror;
-    uniform vec3 uBarkDark, uBarkLit;
+    uniform vec3 uBarkDark, uBarkLit, uStone;
     uniform vec3 uBlossomCore, uBlossomDeep, uBlossomMid, uBlossomEdge;
     uniform vec3 uStamen, uMoon, uMoonRim, uLanternCore, uLanternGlow, uMist;
     uniform vec4 uPulse;
 
     void main() {
       float mat = vMeta.x;
-      float rev = smoothstep(min(0.83, vMeta.y), min(1.0, vMeta.y + 0.16), uIntro);
+      float rev = smoothstep(min(0.83, vMeta.y), min(1.0, vMeta.y + 0.15), uIntro);
       if (rev <= 0.01) discard;
       if (uMirror > 0.5 && vWorld.y > 0.02) discard;
       if (uMirror < 0.5 && vWorld.y < -0.35 && mat < 4.5) discard;
 
       vec3 N = normalize(vNorm);
-      vec3 moonDir = normalize(vec3(0.58, 0.55, 0.60));
-      vec3 lantVec = vec3(2.65, 0.34, 0.55) - vWorld;
-      float lantDist = length(lantVec);
-      vec3 lantDir = lantVec / max(0.05, lantDist);
+      vec3 moonDir = normalize(vec3(0.56, 0.58, 0.59));
+      // Warm light from BOTH floating lantern and mossy stone lantern on bank
+      vec3 lv1 = vec3(2.75, 0.34, 0.58) - vWorld;
+      vec3 lv2 = vec3(-2.65, 1.24, 0.32) - vWorld;
+      float ld1 = length(lv1);
+      float ld2 = length(lv2);
+      float flk = 0.88 + 0.12 * sin(uTime * 5.8 + vMeta.w);
+      float ll1 = flk / (1.0 + ld1 * ld1 * 0.14);
+      float ll2 = flk / (1.0 + ld2 * ld2 * 0.22);
       float ndl = max(0.0, dot(N, moonDir));
-      float rim = pow(max(0.0, 1.0 - abs(N.z)), 1.8);
-      float lantLight = (0.85 + 0.15 * sin(uTime * 5.2)) / (1.0 + lantDist * lantDist * 0.12);
+      float rim = pow(max(0.0, 1.0 - abs(N.z)), 1.9);
       float pulseGlow = 0.0;
       if (uPulse.w > 0.01) {
         float pd = abs(distance(vWorld.xy, uPulse.xy) - uPulse.z);
@@ -1405,54 +1397,61 @@ body.ui-hidden .restore-ui-btn:hover {
       float alpha = rev;
 
       if (mat < 0.5) {
-        float furrow = 0.5 + 0.5 * sin(vUv.x * 26.0 + sin(vUv.y * 18.0) * 2.2);
-        col = mix(uBarkDark, uBarkLit, 0.18 + ndl * 0.68 + furrow * 0.24 + rim * 0.28);
-        col += uLanternGlow * max(0.0, dot(N, lantDir)) * lantLight * 0.55;
+        float furrow = 0.5 + 0.5 * sin(vUv.x * 32.0 + sin(vUv.y * 22.0) * 2.4);
+        float moss = smoothstep(0.52, 0.90, sin(vUv.y * 14.0 + vUv.x * 9.0) * 0.5 + 0.5) * (1.0 - vUv.y);
+        col = mix(uBarkDark, uBarkLit, 0.16 + ndl * 0.66 + furrow * 0.26 + rim * 0.30);
+        col += uStone * moss * 0.18;
+        col += uLanternGlow * (max(0.0, dot(N, lv1 / max(0.05, ld1))) * ll1 * 0.55 + max(0.0, dot(N, lv2 / max(0.05, ld2))) * ll2 * 0.72);
       } else if (mat < 1.5 || (mat > 2.5 && mat < 3.5)) {
         float u = vUv.x;
         float v = abs(vUv.y * 2.0 - 1.0);
-        // Glowing central midrib & delicate branching radial veins
-        float midrib = (1.0 - smoothstep(0.0, 0.14, v)) * (1.0 - u * 0.38);
-        float veins = pow(max(0.0, sin(v * 24.0 - u * 10.0 + sin(u * 8.0))), 6.0) * 0.48 * (1.0 - v * 0.4);
-        float freckle = pow(max(0.0, sin(u * 42.0 + vMeta.w * 7.0) * sin((vUv.y - 0.5) * 34.0 + vMeta.w)), 14.0) * (1.0 - u) * 0.7;
-        float edgeGlow = smoothstep(0.68, 0.99, v) * 0.45 + smoothstep(0.76, 1.0, u) * 0.36;
-        vec3 base = mix(uBlossomDeep, uBlossomMid, smoothstep(0.08, 0.68, u));
-        base = mix(base, uBlossomEdge, clamp(smoothstep(0.55, 1.0, u) * 0.78 + edgeGlow * 0.55, 0.0, 1.0));
-        base = mix(uBlossomCore, base, smoothstep(0.0, 0.30, u));
-        float lit = 0.42 + 0.44 * abs(N.z) + 0.26 * ndl + 0.22 * rim + midrib * 0.55 + veins + freckle * 0.35;
-        col = base * lit + uBlossomCore * (midrib * 0.45 + edgeGlow * 0.28 + pulseGlow * 0.65);
-        col += uLanternGlow * lantLight * 0.28;
-        if (mat > 2.5) col *= 0.88;
+        // Ultra-fine central midrib, branching luminous veins & delicate throat freckles
+        float midrib = (1.0 - smoothstep(0.0, 0.11, v)) * (1.0 - u * 0.30);
+        float vBranch = pow(max(0.0, sin(v * 34.0 - u * 14.0 + sin(u * 10.0) * 1.4)), 7.0) * 0.56 * (1.0 - v * 0.32);
+        float vCross = pow(max(0.0, sin(u * 26.0 + v * 6.0)), 10.0) * 0.22 * u;
+        float freckle = pow(max(0.0, sin(u * 56.0 + vMeta.w * 7.0) * sin((vUv.y - 0.5) * 44.0 + vMeta.w)), 14.0) * (1.0 - u) * 0.72;
+        float edgeGlow = smoothstep(0.72, 0.99, v) * 0.52 + smoothstep(0.78, 1.0, u) * 0.44;
+        vec3 base = mix(uBlossomDeep, uBlossomMid, smoothstep(0.06, 0.64, u));
+        base = mix(base, uBlossomEdge, clamp(smoothstep(0.52, 1.0, u) * 0.80 + edgeGlow * 0.58, 0.0, 1.0));
+        base = mix(uBlossomCore, base, smoothstep(0.0, 0.26, u));
+        float lit = 0.38 + 0.46 * abs(N.z) + 0.28 * ndl + 0.24 * rim + midrib * 0.62 + vBranch + vCross + freckle * 0.38;
+        col = base * lit + uBlossomCore * (midrib * 0.48 + edgeGlow * 0.34 + pulseGlow * 0.75);
+        col += uLanternGlow * (ll1 * 0.28 + ll2 * 0.34);
+        if (mat > 2.5) col *= 0.90;
       } else if (mat < 2.5) {
-        float tip = smoothstep(0.45, 1.0, vUv.y);
-        col = mix(uStamen * 0.75, uStamen * 1.45, tip) + vec3(0.35) * tip;
+        float tip = smoothstep(0.42, 1.0, vUv.y);
+        col = mix(uStamen * 0.78, uStamen * 1.55, tip) + vec3(0.42) * tip;
       } else if (mat < 4.5) {
-        float rib = 0.65 + 0.35 * smoothstep(0.15, 0.45, abs(sin(vUv.x * 18.85)));
-        float core = 0.88 + 0.12 * sin(uTime * 6.5);
-        col = mix(uLanternGlow, uLanternCore, (1.0 - abs(vUv.y - 0.5) * 1.8) * 0.82) * rib * core * 1.45;
+        float rib = 0.62 + 0.38 * smoothstep(0.12, 0.42, abs(sin(vUv.x * 18.85)));
+        float core = 0.88 + 0.12 * sin(uTime * 6.8 + vMeta.w);
+        col = mix(uLanternGlow, uLanternCore, (1.0 - abs(vUv.y - 0.5) * 1.8) * 0.86) * rib * core * 1.60;
       } else if (mat < 5.5) {
-        float grain = 0.5 + 0.5 * sin(vUv.x * 18.0 + vUv.y * 12.0);
-        col = mix(uBarkDark, uBlossomMid * 0.68, 0.25 + grain * 0.32 + ndl * 0.35) + uLanternGlow * lantLight * 0.35;
+        float grain = 0.5 + 0.5 * sin(vUv.x * 22.0 + vUv.y * 16.0);
+        col = mix(uBarkDark, uStone, 0.28 + grain * 0.30 + ndl * 0.32) + uBlossomMid * 0.16 + uLanternGlow * (ll1 * 0.30 + ll2 * 0.65);
       } else if (mat < 6.5) {
         vec2 m = vUv * 2.0 - 1.0;
         float r = length(m);
-        float c1 = 0.5 + 0.5 * sin(m.x * 6.2 + m.y * 4.5) * cos(m.y * 5.8 - m.x * 3.1);
-        float limb = 1.0 - smoothstep(0.22, 1.02, r);
-        col = mix(uMoonRim, uMoon, limb * (0.86 - c1 * 0.24)) * (0.88 + limb * 0.52);
-        alpha *= 1.0 - smoothstep(0.84, 1.0, r);
-      } else {
+        float c1 = 0.5 + 0.5 * sin(m.x * 6.8 + m.y * 4.8) * cos(m.y * 6.1 - m.x * 3.4);
+        float c2 = 0.5 + 0.5 * sin(m.x * 14.0 - m.y * 11.0);
+        float limb = 1.0 - smoothstep(0.18, 1.02, r);
+        col = mix(uMoonRim, uMoon, limb * (0.88 - c1 * 0.22 - c2 * 0.08)) * (0.88 + limb * 0.58);
+        alpha *= 1.0 - smoothstep(0.86, 1.0, r);
+      } else if (mat < 7.5) {
         float band = sin(vUv.y * 3.14159);
-        float silk = pow(max(0.0, sin(vUv.x * 16.0 - uTime * 0.55 + vMeta.w + sin(vUv.y * 7.0) * 1.6)), 3.0);
-        col = uMist * (band * band * (0.20 + silk * 0.48));
-        alpha *= band * band * 0.42;
+        float silk = pow(max(0.0, sin(vUv.x * 20.0 - uTime * 0.55 + vMeta.w + sin(vUv.y * 8.0) * 1.8)), 3.0);
+        col = uMist * (band * band * (0.20 + silk * 0.52));
+        alpha *= band * band * 0.40;
+      } else {
+        float stoneG = 0.5 + 0.5 * sin(vUv.x * 28.0) * cos(vUv.y * 22.0);
+        col = uStone * (0.36 + ndl * 0.55 + stoneG * 0.18 + rim * 0.22) + uLanternGlow * ll2 * 0.85;
       }
 
       if (uMirror > 0.5) {
-        float fade = exp(-abs(vWorld.y) * 0.38);
-        col *= fade * 0.72;
+        float fade = exp(-abs(vWorld.y) * 0.36);
+        col *= fade * 0.74;
         alpha *= fade;
       }
-      col += uBlossomCore * pulseGlow * 0.35;
+      col += uBlossomCore * pulseGlow * 0.32;
       gl_FragColor = vec4(col * rev, alpha);
     }
   `;
@@ -1473,75 +1472,95 @@ body.ui-hidden .restore-ui-btn:hover {
     uniform float uTime;
     uniform float uStars;
     uniform float uWaterY;
+    uniform float uMoonX;
+    uniform float uLant1X;
+    uniform float uLant2X;
     uniform vec3 uSkyTop, uSkyHorizon, uWaterDeep, uMoonRim, uLanternGlow, uStarCol;
     uniform vec2 uPointer;
     uniform vec4 uPulse;
+    uniform vec4 uRip0, uRip1, uRip2, uRip3;
 
     float hash(vec2 p) {
       return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+    }
+
+    float rippleWave(vec2 uv, vec4 rp, float aspect) {
+      if (rp.w <= 0.005) return 0.0;
+      vec2 d = uv - rp.xy;
+      d.x *= aspect;
+      d.y *= 2.4;
+      float dist = length(d);
+      float ring = exp(-(dist - rp.z) * (dist - rp.z) * 1400.0);
+      return ring * rp.w;
     }
 
     void main() {
       vec2 cellId = floor(vUv * uGrid);
       vec2 cellUv = (cellId + 0.5) / uGrid;
       vec2 local = fract(vUv * uGrid);
+      float aspect = uGrid.x / max(1.0, uGrid.y);
 
-      // Subtle atmospheric backdrop & shimmering water moonpath
+      float ripSum = 0.0;
+      vec2 sampleUv = cellUv;
+      if (vUv.y < uWaterY) {
+        ripSum = rippleWave(cellUv, uRip0, aspect) + rippleWave(cellUv, uRip1, aspect)
+               + rippleWave(cellUv, uRip2, aspect) + rippleWave(cellUv, uRip3, aspect);
+        float wt = (uWaterY - vUv.y) / max(0.01, uWaterY);
+        sampleUv.x += sin(cellId.y * 0.85 - uTime * 2.8) * (0.002 + wt * 0.004) + ripSum * 0.012;
+      }
+
       vec3 bg = vUv.y >= uWaterY
         ? mix(uSkyHorizon, uSkyTop, smoothstep(uWaterY, 1.0, vUv.y))
-        : mix(uWaterDeep, uSkyHorizon * 0.78, smoothstep(0.0, uWaterY, vUv.y));
+        : mix(uWaterDeep, uSkyHorizon * 0.82, smoothstep(0.0, uWaterY, vUv.y));
 
-      vec3 samp = texture2D(uScene, cellUv).rgb;
+      vec3 samp = texture2D(uScene, clamp(sampleUv, 0.0, 1.0)).rgb;
       float lum = dot(samp, vec3(0.299, 0.587, 0.114));
 
-      // Twinkling micro-starfield in empty sky cells
       if (uStars > 0.5 && vUv.y > uWaterY + 0.03 && lum < 0.08) {
         float h = hash(cellId);
-        if (h > 0.988) {
-          float tw = 0.45 + 0.55 * sin(uTime * (1.2 + fract(h * 17.0) * 2.2) + h * 40.0);
-          samp += uStarCol * (0.48 + 0.42 * tw);
-          lum = max(lum, 0.42 * tw);
+        if (h > 0.990) {
+          float tw = 0.42 + 0.58 * sin(uTime * (1.2 + fract(h * 19.0) * 2.4) + h * 45.0);
+          samp += uStarCol * (0.45 + 0.52 * tw);
+          lum = max(lum, 0.48 * tw);
         }
       }
 
-      // Shimmering moonlight & warm lantern reflection columns on water
       if (vUv.y < uWaterY) {
         float wt = (uWaterY - vUv.y) / max(0.01, uWaterY);
-        float wave = sin(cellId.y * 0.75 - uTime * 2.5) * 0.025 + sin(cellId.x * 0.35 + uTime * 1.4) * 0.015;
-        float horizon = 1.0 - smoothstep(0.0, 0.025, abs(vUv.y - uWaterY));
-        float md = (vUv.x - 0.72 + wave) / (0.028 + wt * 0.09);
-        float ld = (vUv.x - 0.63 + wave * 0.7) / (0.018 + wt * 0.055);
-        float mCol = exp(-md * md);
-        float lCol = exp(-ld * ld);
-        float sh = 0.5 + 0.5 * sin(cellId.y * 1.8 - uTime * 3.4 + cellId.x * 0.4);
-        samp += uMoonRim * mCol * sh * (1.0 - wt * 0.45) * 0.58;
-        samp += uLanternGlow * lCol * (0.55 + 0.45 * sh) * (1.0 - wt * 0.55) * 0.72;
-        samp += uMoonRim * horizon * (0.28 + 0.22 * sin(cellId.x * 0.5 + uTime * 1.8));
+        float wave = sin(cellId.y * 0.82 - uTime * 2.5) * 0.022 + sin(cellId.x * 0.35 + uTime * 1.4) * 0.012;
+        float horizon = 1.0 - smoothstep(0.0, 0.018, abs(vUv.y - uWaterY));
+        float md = (vUv.x - uMoonX + wave) / (0.024 + wt * 0.085);
+        float l1d = (vUv.x - uLant1X + wave * 0.7) / (0.016 + wt * 0.048);
+        float l2d = (vUv.x - uLant2X + wave * 0.6) / (0.011 + wt * 0.030);
+        float sh = 0.5 + 0.5 * sin(cellId.y * 2.0 - uTime * 3.6 + cellId.x * 0.45);
+        float micro = 0.5 + 0.5 * sin(cellId.y * 4.2 + uTime * 2.2 - cellId.x * 0.8);
+        samp += uMoonRim * exp(-md * md) * sh * (1.0 - wt * 0.42) * 0.62;
+        samp += uLanternGlow * exp(-l1d * l1d) * (0.55 + 0.45 * sh) * (1.0 - wt * 0.52) * 0.78;
+        samp += uLanternGlow * exp(-l2d * l2d) * (0.50 + 0.50 * sh) * (1.0 - wt * 0.55) * 0.52;
+        samp += uMoonRim * horizon * (0.28 + 0.22 * micro);
+        samp += uStarCol * ripSum * 0.92;
         lum = max(lum, dot(samp, vec3(0.299, 0.587, 0.114)));
       }
 
-      // Soft interactive pointer halo & expanding pulse ring
       float pd = distance(vUv, uPointer);
-      float ph = exp(-pd * pd * 60.0) * 0.16;
+      float ph = exp(-pd * pd * 68.0) * 0.20;
       samp += mix(uMoonRim, uLanternGlow, 0.35) * ph;
-      lum += ph * 0.8;
+      lum += ph * 0.85;
 
       if (uPulse.w > 0.01) {
         float rd = abs(distance(vUv, uPulse.xy) - uPulse.z);
-        float ring = (1.0 - smoothstep(0.0, 0.025, rd)) * uPulse.w;
-        samp += uStarCol * ring * 0.85;
-        lum += ring * 0.9;
+        float ring = (1.0 - smoothstep(0.0, 0.022, rd)) * uPulse.w;
+        samp += uStarCol * ring * 0.95;
+        lum += ring * 0.95;
       }
 
-      // Map luminance -> crisp 16-glyph density atlas (crystalline beaded diamond-art look!)
-      float q = clamp(pow(max(0.0, lum), 0.78), 0.0, 0.999);
+      // Ultra-crisp 16-glyph beaded diamond-art matrix
+      float q = clamp(pow(max(0.0, lum), 0.76), 0.0, 0.999);
       float gi = floor(q * 16.0);
-      float gMask = texture2D(uAtlas, vec2((gi + clamp(local.x, 0.06, 0.94)) / 16.0, 1.0 - clamp(local.y, 0.06, 0.94))).r;
+      float gMask = texture2D(uAtlas, vec2((gi + clamp(local.x, 0.05, 0.95)) / 16.0, 1.0 - clamp(local.y, 0.05, 0.95))).r;
 
-      // Boost micro-glyph brilliance with dark matrix gaps (diamond-art precision)
-      vec3 boosted = samp * 1.48 + vec3(pow(max(0.0, lum), 2.8) * 0.24);
-      vec3 finalCol = bg + boosted * (gMask * 1.32 + 0.055);
-      gl_FragColor = vec4(finalCol, 1.0);
+      vec3 boosted = samp * 1.56 + vec3(pow(max(0.0, lum), 2.8) * 0.28);
+      gl_FragColor = vec4(bg + boosted * (gMask * 1.38 + 0.045), 1.0);
     }
   `;
 
@@ -1555,7 +1574,7 @@ body.ui-hidden .restore-ui-btn:hover {
       vec3 c = texture2D(uTex, uv).rgb;
       if (uExtract > 0.5) {
         float l = dot(c, vec3(0.299, 0.587, 0.114));
-        c *= smoothstep(0.28, 0.90, l);
+        c *= smoothstep(0.26, 0.88, l);
       }
       return c;
     }
@@ -1573,30 +1592,32 @@ body.ui-hidden .restore-ui-btn:hover {
     precision mediump float;
     varying vec2 vUv;
     uniform sampler2D uAscii;
-    uniform sampler2D uBloom;
+    uniform sampler2D uBloomTight;
+    uniform sampler2D uBloomWide;
     uniform float uGlow;
     void main() {
       vec3 base = texture2D(uAscii, vUv).rgb;
-      vec3 bloom = texture2D(uBloom, vUv).rgb;
-      vec3 col = base + bloom * uGlow * 1.15;
-      col = col / (1.0 + col * 0.20);
-      float vig = 1.0 - smoothstep(0.45, 0.98, distance(vUv, vec2(0.5, 0.48)));
-      col *= (0.76 + 0.24 * vig);
+      vec3 b1 = texture2D(uBloomTight, vUv).rgb;
+      vec3 b2 = texture2D(uBloomWide, vUv).rgb;
+      vec3 col = base + (b1 * 0.88 + b2 * 0.65) * uGlow;
+      col = col / (1.0 + col * 0.18);
+      float vig = 1.0 - smoothstep(0.46, 0.99, distance(vUv, vec2(0.5, 0.48)));
+      col *= (0.78 + 0.22 * vig);
       gl_FragColor = vec4(pow(max(col, vec3(0.0)), vec3(0.97)), 1.0);
     }
   `;
 
-  window.SakuraV2._GLCore = {
+  window.SakuraV4._GLCore = {
     createGlyphAtlas, createProgram, createFBO, destroyFBO,
     VS_SCENE, FS_SCENE, VS_QUAD, FS_ASCII, FS_BLUR, FS_COMP
   };
 })();
 
-/* WebGL1 micro-ASCII + multi-pass HDR Bloom core — Part 2: renderer pipeline */
+/* WebGL1 v4 micro-ASCII + dual-scale HDR Bloom engine — Part 2: renderer loop & interactivity */
 (function () {
-  const G = window.SakuraV2._GLCore;
-  const Pal = window.SakuraV2.Palettes;
-  const MeshMod = window.SakuraV2.Mesh;
+  const G = window.SakuraV4._GLCore;
+  const Pal = window.SakuraV4.Palettes;
+  const MeshMod = window.SakuraV4.Mesh;
 
   const VS_PTS = `
     precision mediump float;
@@ -1617,60 +1638,49 @@ body.ui-hidden .restore-ui-btn:hover {
     precision mediump float;
     varying vec3 vCol;
     void main() {
-      vec2 d = gl_PointCoord - 0.5;
-      float r = length(d) * 2.0;
+      float r = length(gl_PointCoord - 0.5) * 2.0;
       if (r > 1.0) discard;
-      float a = pow(1.0 - r, 1.6);
+      float a = pow(1.0 - r, 1.55);
       gl_FragColor = vec4(vCol * a, a);
     }
   `;
 
   function mat4Perspective(fov, aspect, near, far) {
-    const f = 1.0 / Math.tan(fov * 0.5);
-    const nf = 1 / (near - far);
-    return new Float32Array([
-      f / aspect, 0, 0, 0,
-      0, f, 0, 0,
-      0, 0, (far + near) * nf, -1,
-      0, 0, 2 * far * near * nf, 0
-    ]);
+    const f = 1.0 / Math.tan(fov * 0.5), nf = 1 / (near - far);
+    return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
   }
-
-  function mat4LookAt(eye, target, up) {
-    let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
-    let zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+  function mat4LookAt(eye, tgt, up) {
+    let zx = eye[0] - tgt[0], zy = eye[1] - tgt[1], zz = eye[2] - tgt[2];
+    const zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
     let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
-    let xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+    const xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
     const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
     return new Float32Array([
-      xx, yx, zx, 0,
-      xy, yy, zy, 0,
-      xz, yz, zz, 0,
+      xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0,
       -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
       -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
-      -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
-      1
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]), 1
     ]);
   }
-
   function mat4Mul(a, b) {
     const o = new Float32Array(16);
-    for (let i = 0; i < 4; i++) {
-      for (let j = 0; j < 4; j++) {
-        o[j * 4 + i] =
-          a[i] * b[j * 4] + a[4 + i] * b[j * 4 + 1] +
-          a[8 + i] * b[j * 4 + 2] + a[12 + i] * b[j * 4 + 3];
-      }
-    }
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++)
+      o[j * 4 + i] = a[i] * b[j * 4] + a[4 + i] * b[j * 4 + 1] + a[8 + i] * b[j * 4 + 2] + a[12 + i] * b[j * 4 + 3];
     return o;
+  }
+  function projX(mvp, p) {
+    const cw = mvp[3] * p[0] + mvp[7] * p[1] + mvp[11] * p[2] + mvp[15];
+    const cx = mvp[0] * p[0] + mvp[4] * p[1] + mvp[8] * p[2] + mvp[12];
+    return Math.max(0.02, Math.min(0.98, (cx / Math.max(0.001, cw)) * 0.5 + 0.5));
   }
 
   function createRenderer(canvas, msgCanvas, getState) {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' })
       || canvas.getContext('experimental-webgl', { alpha: false });
     if (!gl) return null;
-
     const msgCtx = msgCanvas ? msgCanvas.getContext('2d') : null;
+    const maxTex = Math.min(1280, gl.getParameter(gl.MAX_TEXTURE_SIZE) || 1024);
+
     const progScene = G.createProgram(gl, G.VS_SCENE, G.FS_SCENE, 'SCENE');
     const progPts = G.createProgram(gl, VS_PTS, FS_PTS, 'PTS');
     const progAscii = G.createProgram(gl, G.VS_QUAD, G.FS_ASCII, 'ASCII');
@@ -1679,394 +1689,290 @@ body.ui-hidden .restore-ui-btn:hover {
     const atlasTex = G.createGlyphAtlas(gl);
 
     const mesh = MeshMod.buildWorld();
-    const vbo = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-    gl.bufferData(gl.ARRAY_BUFFER, mesh.vertices, gl.STATIC_DRAW);
-    const ibo = gl.createBuffer();
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.indices, gl.STATIC_DRAW);
+    const gpuBatches = mesh.batches.map((b) => {
+      const vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, b.vertices, gl.STATIC_DRAW);
+      const ibo = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, b.indices, gl.STATIC_DRAW);
+      return { vbo, ibo, indexCount: b.indexCount };
+    });
 
     const quadBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const MAX_PTS = 820, ptData = new Float32Array(MAX_PTS * 7), ptBuf = gl.createBuffer();
 
-    const MAX_PTS = 520;
-    const ptData = new Float32Array(MAX_PTS * 7);
-    const ptBuf = gl.createBuffer();
-
-    const uLoc = (p, names) => {
-      const m = {};
-      names.forEach((n) => { m[n] = gl.getUniformLocation(p, n); });
-      return m;
-    };
-    const aScene = {
-      pos: gl.getAttribLocation(progScene, 'aPos'),
-      norm: gl.getAttribLocation(progScene, 'aNorm'),
-      uv: gl.getAttribLocation(progScene, 'aUv'),
-      meta: gl.getAttribLocation(progScene, 'aMeta')
-    };
-    const uScene = uLoc(progScene, [
-      'uMVP', 'uTime', 'uWind', 'uMirror', 'uIntro', 'uPulse',
-      'uBarkDark', 'uBarkLit', 'uBlossomCore', 'uBlossomDeep', 'uBlossomMid', 'uBlossomEdge',
-      'uStamen', 'uMoon', 'uMoonRim', 'uLanternCore', 'uLanternGlow', 'uMist'
-    ]);
-    const aPts = {
-      pos: gl.getAttribLocation(progPts, 'aPos'),
-      col: gl.getAttribLocation(progPts, 'aCol'),
-      size: gl.getAttribLocation(progPts, 'aSize')
-    };
+    const uLoc = (p, ns) => { const m = {}; ns.forEach((n) => { m[n] = gl.getUniformLocation(p, n); }); return m; };
+    const aScene = { pos: gl.getAttribLocation(progScene, 'aPos'), norm: gl.getAttribLocation(progScene, 'aNorm'), uv: gl.getAttribLocation(progScene, 'aUv'), meta: gl.getAttribLocation(progScene, 'aMeta') };
+    const uScene = uLoc(progScene, ['uMVP', 'uTime', 'uWind', 'uMirror', 'uIntro', 'uPulse', 'uTouchForce', 'uBarkDark', 'uBarkLit', 'uStone', 'uBlossomCore', 'uBlossomDeep', 'uBlossomMid', 'uBlossomEdge', 'uStamen', 'uMoon', 'uMoonRim', 'uLanternCore', 'uLanternGlow', 'uMist']);
+    const aPts = { pos: gl.getAttribLocation(progPts, 'aPos'), col: gl.getAttribLocation(progPts, 'aCol'), size: gl.getAttribLocation(progPts, 'aSize') };
     const uPts = uLoc(progPts, ['uMVP', 'uScale']);
-    const uAscii = uLoc(progAscii, [
-      'uScene', 'uAtlas', 'uGrid', 'uTime', 'uStars', 'uWaterY',
-      'uSkyTop', 'uSkyHorizon', 'uWaterDeep', 'uMoonRim', 'uLanternGlow', 'uStarCol',
-      'uPointer', 'uPulse'
-    ]);
+    const uAscii = uLoc(progAscii, ['uScene', 'uAtlas', 'uGrid', 'uTime', 'uStars', 'uWaterY', 'uMoonX', 'uLant1X', 'uLant2X', 'uSkyTop', 'uSkyHorizon', 'uWaterDeep', 'uMoonRim', 'uLanternGlow', 'uStarCol', 'uPointer', 'uPulse', 'uRip0', 'uRip1', 'uRip2', 'uRip3']);
     const uBlur = uLoc(progBlur, ['uTex', 'uDir', 'uExtract']);
-    const uComp = uLoc(progComp, ['uAscii', 'uBloom', 'uGlow']);
-    const aQuadAscii = gl.getAttribLocation(progAscii, 'aPos');
-    const aQuadBlur = gl.getAttribLocation(progBlur, 'aPos');
-    const aQuadComp = gl.getAttribLocation(progComp, 'aPos');
+    const uComp = uLoc(progComp, ['uAscii', 'uBloomTight', 'uBloomWide', 'uGlow']);
+    const aQA = gl.getAttribLocation(progAscii, 'aPos'), aQB = gl.getAttribLocation(progBlur, 'aPos'), aQC = gl.getAttribLocation(progComp, 'aPos');
 
-    let w = 1, h = 1, dpr = 1, cols = 180, rows = 100, lastDensity = -1;
-    let sceneFBO = null, asciiFBO = null, bloomA = null, bloomB = null;
-    let rafId = 0, lastTs = 0, elapsed = 0, introElapsed = 0;
-    let palId = '', palCur = null, palTgt = null;
+    let w = 1, h = 1, dpr = 1, cols = 220, rows = 120, lastDensity = -1;
+    let sceneFBO = null, asciiFBO = null, bT1 = null, bT2 = null, bW1 = null, bW2 = null;
+    let rafId = 0, lastTs = 0, elapsed = 0, introElapsed = 0, palId = '', palCur = null, palTgt = null;
+    let shootTimer = 5, shoot = null, ripIdx = 0;
 
-    const pointer = { x: 0.5, y: 0.5, sx: 0, sy: 0, active: false };
+    const ptr = { x: 0.5, y: 0.5, wx: 0, wy: 2.5, vx: 0, vy: 0, sx: 0, sy: 0, active: false, down: false };
     const pulse = { x: 0.5, y: 0.5, wx: 0, wy: 2.8, r: 0, w: 0 };
-    const petals = [];
-    const flies = [];
-    const sparks = [];
+    const ripples = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+    const petals = [], flies = [], sparks = [], koiAngle = [0, Math.PI];
 
-    function spawnPetal(init) {
-      const anc = mesh.blossomAnchors;
+    const anc = mesh.blossomAnchors;
+    const mkPetal = (init) => {
       const a = anc.length ? anc[Math.floor(Math.random() * anc.length)] : [0, 3.5, 0];
-      return {
-        x: init ? (Math.random() - 0.48) * 12 : a[0] + (Math.random() - 0.5) * 1.4,
-        y: init ? Math.random() * 5.6 : a[1],
-        z: init ? (Math.random() - 0.5) * 3.0 : a[2] + (Math.random() - 0.5) * 0.8,
-        vx: (Math.random() - 0.2) * 0.4,
-        vy: -(0.35 + Math.random() * 0.55),
-        ph: Math.random() * 6.28,
-        sz: 1.9 + Math.random() * 2.1
-      };
-    }
+      return { x: init ? (Math.random() - 0.48) * 13 : a[0] + (Math.random() - 0.5) * 1.4, y: init ? Math.random() * 5.8 : a[1], z: init ? (Math.random() - 0.5) * 3.0 : a[2], vx: (Math.random() - 0.2) * 0.4, vy: -(0.32 + Math.random() * 0.52), ph: Math.random() * 6.28, sz: 1.8 + Math.random() * 2.2 };
+    };
+    for (let i = 0; i < 240; i++) petals.push(mkPetal(true));
+    for (let i = 0; i < 55; i++) flies.push({ x: (Math.random() - 0.5) * 11, y: 0.25 + Math.random() * 4.5, z: (Math.random() - 0.5) * 2.6, ph: Math.random() * 6.28, sp: 0.6 + Math.random() * 1.2 });
 
-    function spawnFly() {
-      return {
-        x: (Math.random() - 0.5) * 11,
-        y: 0.35 + Math.random() * 4.4,
-        z: (Math.random() - 0.5) * 2.8,
-        ph: Math.random() * 6.28,
-        sp: 0.6 + Math.random() * 1.1
-      };
-    }
-
-    for (let i = 0; i < 160; i++) petals.push(spawnPetal(true));
-    for (let i = 0; i < 42; i++) flies.push(spawnFly());
-
-    function clonePal(p) {
-      const o = {};
-      ['skyTop', 'skyHorizon', 'waterDeep', 'barkDark', 'barkLit', 'blossomCore',
-        'blossomDeep', 'blossomMid', 'blossomEdge', 'stamen', 'moon', 'moonRim',
-        'lanternCore', 'lanternGlow', 'mist', 'star'].forEach((k) => { o[k] = p[k].slice(); });
-      return o;
-    }
-
+    const pKeys = ['skyTop', 'skyHorizon', 'waterDeep', 'barkDark', 'barkLit', 'blossomCore', 'blossomDeep', 'blossomMid', 'blossomEdge', 'stamen', 'moon', 'moonRim', 'lanternCore', 'lanternGlow', 'mist', 'star', 'koiA', 'koiB', 'stone'];
     function setPal(id, instant) {
-      const p = Pal.MAP[id] || Pal.MAP.ink;
-      palId = p.id;
-      palTgt = clonePal(p);
-      if (!palCur || instant) palCur = clonePal(p);
+      const p = Pal.MAP[id] || Pal.MAP.ink; palId = p.id;
+      palTgt = {}; pKeys.forEach((k) => { palTgt[k] = p[k].slice(); });
+      if (!palCur || instant) { palCur = {}; pKeys.forEach((k) => { palCur[k] = p[k].slice(); }); }
       Pal.applyCSS(p);
+    }
+
+    function addRipple(nx, ny, strength) {
+      ripples[ripIdx] = [nx, 1 - ny, 0.005, strength];
+      ripIdx = (ripIdx + 1) % 4;
+    }
+
+    function burst(nx, ny, count) {
+      const wx = (nx - 0.5) * 12, wy = (0.7 - ny) * 6.8;
+      if (ny > 0.66) {
+        addRipple(nx, ny, 1.0);
+        setTimeout(() => addRipple(nx, ny, 0.68), 160);
+      } else if (ny < 0.28 && !shoot) {
+        shoot = { x: -7 + nx * 10, y: 5.5 - ny * 2.5, z: -2.8, vx: 6.2, vy: -1.9, life: 1.0 };
+      }
+      pulse.x = nx; pulse.y = 1 - ny; pulse.wx = wx; pulse.wy = wy; pulse.r = 0.01; pulse.w = 1.0;
+      const n = count || 76;
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, sp = 0.9 + Math.random() * 3.4;
+        sparks.push({ x: wx, y: Math.max(0.1, wy), z: 0.5 + (Math.random() - 0.5) * 1.4, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp + 0.9, vz: (Math.random() - 0.5) * 1.5, life: 1, decay: 0.42 + Math.random() * 0.5, sz: 2.0 + Math.random() * 3.0, gold: Math.random() > 0.48 });
+      }
+      if (sparks.length > 360) sparks.splice(0, sparks.length - 360);
     }
 
     function resize(force) {
       const state = getState();
-      const rect = canvas.getBoundingClientRect();
-      w = Math.max(1, Math.round(rect.width || window.innerWidth));
-      h = Math.max(1, Math.round(rect.height || window.innerHeight));
+      const r = canvas.getBoundingClientRect();
+      w = Math.max(1, Math.round(r.width || window.innerWidth));
+      h = Math.max(1, Math.round(r.height || window.innerHeight));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      if (msgCanvas) {
-        msgCanvas.width = Math.round(w * dpr);
-        msgCanvas.height = Math.round(h * dpr);
-      }
-
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      if (msgCanvas) { msgCanvas.width = canvas.width; msgCanvas.height = canvas.height; }
       const dScale = state.density / 100;
-      const cellPx = Math.max(3.2, (w < 560 ? 4.2 : w < 1080 ? 4.6 : 5.0) / Math.pow(dScale, 0.55));
-      cols = Math.max(84, Math.min(340, Math.floor(w / cellPx)));
-      rows = Math.max(64, Math.min(220, Math.floor(h / (cellPx * 1.15))));
-
-      if (!force && lastDensity === state.density && sceneFBO && asciiFBO && asciiFBO.w === canvas.width && asciiFBO.h === canvas.height) return;
+      const cellPx = Math.max(2.6, (w < 560 ? 3.5 : w < 1080 ? 3.9 : 4.2) / Math.pow(dScale, 0.58));
+      cols = Math.max(100, Math.min(420, Math.floor(w / cellPx)));
+      rows = Math.max(76, Math.min(260, Math.floor(h / (cellPx * 1.12))));
+      if (!force && lastDensity === state.density && asciiFBO && asciiFBO.w === canvas.width && asciiFBO.h === canvas.height) return;
       lastDensity = state.density;
-      G.destroyFBO(gl, sceneFBO);
-      G.destroyFBO(gl, asciiFBO);
-      G.destroyFBO(gl, bloomA);
-      G.destroyFBO(gl, bloomB);
-      // 2x supersampled sceneFBO for silky stems, veins & stamens!
-      sceneFBO = G.createFBO(gl, Math.min(1024, cols * 2), Math.min(768, rows * 2), true);
+      [sceneFBO, asciiFBO, bT1, bT2, bW1, bW2].forEach((f) => G.destroyFBO(gl, f));
+      sceneFBO = G.createFBO(gl, Math.min(maxTex, cols * 2), Math.min(maxTex, rows * 2), true);
       asciiFBO = G.createFBO(gl, canvas.width, canvas.height, false);
-      const bw = Math.max(128, Math.floor(canvas.width * 0.5));
-      const bh = Math.max(128, Math.floor(canvas.height * 0.5));
-      bloomA = G.createFBO(gl, bw, bh, false);
-      bloomB = G.createFBO(gl, bw, bh, false);
+      const tw = Math.max(128, Math.floor(canvas.width * 0.5)), th = Math.max(128, Math.floor(canvas.height * 0.5));
+      bT1 = G.createFBO(gl, tw, th, false); bT2 = G.createFBO(gl, tw, th, false);
+      const ww = Math.max(64, Math.floor(tw * 0.5)), wh = Math.max(64, Math.floor(th * 0.5));
+      bW1 = G.createFBO(gl, ww, wh, false); bW2 = G.createFBO(gl, ww, wh, false);
     }
 
-    function bindSceneAttribs() {
-      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
-      const S = 48;
-      gl.enableVertexAttribArray(aScene.pos); gl.vertexAttribPointer(aScene.pos, 3, gl.FLOAT, false, S, 0);
-      gl.enableVertexAttribArray(aScene.norm); gl.vertexAttribPointer(aScene.norm, 3, gl.FLOAT, false, S, 12);
-      gl.enableVertexAttribArray(aScene.uv); gl.vertexAttribPointer(aScene.uv, 2, gl.FLOAT, false, S, 24);
-      gl.enableVertexAttribArray(aScene.meta); gl.vertexAttribPointer(aScene.meta, 4, gl.FLOAT, false, S, 32);
-    }
-
-    function uploadPalScene() {
-      gl.uniform3fv(uScene.uBarkDark, palCur.barkDark);
-      gl.uniform3fv(uScene.uBarkLit, palCur.barkLit);
-      gl.uniform3fv(uScene.uBlossomCore, palCur.blossomCore);
-      gl.uniform3fv(uScene.uBlossomDeep, palCur.blossomDeep);
-      gl.uniform3fv(uScene.uBlossomMid, palCur.blossomMid);
-      gl.uniform3fv(uScene.uBlossomEdge, palCur.blossomEdge);
-      gl.uniform3fv(uScene.uStamen, palCur.stamen);
-      gl.uniform3fv(uScene.uMoon, palCur.moon);
-      gl.uniform3fv(uScene.uMoonRim, palCur.moonRim);
-      gl.uniform3fv(uScene.uLanternCore, palCur.lanternCore);
-      gl.uniform3fv(uScene.uLanternGlow, palCur.lanternGlow);
-      gl.uniform3fv(uScene.uMist, palCur.mist);
-    }
-
-    function drawQuad(prog, loc) {
+    function drawQuad(loc) {
       gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 
     function drawMessage(state, introProg) {
       if (!msgCtx) return;
-      msgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      msgCtx.clearRect(0, 0, w, h);
-      const text = (state.message || '').trim().slice(0, 32);
-      if (!text) return;
-      const alpha = Math.max(0, Math.min(1, (introProg - 0.65) / 0.25));
-      if (alpha <= 0.01) return;
-      const p = palCur;
-      const fsize = Math.max(20, Math.min(44, w * 0.042));
-      msgCtx.font = `italic 500 ${fsize.toFixed(1)}px "Cormorant Garamond", Georgia, serif`;
-      msgCtx.textAlign = 'center';
-      msgCtx.textBaseline = 'middle';
-      const mx = w * (w < 640 ? 0.5 : 0.68);
-      const my = h * (w < 640 ? 0.56 : 0.50);
-      const rgb = `rgb(${Math.round(p.blossomCore[0] * 255)},${Math.round(p.blossomCore[1] * 255)},${Math.round(p.blossomCore[2] * 255)})`;
-      const glow = `rgba(${Math.round(p.blossomMid[0] * 255)},${Math.round(p.blossomMid[1] * 255)},${Math.round(p.blossomMid[2] * 255)},0.85)`;
+      msgCtx.setTransform(dpr, 0, 0, dpr, 0, 0); msgCtx.clearRect(0, 0, w, h);
+      const txt = (state.message || '').trim().slice(0, 32); if (!txt) return;
+      const a = Math.max(0, Math.min(1, (introProg - 0.65) / 0.25)); if (a <= 0.01) return;
+      const c = palCur, fsz = Math.max(18, Math.min(36, w * 0.036));
+      msgCtx.font = `500 ${fsz.toFixed(1)}px "Golos Text", sans-serif`;
+      msgCtx.textAlign = 'center'; msgCtx.textBaseline = 'middle';
+      const mx = w * (w < 640 ? 0.5 : 0.68), my = h * (w < 640 ? 0.58 : 0.50);
       msgCtx.save();
-      msgCtx.globalAlpha = alpha * (0.86 + 0.14 * Math.sin(elapsed * 1.9));
-      msgCtx.shadowColor = glow;
-      msgCtx.shadowBlur = 18 * (state.glow / 75);
-      msgCtx.fillStyle = rgb;
-      msgCtx.fillText(text, mx, my);
-      // Soft upside-down mirror reflection in the water!
-      msgCtx.globalAlpha = alpha * 0.22;
-      msgCtx.translate(mx, h * 0.78);
-      msgCtx.scale(1, -0.58);
-      msgCtx.fillText(text, 0, 0);
+      msgCtx.globalAlpha = a * (0.85 + 0.15 * Math.sin(elapsed * 1.9));
+      msgCtx.shadowColor = `rgba(${Math.round(c.blossomMid[0] * 255)},${Math.round(c.blossomMid[1] * 255)},${Math.round(c.blossomMid[2] * 255)},0.7)`;
+      msgCtx.shadowBlur = 14 * (state.glow / 85);
+      msgCtx.fillStyle = `rgb(${Math.round(c.blossomCore[0] * 255)},${Math.round(c.blossomCore[1] * 255)},${Math.round(c.blossomCore[2] * 255)})`;
+      msgCtx.fillText(txt, mx, my);
+      msgCtx.globalAlpha = a * 0.2; msgCtx.translate(mx, h * 0.80); msgCtx.scale(1, -0.52);
+      msgCtx.fillText(txt, 0, 0);
       msgCtx.restore();
-    }
-
-    function burst(nx, ny) {
-      const wx = (nx - 0.5) * 11.5;
-      const wy = (0.7 - ny) * 6.8;
-      pulse.x = nx; pulse.y = 1 - ny; pulse.wx = wx; pulse.wy = wy; pulse.r = 0.01; pulse.w = 1.0;
-      for (let i = 0; i < 64; i++) {
-        const a = Math.random() * Math.PI * 2;
-        const sp = 0.8 + Math.random() * 2.8;
-        sparks.push({
-          x: wx, y: Math.max(0.15, wy), z: 0.6 + (Math.random() - 0.5) * 1.2,
-          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp + 0.8, vz: (Math.random() - 0.5) * 1.4,
-          life: 1, decay: 0.45 + Math.random() * 0.55,
-          sz: 2.2 + Math.random() * 3.0, gold: Math.random() > 0.55
-        });
-      }
-      if (sparks.length > 260) sparks.splice(0, sparks.length - 260);
     }
 
     function render(ts) {
       rafId = requestAnimationFrame(render);
       const state = getState();
-      const rawDt = lastTs ? (ts - lastTs) / 1000 : 1 / 60;
-      lastTs = ts;
-      const dt = Math.min(rawDt, 0.05);
-      const red = state.reducedMotion;
-      const simDt = dt * (red ? 0.2 : state.speed);
-      elapsed += simDt;
-      introElapsed = red ? 10 : introElapsed + dt;
+      const dt = Math.min(lastTs ? (ts - lastTs) / 1000 : 1 / 60, 0.05); lastTs = ts;
+      const red = state.reducedMotion, simDt = dt * (red ? 0.2 : state.speed);
+      elapsed += simDt; introElapsed = red ? 10 : introElapsed + dt;
       const introProg = Math.min(1, introElapsed / 3.6);
       const wind = (state.wind / 100) * (0.72 + 0.28 * Math.sin(elapsed * 0.42));
-
       if (state.palette !== palId) setPal(state.palette, false);
-      const mixA = Math.min(1, dt * 4.5);
-      Object.keys(palCur).forEach((k) => {
-        for (let i = 0; i < 3; i++) palCur[k][i] += (palTgt[k][i] - palCur[k][i]) * mixA;
-      });
+      const ma = Math.min(1, dt * 4.5);
+      pKeys.forEach((k) => { for (let i = 0; i < 3; i++) palCur[k][i] += (palTgt[k][i] - palCur[k][i]) * ma; });
 
-      pointer.sx += ((pointer.active ? (pointer.x - 0.5) * 2 : Math.sin(elapsed * 0.18) * 0.25) - pointer.sx) * Math.min(1, dt * 3.2);
-      pointer.sy += ((pointer.active ? (pointer.y - 0.5) * 2 : Math.cos(elapsed * 0.15) * 0.12) - pointer.sy) * Math.min(1, dt * 3.2);
+      ptr.sx += ((ptr.active ? (ptr.x - 0.5) * 2 : Math.sin(elapsed * 0.16) * 0.25) - ptr.sx) * Math.min(1, dt * 3.0);
+      ptr.sy += ((ptr.active ? (ptr.y - 0.5) * 2 : Math.cos(elapsed * 0.14) * 0.12) - ptr.sy) * Math.min(1, dt * 3.0);
+      ptr.vx *= Math.pow(0.05, dt); ptr.vy *= Math.pow(0.05, dt);
+      if (pulse.w > 0.005) { pulse.r += dt * 0.58; pulse.w -= dt * 0.72; } else pulse.w = 0;
+      for (let i = 0; i < 4; i++) if (ripples[i][3] > 0.005) { ripples[i][2] += dt * 0.26; ripples[i][3] -= dt * 0.44; } else ripples[i][3] = 0;
 
-      if (pulse.w > 0.005) { pulse.r += dt * 0.55; pulse.w -= dt * 0.72; } else pulse.w = 0;
-
-      // Build camera matrix (reframed gracefully for portrait mobile vs desktop!)
       const isPort = w < h * 0.92;
-      const dist = isPort ? 15.6 : 12.2;
-      const eye = [
-        (isPort ? -0.4 : -0.15) + pointer.sx * 1.45,
-        (isPort ? 2.5 : 2.35) - pointer.sy * 0.75,
-        dist
-      ];
-      const tgt = [isPort ? -0.55 : -0.1, isPort ? 1.85 : 1.95, 0];
-      const mvp = mat4Mul(mat4Perspective(isPort ? 0.78 : 0.66, w / h, 0.5, 45), mat4LookAt(eye, tgt, [0, 1, 0]));
+      const eye = [(isPort ? -0.35 : -0.1) + ptr.sx * 1.65, (isPort ? 2.55 : 2.38) - ptr.sy * 0.85, isPort ? 16.0 : 12.6];
+      const mvp = mat4Mul(mat4Perspective(isPort ? 0.78 : 0.66, w / h, 0.5, 48), mat4LookAt(eye, [isPort ? -0.5 : -0.1, 1.9, 0], [0, 1, 0]));
 
-      // --- Pass 1: True 3D Scene + Mirror Water Reflection -> sceneFBO ---
+      // Pass 1: Multi-batch 3D World + Mirror Reflection
       gl.bindFramebuffer(gl.FRAMEBUFFER, sceneFBO.fb);
       gl.viewport(0, 0, sceneFBO.w, sceneFBO.h);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.enable(gl.DEPTH_TEST);
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
       gl.useProgram(progScene);
-      bindSceneAttribs();
       gl.uniformMatrix4fv(uScene.uMVP, false, mvp);
-      gl.uniform1f(uScene.uTime, elapsed);
-      gl.uniform1f(uScene.uWind, wind);
-      gl.uniform1f(uScene.uIntro, introProg);
+      gl.uniform1f(uScene.uTime, elapsed); gl.uniform1f(uScene.uWind, wind); gl.uniform1f(uScene.uIntro, introProg);
       gl.uniform4f(uScene.uPulse, pulse.wx, pulse.wy, pulse.r * 14, pulse.w);
-      uploadPalScene();
+      gl.uniform4f(uScene.uTouchForce, ptr.wx, ptr.wy, ptr.vx, ptr.vy);
+      gl.uniform3fv(uScene.uBarkDark, palCur.barkDark); gl.uniform3fv(uScene.uBarkLit, palCur.barkLit); gl.uniform3fv(uScene.uStone, palCur.stone);
+      gl.uniform3fv(uScene.uBlossomCore, palCur.blossomCore); gl.uniform3fv(uScene.uBlossomDeep, palCur.blossomDeep);
+      gl.uniform3fv(uScene.uBlossomMid, palCur.blossomMid); gl.uniform3fv(uScene.uBlossomEdge, palCur.blossomEdge);
+      gl.uniform3fv(uScene.uStamen, palCur.stamen); gl.uniform3fv(uScene.uMoon, palCur.moon); gl.uniform3fv(uScene.uMoonRim, palCur.moonRim);
+      gl.uniform3fv(uScene.uLanternCore, palCur.lanternCore); gl.uniform3fv(uScene.uLanternGlow, palCur.lanternGlow); gl.uniform3fv(uScene.uMist, palCur.mist);
 
-      // Normal world above water
-      gl.uniform1f(uScene.uMirror, 0.0);
-      gl.drawElements(gl.TRIANGLES, mesh.indexCount, gl.UNSIGNED_SHORT, 0);
-      // Mirrored reflection below water plane (y = 0)
-      gl.uniform1f(uScene.uMirror, 1.0);
-      gl.depthMask(false);
-      gl.drawElements(gl.TRIANGLES, mesh.indexCount, gl.UNSIGNED_SHORT, 0);
+      for (let bi = 0; bi < gpuBatches.length; bi++) {
+        const b = gpuBatches[bi];
+        gl.bindBuffer(gl.ARRAY_BUFFER, b.vbo); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b.ibo);
+        gl.enableVertexAttribArray(aScene.pos); gl.vertexAttribPointer(aScene.pos, 3, gl.FLOAT, false, 48, 0);
+        gl.enableVertexAttribArray(aScene.norm); gl.vertexAttribPointer(aScene.norm, 3, gl.FLOAT, false, 48, 12);
+        gl.enableVertexAttribArray(aScene.uv); gl.vertexAttribPointer(aScene.uv, 2, gl.FLOAT, false, 48, 24);
+        gl.enableVertexAttribArray(aScene.meta); gl.vertexAttribPointer(aScene.meta, 4, gl.FLOAT, false, 48, 32);
+        gl.uniform1f(uScene.uMirror, 0.0); gl.drawElements(gl.TRIANGLES, b.indexCount, gl.UNSIGNED_SHORT, 0);
+        gl.depthMask(false); gl.uniform1f(uScene.uMirror, 1.0); gl.drawElements(gl.TRIANGLES, b.indexCount, gl.UNSIGNED_SHORT, 0); gl.depthMask(true);
+      }
 
-      // Update & draw 3D falling petals + fireflies + tap burst sparks
+      // GPU points: 240 petals, 55 fireflies (hold vortex!), 2 swimming luminous koi, shooting star, tap bursts
       let pn = 0;
-      const pushPt = (x, y, z, col, sz) => {
-        if (pn >= MAX_PTS) return;
-        const o = pn * 7;
-        ptData[o] = x; ptData[o + 1] = y; ptData[o + 2] = z;
-        ptData[o + 3] = col[0]; ptData[o + 4] = col[1]; ptData[o + 5] = col[2];
-        ptData[o + 6] = sz;
-        pn++;
-      };
+      const pushPt = (x, y, z, col, sz) => { if (pn >= MAX_PTS) return; const o = pn * 7; ptData[o] = x; ptData[o + 1] = y; ptData[o + 2] = z; ptData[o + 3] = col[0]; ptData[o + 4] = col[1]; ptData[o + 5] = col[2]; ptData[o + 6] = sz; pn++; };
       if (state.petals) {
         for (let i = 0; i < petals.length; i++) {
-          const p = petals[i];
-          p.ph += simDt * 1.8;
-          p.x += (p.vx + wind * 0.95 + Math.sin(p.ph) * 0.38) * simDt;
-          p.y += p.vy * simDt;
-          if (p.y < -0.15 || p.x > 8.5 || p.x < -8.5) petals[i] = spawnPetal(false);
-          const col = (i % 3 === 0) ? palCur.blossomEdge : palCur.blossomMid;
-          pushPt(p.x, p.y, p.z, col, p.sz * introProg);
-          if (p.y < 1.2) pushPt(p.x, -p.y * 0.65, p.z, col, p.sz * 0.6 * introProg);
+          const p = petals[i]; p.ph += simDt * 1.9;
+          if (ptr.down) {
+            const dx = ptr.wx - p.x, dy = ptr.wy - p.y, d = Math.hypot(dx, dy) + 0.35;
+            p.x += (dx / d * 2.2 - dy / d * 1.2) * dt; p.y += (dy / d * 2.2 + dx / d * 1.2) * dt;
+          } else {
+            p.x += (p.vx + wind * 0.98 + Math.sin(p.ph) * 0.42 + ptr.vx * Math.exp(-Math.hypot(p.x - ptr.wx, p.y - ptr.wy) * 0.4)) * simDt;
+            p.y += p.vy * simDt;
+          }
+          if (p.y < -0.15 || p.x > 8.8 || p.x < -8.8) petals[i] = mkPetal(false);
+          const pc = i % 3 === 0 ? palCur.blossomEdge : palCur.blossomMid;
+          pushPt(p.x, p.y, p.z, pc, p.sz * introProg);
+          if (p.y < 1.1) pushPt(p.x, -p.y * 0.62, p.z, pc, p.sz * 0.58 * introProg);
         }
       }
       if (state.fireflies) {
         for (let i = 0; i < flies.length; i++) {
-          const f = flies[i];
-          f.ph += simDt * f.sp;
-          const fx = f.x + Math.sin(f.ph * 0.7) * 0.65;
-          const fy = f.y + Math.cos(f.ph * 0.9) * 0.45;
-          const br = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(f.ph * 2.2), 2.0);
-          pushPt(fx, fy, f.z, [palCur.stamen[0] * br, palCur.stamen[1] * br, palCur.stamen[2] * br], 3.2 * introProg);
+          const f = flies[i]; f.ph += simDt * f.sp;
+          if (ptr.down) { f.x += (ptr.wx - f.x) * dt * 2.4; f.y += (ptr.wy - f.y) * dt * 2.4; }
+          const fx = f.x + Math.sin(f.ph * 0.7) * 0.65, fy = f.y + Math.cos(f.ph * 0.9) * 0.45;
+          const br = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(f.ph * 2.3), 2.0);
+          pushPt(fx, fy, f.z, [palCur.stamen[0] * br, palCur.stamen[1] * br, palCur.stamen[2] * br], 3.3 * introProg);
+        }
+      }
+      // Two luminous silhouette koi gently gliding beneath the water surface!
+      for (let ki = 0; ki < 2; ki++) {
+        koiAngle[ki] += simDt * 0.36;
+        const kc = ki === 0 ? palCur.koiA : palCur.koiB;
+        for (let seg = 0; seg < 16; seg++) {
+          const a = koiAngle[ki] - seg * 0.085;
+          const wave = Math.sin(elapsed * 5.2 - seg * 0.65 + ki * 2.0) * (seg / 16) * 0.14;
+          const kx = 1.9 + Math.cos(a) * (1.85 + wave), kz = 0.4 + Math.sin(a) * 0.95;
+          const sz = seg < 2 ? 2.4 : seg < 6 ? 3.5 : Math.max(1.2, 3.3 - seg * 0.16);
+          const fade = (1 - seg / 17) * 0.85 * introProg;
+          pushPt(kx, -0.36 - kz * 0.55, kz, [kc[0] * fade, kc[1] * fade, kc[2] * fade], sz);
+        }
+      }
+      // Shooting star across upper zenith
+      if (!red && state.stars) {
+        shootTimer -= dt;
+        if (!shoot && shootTimer <= 0) { shoot = { x: -4 + Math.random() * 5, y: 5.8, z: -2.6, vx: 6.4, vy: -2.1, life: 1 }; shootTimer = 9 + Math.random() * 10; }
+        if (shoot) {
+          shoot.x += shoot.vx * dt; shoot.y += shoot.vy * dt; shoot.life -= dt * 1.1;
+          for (let k = 0; k < 10; k++) { const sA = shoot.life * (1 - k * 0.1); pushPt(shoot.x - shoot.vx * k * 0.035, shoot.y - shoot.vy * k * 0.035, shoot.z, [palCur.star[0] * sA * 1.5, palCur.star[1] * sA * 1.5, palCur.star[2] * sA * 1.5], 3.2 - k * 0.22); }
+          if (shoot.life <= 0) shoot = null;
         }
       }
       for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
-        s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt;
-        s.vy -= 1.4 * dt; s.life -= s.decay * dt;
+        const s = sparks[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt; s.vy -= 1.3 * dt; s.life -= s.decay * dt;
         if (s.life <= 0) { sparks.splice(i, 1); continue; }
         const sc = s.gold ? palCur.stamen : palCur.blossomCore;
-        pushPt(s.x, s.y, s.z, [sc[0] * s.life * 1.4, sc[1] * s.life * 1.4, sc[2] * s.life * 1.4], s.sz * (0.6 + s.life * 0.7));
+        pushPt(s.x, s.y, s.z, [sc[0] * s.life * 1.5, sc[1] * s.life * 1.5, sc[2] * s.life * 1.5], s.sz * (0.55 + s.life * 0.75));
       }
       if (pn > 0) {
-        gl.useProgram(progPts);
-        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-        gl.uniformMatrix4fv(uPts.uMVP, false, mvp);
-        gl.uniform1f(uPts.uScale, sceneFBO.h * 0.042);
-        gl.bindBuffer(gl.ARRAY_BUFFER, ptBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, ptData.subarray(0, pn * 7), gl.DYNAMIC_DRAW);
+        gl.depthMask(false); gl.useProgram(progPts); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        gl.uniformMatrix4fv(uPts.uMVP, false, mvp); gl.uniform1f(uPts.uScale, sceneFBO.h * 0.044);
+        gl.bindBuffer(gl.ARRAY_BUFFER, ptBuf); gl.bufferData(gl.ARRAY_BUFFER, ptData.subarray(0, pn * 7), gl.DYNAMIC_DRAW);
         gl.enableVertexAttribArray(aPts.pos); gl.vertexAttribPointer(aPts.pos, 3, gl.FLOAT, false, 28, 0);
         gl.enableVertexAttribArray(aPts.col); gl.vertexAttribPointer(aPts.col, 3, gl.FLOAT, false, 28, 12);
         gl.enableVertexAttribArray(aPts.size); gl.vertexAttribPointer(aPts.size, 1, gl.FLOAT, false, 28, 24);
-        gl.drawArrays(gl.POINTS, 0, pn);
+        gl.drawArrays(gl.POINTS, 0, pn); gl.depthMask(true);
       }
-      gl.depthMask(true);
-      gl.disable(gl.DEPTH_TEST);
-      gl.disable(gl.BLEND);
+      gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
 
-      // --- Pass 2: GPU Micro-ASCII Quantization -> asciiFBO ---
-      gl.bindFramebuffer(gl.FRAMEBUFFER, asciiFBO.fb);
-      gl.viewport(0, 0, asciiFBO.w, asciiFBO.h);
+      // Pass 2: Crisp 48px Micro-ASCII Quantization
+      gl.bindFramebuffer(gl.FRAMEBUFFER, asciiFBO.fb); gl.viewport(0, 0, asciiFBO.w, asciiFBO.h);
       gl.useProgram(progAscii);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sceneFBO.tex); gl.uniform1i(uAscii.uScene, 0);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, atlasTex); gl.uniform1i(uAscii.uAtlas, 1);
-      gl.uniform2f(uAscii.uGrid, cols, rows);
-      gl.uniform1f(uAscii.uTime, elapsed);
-      gl.uniform1f(uAscii.uStars, state.stars ? 1.0 : 0.0);
-      // Exact projected screen Y of world horizon y = 0
-      const waterY = Math.max(0.05, Math.min(0.65, (mvp[13] / Math.max(0.001, mvp[15])) * 0.5 + 0.5));
-      gl.uniform1f(uAscii.uWaterY, waterY);
-      gl.uniform3fv(uAscii.uSkyTop, palCur.skyTop);
-      gl.uniform3fv(uAscii.uSkyHorizon, palCur.skyHorizon);
-      gl.uniform3fv(uAscii.uWaterDeep, palCur.waterDeep);
-      gl.uniform3fv(uAscii.uMoonRim, palCur.moonRim);
-      gl.uniform3fv(uAscii.uLanternGlow, palCur.lanternGlow);
-      gl.uniform3fv(uAscii.uStarCol, palCur.star);
-      gl.uniform2f(uAscii.uPointer, pointer.active ? pointer.x : -1, pointer.active ? 1 - pointer.y : -1);
+      gl.uniform2f(uAscii.uGrid, cols, rows); gl.uniform1f(uAscii.uTime, elapsed); gl.uniform1f(uAscii.uStars, state.stars ? 1.0 : 0.0);
+      gl.uniform1f(uAscii.uWaterY, Math.max(0.06, Math.min(0.65, (mvp[13] / Math.max(0.001, mvp[15])) * 0.5 + 0.5)));
+      gl.uniform1f(uAscii.uMoonX, projX(mvp, mesh.moonPos));
+      gl.uniform1f(uAscii.uLant1X, projX(mvp, [mesh.lanterns[0].x, 0.34, mesh.lanterns[0].z]));
+      gl.uniform1f(uAscii.uLant2X, projX(mvp, [mesh.lanterns[1].x, 0.22, mesh.lanterns[1].z]));
+      gl.uniform3fv(uAscii.uSkyTop, palCur.skyTop); gl.uniform3fv(uAscii.uSkyHorizon, palCur.skyHorizon); gl.uniform3fv(uAscii.uWaterDeep, palCur.waterDeep);
+      gl.uniform3fv(uAscii.uMoonRim, palCur.moonRim); gl.uniform3fv(uAscii.uLanternGlow, palCur.lanternGlow); gl.uniform3fv(uAscii.uStarCol, palCur.star);
+      gl.uniform2f(uAscii.uPointer, ptr.active ? ptr.x : -1, ptr.active ? 1 - ptr.y : -1);
       gl.uniform4f(uAscii.uPulse, pulse.x, pulse.y, pulse.r, pulse.w);
-      drawQuad(progAscii, aQuadAscii);
+      gl.uniform4fv(uAscii.uRip0, ripples[0]); gl.uniform4fv(uAscii.uRip1, ripples[1]); gl.uniform4fv(uAscii.uRip2, ripples[2]); gl.uniform4fv(uAscii.uRip3, ripples[3]);
+      drawQuad(aQA);
 
-      // --- Pass 3: Separable Multi-Pass HDR Bloom (ping-pong half-res FBOs) ---
+      // Pass 3: Dual-scale HDR Bloom (tight sparkle + wide velvet halo)
       gl.useProgram(progBlur);
-      const tx = 1.6 / bloomA.w, ty = 1.6 / bloomA.h;
-      gl.bindFramebuffer(gl.FRAMEBUFFER, bloomA.fb);
-      gl.viewport(0, 0, bloomA.w, bloomA.h);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bT1.fb); gl.viewport(0, 0, bT1.w, bT1.h);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, asciiFBO.tex); gl.uniform1i(uBlur.uTex, 0);
-      gl.uniform2f(uBlur.uDir, tx, 0); gl.uniform1f(uBlur.uExtract, 1.0);
-      drawQuad(progBlur, aQuadBlur);
+      gl.uniform2f(uBlur.uDir, 1.3 / bT1.w, 0); gl.uniform1f(uBlur.uExtract, 1.0); drawQuad(aQB);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bT2.fb); gl.bindTexture(gl.TEXTURE_2D, bT1.tex);
+      gl.uniform2f(uBlur.uDir, 0, 1.3 / bT1.h); gl.uniform1f(uBlur.uExtract, 0.0); drawQuad(aQB);
 
-      gl.bindFramebuffer(gl.FRAMEBUFFER, bloomB.fb);
-      gl.bindTexture(gl.TEXTURE_2D, bloomA.tex);
-      gl.uniform2f(uBlur.uDir, 0, ty); gl.uniform1f(uBlur.uExtract, 0.0);
-      drawQuad(progBlur, aQuadBlur);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bW1.fb); gl.viewport(0, 0, bW1.w, bW1.h);
+      gl.bindTexture(gl.TEXTURE_2D, bT2.tex); gl.uniform2f(uBlur.uDir, 2.4 / bW1.w, 0); drawQuad(aQB);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bW2.fb); gl.bindTexture(gl.TEXTURE_2D, bW1.tex);
+      gl.uniform2f(uBlur.uDir, 0, 2.4 / bW1.h); drawQuad(aQB);
 
-      gl.bindFramebuffer(gl.FRAMEBUFFER, bloomA.fb);
-      gl.bindTexture(gl.TEXTURE_2D, bloomB.tex);
-      gl.uniform2f(uBlur.uDir, tx * 2.2, 0);
-      drawQuad(progBlur, aQuadBlur);
-
-      gl.bindFramebuffer(gl.FRAMEBUFFER, bloomB.fb);
-      gl.bindTexture(gl.TEXTURE_2D, bloomA.tex);
-      gl.uniform2f(uBlur.uDir, 0, ty * 2.2);
-      drawQuad(progBlur, aQuadBlur);
-
-      // --- Pass 4: Final Velvet Composite to Screen ---
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.viewport(0, 0, canvas.width, canvas.height);
+      // Pass 4: Composite to screen
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height);
       gl.useProgram(progComp);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, asciiFBO.tex); gl.uniform1i(uComp.uAscii, 0);
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, bloomB.tex); gl.uniform1i(uComp.uBloom, 1);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, bT2.tex); gl.uniform1i(uComp.uBloomTight, 1);
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, bW2.tex); gl.uniform1i(uComp.uBloomWide, 2);
       gl.uniform1f(uComp.uGlow, state.glow / 100);
-      drawQuad(progComp, aQuadComp);
+      drawQuad(aQC);
 
       drawMessage(state, introProg);
+    }
+
+    function setPtr(cx, cy) {
+      const r = canvas.getBoundingClientRect();
+      const nx = (cx - r.left) / Math.max(1, r.width), ny = (cy - r.top) / Math.max(1, r.height);
+      if (ptr.active) { ptr.vx = (nx - ptr.x) * 26; ptr.vy = (ptr.y - ny) * 26; }
+      ptr.x = nx; ptr.y = ny; ptr.wx = (nx - 0.5) * 12; ptr.wy = (0.7 - ny) * 6.8; ptr.active = true;
+      if (ny > 0.66 && Math.random() < 0.25) addRipple(nx, ny, 0.58);
     }
 
     return {
@@ -2074,296 +1980,136 @@ body.ui-hidden .restore-ui-btn:hover {
       stop() { if (rafId) cancelAnimationFrame(rafId); rafId = 0; },
       resize() { resize(false); },
       replayIntro() { introElapsed = 0; },
-      triggerCenterBurst() { burst(0.5, 0.42); },
-      pointerMove(cx, cy) {
-        const r = canvas.getBoundingClientRect();
-        pointer.x = (cx - r.left) / Math.max(1, r.width);
-        pointer.y = (cy - r.top) / Math.max(1, r.height);
-        pointer.active = true;
-      },
-      pointerLeave() { pointer.active = false; },
-      pointerBurst(cx, cy) {
-        const r = canvas.getBoundingClientRect();
-        burst((cx - r.left) / Math.max(1, r.width), (cy - r.top) / Math.max(1, r.height));
-      }
+      triggerCenterBurst() { burst(0.48, 0.40, 88); },
+      pointerMove: setPtr,
+      pointerDown(cx, cy) { setPtr(cx, cy); ptr.down = true; burst(ptr.x, ptr.y, 78); },
+      pointerUp() { if (ptr.down) { burst(ptr.x, ptr.y, 44); ptr.down = false; } },
+      pointerLeave() { ptr.active = false; ptr.down = false; }
     };
   }
 
-  window.SakuraV2.Renderer = { create: createRenderer };
+  window.SakuraV4.Renderer = { create: createRenderer };
 })();
 
 
 /* === js/app.js === */
-/* App controller for Sakura v2 (guaranteed listener binding + safe WebGL start) */
+/* App controller for Sakura v4 (hold-vortex, drag wind, water ripples, safe WebGL init) */
 (function () {
-  const STORAGE_KEY = 'sakura-ascii-v3-settings';
-
-  const DEFAULTS = {
-    palette: 'ink',
-    density: 120,
-    speed: 1.0,
-    wind: 40,
-    glow: 85,
-    petals: true,
-    fireflies: true,
-    stars: true,
-    message: ''
-  };
-
+  const STORAGE_KEY = 'sakura-ascii-v4-settings';
+  const DEFAULTS = { palette: 'ink', density: 130, speed: 1.0, wind: 42, glow: 90, petals: true, fireflies: true, stars: true, message: '' };
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function loadState() {
-    const state = Object.assign({}, DEFAULTS, { reducedMotion: motionQuery.matches });
+    const s = Object.assign({}, DEFAULTS, { reducedMotion: motionQuery.matches });
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (saved && typeof saved === 'object') {
-        if (window.SakuraV2.Palettes.MAP[saved.palette]) state.palette = saved.palette;
-        if (typeof saved.density === 'number') state.density = Math.max(60, Math.min(160, saved.density));
-        if (typeof saved.speed === 'number') state.speed = Math.max(0.2, Math.min(2.0, saved.speed));
-        if (typeof saved.wind === 'number') state.wind = Math.max(0, Math.min(100, saved.wind));
-        if (typeof saved.glow === 'number') state.glow = Math.max(0, Math.min(150, saved.glow));
-        if (typeof saved.petals === 'boolean') state.petals = saved.petals;
-        if (typeof saved.fireflies === 'boolean') state.fireflies = saved.fireflies;
-        if (typeof saved.stars === 'boolean') state.stars = saved.stars;
-        if (typeof saved.message === 'string') state.message = saved.message.slice(0, 32);
+      const sv = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (sv && typeof sv === 'object') {
+        if (window.SakuraV4.Palettes.MAP[sv.palette]) s.palette = sv.palette;
+        if (typeof sv.density === 'number') s.density = Math.max(60, Math.min(160, sv.density));
+        if (typeof sv.speed === 'number') s.speed = Math.max(0.2, Math.min(2.0, sv.speed));
+        if (typeof sv.wind === 'number') s.wind = Math.max(0, Math.min(100, sv.wind));
+        if (typeof sv.glow === 'number') s.glow = Math.max(0, Math.min(150, sv.glow));
+        if (typeof sv.petals === 'boolean') s.petals = sv.petals;
+        if (typeof sv.fireflies === 'boolean') s.fireflies = sv.fireflies;
+        if (typeof sv.stars === 'boolean') s.stars = sv.stars;
+        if (typeof sv.message === 'string') s.message = sv.message.slice(0, 32);
       }
     } catch (_) {}
-    return state;
+    return s;
   }
-
-  function saveState(state) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        palette: state.palette,
-        density: state.density,
-        speed: state.speed,
-        wind: state.wind,
-        glow: state.glow,
-        petals: state.petals,
-        fireflies: state.fireflies,
-        stars: state.stars,
-        message: state.message
-      }));
-    } catch (_) {}
+  function saveState(s) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ palette: s.palette, density: s.density, speed: s.speed, wind: s.wind, glow: s.glow, petals: s.petals, fireflies: s.fireflies, stars: s.stars, message: s.message })); } catch (_) {}
   }
 
   function init() {
-    const canvas = document.getElementById('scene-canvas');
-    const msgCanvas = document.getElementById('msg-canvas');
-    const introCaption = document.getElementById('intro-caption');
-    const brandReplay = document.getElementById('brand-replay');
-    const settingsToggle = document.getElementById('settings-toggle');
-    const settingsDrawer = document.getElementById('settings-drawer');
-    const settingsClose = document.getElementById('settings-close');
-    const hideUiBtn = document.getElementById('hide-ui-btn');
-    const restoreUiBtn = document.getElementById('restore-ui-btn');
-    const uiToast = document.getElementById('ui-toast');
-    const messageInput = document.getElementById('message-input');
-    const messageClear = document.getElementById('message-clear');
-    const densitySlider = document.getElementById('density-slider');
-    const densityValue = document.getElementById('density-value');
-    const speedSlider = document.getElementById('speed-slider');
-    const speedValue = document.getElementById('speed-value');
-    const windSlider = document.getElementById('wind-slider');
-    const windValue = document.getElementById('wind-value');
-    const glowSlider = document.getElementById('glow-slider');
-    const glowValue = document.getElementById('glow-value');
-    const togglePetals = document.getElementById('toggle-petals');
-    const toggleFireflies = document.getElementById('toggle-fireflies');
-    const toggleStars = document.getElementById('toggle-stars');
-    const replayBtn = document.getElementById('replay-btn');
-    const resetBtn = document.getElementById('reset-btn');
+    const $ = (id) => document.getElementById(id);
+    const canvas = $('scene-canvas'), msgCanvas = $('msg-canvas'), introCaption = $('intro-caption');
+    const brandReplay = $('brand-replay'), settingsToggle = $('settings-toggle'), settingsDrawer = $('settings-drawer');
+    const settingsClose = $('settings-close'), hideUiBtn = $('hide-ui-btn'), restoreUiBtn = $('restore-ui-btn'), uiToast = $('ui-toast');
+    const messageInput = $('message-input'), messageClear = $('message-clear');
+    const densitySlider = $('density-slider'), densityValue = $('density-value');
+    const speedSlider = $('speed-slider'), speedValue = $('speed-value');
+    const windSlider = $('wind-slider'), windValue = $('wind-value');
+    const glowSlider = $('glow-slider'), glowValue = $('glow-value');
+    const togglePetals = $('toggle-petals'), toggleFireflies = $('toggle-fireflies'), toggleStars = $('toggle-stars');
+    const replayBtn = $('replay-btn'), resetBtn = $('reset-btn');
     const paletteInputs = document.querySelectorAll('input[name="palette"]');
 
     const state = loadState();
-    let introTimer = 0, toastTimer = 0, resizeTimer = 0, lastTapTs = 0;
-    let renderer = null;
+    let introTimer = 0, toastTimer = 0, resizeTimer = 0, lastTapTs = 0, renderer = null;
 
     function syncControls() {
-      messageInput.value = state.message;
-      messageClear.hidden = state.message.length === 0;
-      densitySlider.value = String(state.density);
-      densityValue.textContent = `${state.density}%`;
-      speedSlider.value = state.speed.toFixed(1);
-      speedValue.textContent = `${state.speed.toFixed(1)}x`;
-      windSlider.value = String(state.wind);
-      windValue.textContent = `${state.wind}%`;
-      glowSlider.value = String(state.glow);
-      glowValue.textContent = `${state.glow}%`;
-      togglePetals.checked = state.petals;
-      toggleFireflies.checked = state.fireflies;
-      toggleStars.checked = state.stars;
-      for (let i = 0; i < paletteInputs.length; i++) {
-        paletteInputs[i].checked = paletteInputs[i].value === state.palette;
-      }
+      messageInput.value = state.message; messageClear.hidden = state.message.length === 0;
+      densitySlider.value = String(state.density); densityValue.textContent = `${state.density}%`;
+      speedSlider.value = state.speed.toFixed(1); speedValue.textContent = `${state.speed.toFixed(1)}x`;
+      windSlider.value = String(state.wind); windValue.textContent = `${state.wind}%`;
+      glowSlider.value = String(state.glow); glowValue.textContent = `${state.glow}%`;
+      togglePetals.checked = state.petals; toggleFireflies.checked = state.fireflies; toggleStars.checked = state.stars;
+      for (let i = 0; i < paletteInputs.length; i++) paletteInputs[i].checked = paletteInputs[i].value === state.palette;
     }
+    const hideCaption = () => { if (introTimer) { clearTimeout(introTimer); introTimer = 0; } if (introCaption) introCaption.classList.add('is-hidden'); };
+    const replayIntro = () => { if (introCaption) introCaption.classList.remove('is-hidden'); if (renderer) renderer.replayIntro(); if (introTimer) clearTimeout(introTimer); introTimer = setTimeout(hideCaption, state.reducedMotion ? 2600 : 5200); };
+    const setDrawerOpen = (open) => { settingsDrawer.classList.toggle('is-open', open); settingsDrawer.setAttribute('aria-hidden', open ? 'false' : 'true'); settingsToggle.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) hideCaption(); };
+    const showToast = () => { uiToast.classList.add('is-visible'); uiToast.setAttribute('aria-hidden', 'false'); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(() => { uiToast.classList.remove('is-visible'); uiToast.setAttribute('aria-hidden', 'true'); }, 2400); };
+    const setUiHidden = (hidden) => { document.body.classList.toggle('ui-hidden', hidden); document.body.classList.toggle('ui-visible', !hidden); if (hidden) { setDrawerOpen(false); hideCaption(); showToast(); } else if (toastTimer) { clearTimeout(toastTimer); uiToast.classList.remove('is-visible'); uiToast.setAttribute('aria-hidden', 'true'); } };
+    const commit = () => saveState(state);
 
-    function hideCaption() {
-      if (introTimer) { clearTimeout(introTimer); introTimer = 0; }
-      if (introCaption) introCaption.classList.add('is-hidden');
-    }
-
-    function replayIntro() {
-      if (introCaption) introCaption.classList.remove('is-hidden');
-      if (renderer) renderer.replayIntro();
-      if (introTimer) clearTimeout(introTimer);
-      introTimer = setTimeout(hideCaption, state.reducedMotion ? 2600 : 4800);
-    }
-
-    function setDrawerOpen(open) {
-      settingsDrawer.classList.toggle('is-open', open);
-      settingsDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-      settingsToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) hideCaption();
-    }
-
-    function showToast() {
-      uiToast.classList.add('is-visible');
-      uiToast.setAttribute('aria-hidden', 'false');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        uiToast.classList.remove('is-visible');
-        uiToast.setAttribute('aria-hidden', 'true');
-      }, 2400);
-    }
-
-    function setUiHidden(hidden) {
-      document.body.classList.toggle('ui-hidden', hidden);
-      document.body.classList.toggle('ui-visible', !hidden);
-      if (hidden) {
-        setDrawerOpen(false);
-        hideCaption();
-        showToast();
-      } else if (toastTimer) {
-        clearTimeout(toastTimer);
-        uiToast.classList.remove('is-visible');
-        uiToast.setAttribute('aria-hidden', 'true');
-      }
-    }
-
-    function commit() { saveState(state); }
-
-    // Bind ALL UI handlers BEFORE starting WebGL so controls always work
     brandReplay.addEventListener('click', replayIntro);
     replayBtn.addEventListener('click', () => { setDrawerOpen(false); replayIntro(); });
     settingsToggle.addEventListener('click', () => setDrawerOpen(!settingsDrawer.classList.contains('is-open')));
     settingsClose.addEventListener('click', () => setDrawerOpen(false));
     hideUiBtn.addEventListener('click', () => setUiHidden(true));
     restoreUiBtn.addEventListener('click', () => setUiHidden(false));
-
-    messageInput.addEventListener('input', () => {
-      state.message = messageInput.value.slice(0, 32);
-      messageClear.hidden = state.message.length === 0;
-      commit();
-    });
-    messageClear.addEventListener('click', () => {
-      state.message = '';
-      messageInput.value = '';
-      messageClear.hidden = true;
-      messageInput.focus();
-      commit();
-    });
-
-    for (let i = 0; i < paletteInputs.length; i++) {
-      paletteInputs[i].addEventListener('change', (e) => {
-        if (e.target.checked) { state.palette = e.target.value; commit(); }
-      });
-    }
-
-    densitySlider.addEventListener('input', () => {
-      state.density = Number(densitySlider.value);
-      densityValue.textContent = `${state.density}%`;
-      if (renderer) renderer.resize();
-      commit();
-    });
-    speedSlider.addEventListener('input', () => {
-      state.speed = Number(speedSlider.value);
-      speedValue.textContent = `${state.speed.toFixed(1)}x`;
-      commit();
-    });
-    windSlider.addEventListener('input', () => {
-      state.wind = Number(windSlider.value);
-      windValue.textContent = `${state.wind}%`;
-      commit();
-    });
-    glowSlider.addEventListener('input', () => {
-      state.glow = Number(glowSlider.value);
-      glowValue.textContent = `${state.glow}%`;
-      commit();
-    });
-
+    messageInput.addEventListener('input', () => { state.message = messageInput.value.slice(0, 32); messageClear.hidden = state.message.length === 0; commit(); });
+    messageClear.addEventListener('click', () => { state.message = ''; messageInput.value = ''; messageClear.hidden = true; messageInput.focus(); commit(); });
+    for (let i = 0; i < paletteInputs.length; i++) paletteInputs[i].addEventListener('change', (e) => { if (e.target.checked) { state.palette = e.target.value; commit(); } });
+    densitySlider.addEventListener('input', () => { state.density = Number(densitySlider.value); densityValue.textContent = `${state.density}%`; if (renderer) renderer.resize(); commit(); });
+    speedSlider.addEventListener('input', () => { state.speed = Number(speedSlider.value); speedValue.textContent = `${state.speed.toFixed(1)}x`; commit(); });
+    windSlider.addEventListener('input', () => { state.wind = Number(windSlider.value); windValue.textContent = `${state.wind}%`; commit(); });
+    glowSlider.addEventListener('input', () => { state.glow = Number(glowSlider.value); glowValue.textContent = `${state.glow}%`; commit(); });
     togglePetals.addEventListener('change', () => { state.petals = togglePetals.checked; commit(); });
     toggleFireflies.addEventListener('change', () => { state.fireflies = toggleFireflies.checked; commit(); });
     toggleStars.addEventListener('change', () => { state.stars = toggleStars.checked; commit(); });
-
-    resetBtn.addEventListener('click', () => {
-      Object.assign(state, DEFAULTS, { reducedMotion: motionQuery.matches });
-      syncControls();
-      if (renderer) renderer.resize();
-      commit();
-      replayIntro();
-    });
+    resetBtn.addEventListener('click', () => { Object.assign(state, DEFAULTS, { reducedMotion: motionQuery.matches }); syncControls(); if (renderer) renderer.resize(); commit(); replayIntro(); });
 
     canvas.addEventListener('pointermove', (e) => { if (renderer) renderer.pointerMove(e.clientX, e.clientY); }, { passive: true });
+    canvas.addEventListener('pointerup', () => { if (renderer) renderer.pointerUp(); }, { passive: true });
     canvas.addEventListener('pointerleave', () => { if (renderer) renderer.pointerLeave(); }, { passive: true });
     canvas.addEventListener('pointercancel', () => { if (renderer) renderer.pointerLeave(); }, { passive: true });
     canvas.addEventListener('pointerdown', (e) => {
       const now = performance.now();
-      if (document.body.classList.contains('ui-hidden') && now - lastTapTs < 320) {
-        setUiHidden(false); lastTapTs = 0; return;
-      }
+      if (document.body.classList.contains('ui-hidden') && now - lastTapTs < 320) { setUiHidden(false); lastTapTs = 0; return; }
       lastTapTs = now;
       hideCaption();
-      if (renderer) {
-        renderer.pointerBurst(e.clientX, e.clientY);
-        renderer.pointerMove(e.clientX, e.clientY);
-      }
+      if (renderer) renderer.pointerDown(e.clientX, e.clientY);
     }, { passive: true });
 
     window.addEventListener('keydown', (e) => {
       const tag = document.activeElement && document.activeElement.tagName;
-      if (e.key === 'Escape') {
-        if (document.body.classList.contains('ui-hidden')) setUiHidden(false);
-        else if (settingsDrawer.classList.contains('is-open')) setDrawerOpen(false);
-        return;
-      }
+      if (e.key === 'Escape') { if (document.body.classList.contains('ui-hidden')) setUiHidden(false); else if (settingsDrawer.classList.contains('is-open')) setDrawerOpen(false); return; }
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-      if (e.key === 'h' || e.key === 'H' || e.key === 'р' || e.key === 'Р') {
-        setUiHidden(!document.body.classList.contains('ui-hidden'));
-      } else if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') {
-        replayIntro();
-      } else if (e.code === 'Space') {
-        e.preventDefault(); hideCaption(); if (renderer) renderer.triggerCenterBurst();
-      }
+      if (e.key === 'h' || e.key === 'H' || e.key === 'р' || e.key === 'Р') setUiHidden(!document.body.classList.contains('ui-hidden'));
+      else if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') replayIntro();
+      else if (e.code === 'Space') { e.preventDefault(); hideCaption(); if (renderer) renderer.triggerCenterBurst(); }
     });
-
-    function onResize() {
-      if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => { if (renderer) renderer.resize(); }, 110);
-    }
+    const onResize = () => { if (resizeTimer) clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (renderer) renderer.resize(); }, 110); };
     window.addEventListener('resize', onResize, { passive: true });
     window.addEventListener('orientationchange', onResize, { passive: true });
-    if (motionQuery.addEventListener) {
-      motionQuery.addEventListener('change', (e) => { state.reducedMotion = e.matches; });
-    }
+    if (motionQuery.addEventListener) motionQuery.addEventListener('change', (e) => { state.reducedMotion = e.matches; });
 
     syncControls();
-    window.SakuraV2.Palettes.applyCSS(window.SakuraV2.Palettes.MAP[state.palette] || window.SakuraV2.Palettes.MAP.ink);
+    window.SakuraV4.Palettes.applyCSS(window.SakuraV4.Palettes.MAP[state.palette] || window.SakuraV4.Palettes.MAP.ink);
 
     try {
-      renderer = window.SakuraV2.Renderer.create(canvas, msgCanvas, () => state);
-      if (!renderer) {
-        introCaption.querySelector('.intro-line').textContent = 'WebGL недоступен в этом браузере.';
-        return;
-      }
+      renderer = window.SakuraV4.Renderer.create(canvas, msgCanvas, () => state);
+      if (!renderer) { introCaption.querySelector('.intro-line').textContent = 'WebGL недоступен в этом браузере.'; return; }
       renderer.start();
     } catch (err) {
       console.error('Renderer init error:', err);
       introCaption.querySelector('.intro-line').textContent = 'Ошибка WebGL: ' + (err && err.message ? err.message : err);
       return;
     }
-
-    introTimer = setTimeout(hideCaption, state.reducedMotion ? 2600 : 4800);
+    introTimer = setTimeout(hideCaption, state.reducedMotion ? 2600 : 5200);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
