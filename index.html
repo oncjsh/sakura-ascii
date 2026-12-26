@@ -3,39 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#070308">
-  <meta name="description" content="Гипердетализированная 3D micro-ASCII сцена цветущей сакуры над тихой водой с отражением, падающими лепестками и оптическим свечением.">
+  <meta name="theme-color" content="#050506">
+  <meta name="description" content="Интерактивная 3D micro-ASCII сцена цветущей сакуры над водой с отражением, падающими лепестками и свечением.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Сакура у воды</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMzBkMTciLz4KICA8Y2lyY2xlIGN4PSIzOCIgY3k9IjI0IiByPSIxMyIgZmlsbD0iI2ZmZTZkYyIgZmlsbC1vcGFjaXR5PSIwLjkyIi8+CiAgPGNpcmNsZSBjeD0iNDMiIGN5PSIyMSIgcj0iMTEiIGZpbGw9IiMxMzBkMTciLz4KICA8cGF0aCBkPSJNMTQgNDhDMjIgNDAgMjggMzMgMzcgMzFDMzIgMzQgMjYgNDAgMjIgNDhIMTRaIiBmaWxsPSIjZjNhOGMxIiBmaWxsLW9wYWNpdHk9IjAuODgiLz4KICA8cGF0aCBkPSJNMTIgNTJINTIiIHN0cm9rZT0iI2YzYThjMSIgc3Ryb2tlLW9wYWNpdHk9IjAuMzUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjI1IiByPSIyLjIiIGZpbGw9IiNmOGM4ZDgiLz4KICA8Y2lyY2xlIGN4PSIyOSIgY3k9IjE5IiByPSIxLjUiIGZpbGw9IiNmZmRjYTgiLz4KICA8Y2lyY2xlIGN4PSIxOSIgY3k9IjMxIiByPSIxLjciIGZpbGw9IiNlODgyYTYiLz4KPC9zdmc+Cg==">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
 :root {
-  --ui-bg: rgba(18, 12, 22, 0.72);
-  --ui-bg-hover: rgba(255, 255, 255, 0.08);
-  --ui-surface-subtle: rgba(255, 255, 255, 0.045);
-  --ui-border: rgba(248, 198, 214, 0.16);
-  --ui-text: #faecf1;
-  --ui-muted: rgba(244, 216, 226, 0.68);
-  --ui-accent: #f29eb8;
-  --ui-accent-text: #1b0f18;
-  --canvas-bg: rgb(10, 7, 15);
+  --ui-bg: rgba(10, 10, 12, 0.88);
+  --ui-border: rgba(255, 255, 255, 0.12);
+  --ui-text: #eae9e4;
+  --ui-muted: rgba(234, 233, 228, 0.56);
+  --ui-accent: #eae9e4;
+  --ui-accent-text: #0a0a0c;
+  --canvas-bg: #050506;
 
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-ui: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --text-lg: 1.25rem;
-  --text-body: 0.9375rem;
   --text-sm: 0.8125rem;
+  --text-body: 0.875rem;
+  --text-title: 1.0625rem;
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-fast: 180ms;
-  --t-mid: 280ms;
-  --t-slow: 620ms;
-
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -63,11 +57,9 @@ body {
   color: var(--ui-text);
   font-family: var(--font-ui);
   font-size: 16px;
-  line-height: 1.45;
+  line-height: 1.4;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   overscroll-behavior: none;
-  transition: background-color 700ms var(--ease-out);
 }
 
 button,
@@ -86,13 +78,14 @@ button {
 
 button:focus-visible,
 input:focus-visible {
-  outline: 2px solid var(--ui-accent);
+  outline: 1px solid var(--ui-accent);
   outline-offset: 2px;
 }
 
 #scene-canvas {
   position: fixed;
   inset: 0;
+  z-index: 1;
   width: 100vw;
   height: 100vh;
   height: 100dvh;
@@ -105,7 +98,17 @@ input:focus-visible {
   cursor: crosshair;
 }
 
-/* Top borderless floating bar */
+.msg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+}
+
+/* Raw, minimal exhibition header */
 .top-bar {
   position: fixed;
   top: 0;
@@ -115,229 +118,137 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: calc(14px + var(--safe-top)) calc(18px + var(--safe-right)) 14px calc(18px + var(--safe-left));
+  gap: 16px;
+  padding: calc(14px + var(--safe-top)) calc(20px + var(--safe-right)) 12px calc(20px + var(--safe-left));
   pointer-events: none;
-  transition: opacity var(--t-mid) var(--ease-out), transform var(--t-mid) var(--ease-out);
+  transition: opacity 260ms var(--ease), transform 260ms var(--ease);
 }
 
 .brand-mark {
   pointer-events: auto;
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  color: var(--ui-text);
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
-  min-height: 40px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ui-muted);
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
-  padding: 0 6px;
-  border-radius: 10px;
-  transition: opacity var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+  transition: color 160ms var(--ease);
 }
 
 .brand-mark:hover {
-  opacity: 0.86;
+  color: var(--ui-text);
 }
 
 .top-actions {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 18px;
 }
 
 .bar-control {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 40px;
-  min-width: 40px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background-color: var(--ui-bg);
-  border: 1px solid var(--ui-border);
-  color: var(--ui-text);
+  min-height: 36px;
+  font-family: var(--font-ui);
   font-size: var(--text-sm);
   font-weight: 500;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition:
-    background-color var(--t-fast) var(--ease-out),
-    border-color var(--t-fast) var(--ease-out),
-    transform var(--t-fast) var(--ease-out),
-    color var(--t-fast) var(--ease-out);
+  color: var(--ui-muted);
+  border-bottom: 1px solid transparent;
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
 }
 
-.bar-control:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: var(--ui-accent);
-}
-
-.bar-control:active {
-  transform: scale(0.97);
-}
-
+.bar-control:hover,
 .bar-control[aria-expanded='true'] {
-  background-color: var(--ui-accent);
-  border-color: var(--ui-accent);
-  color: var(--ui-accent-text);
+  color: var(--ui-text);
+  border-bottom-color: var(--ui-text);
 }
 
-/* Poetic intro dedication */
-.intro-overlay {
+/* Quiet corner dedication caption (never blocks the artwork!) */
+.intro-caption {
   position: fixed;
-  inset: 0;
-  z-index: 15;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: calc(72px + var(--safe-top)) calc(24px + var(--safe-right)) calc(48px + var(--safe-bottom)) calc(24px + var(--safe-left));
+  left: calc(20px + var(--safe-left));
+  bottom: calc(20px + var(--safe-bottom));
+  z-index: 10;
+  max-width: min(320px, calc(100vw - 40px - var(--safe-left) - var(--safe-right)));
   pointer-events: none;
   opacity: 1;
   transform: translateY(0);
-  transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out);
+  transition: opacity 550ms var(--ease), transform 550ms var(--ease);
 }
 
-.intro-overlay.is-hidden {
+.intro-caption.is-hidden {
   opacity: 0;
-  transform: translateY(-10px);
-  pointer-events: none;
-}
-
-.intro-overlay.is-hidden .intro-cta {
-  pointer-events: none;
+  transform: translateY(6px);
 }
 
 .intro-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.65rem, 6.4vw, 5.4rem);
+  font-family: var(--font-ui);
+  font-size: var(--text-title);
   font-weight: 500;
-  line-height: 0.96;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   color: var(--ui-text);
-  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.72), 0 0 60px rgba(0, 0, 0, 0.48);
-  animation: introRise 900ms var(--ease-out) both;
 }
 
 .intro-line {
-  margin: 18px 0 0;
-  max-width: 34ch;
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.2vw, 1.48rem);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.4;
-  color: var(--ui-text);
-  opacity: 0.92;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8), 0 0 36px rgba(0, 0, 0, 0.55);
-  animation: introRise 950ms 180ms var(--ease-out) both;
+  margin: 4px 0 0;
+  font-size: var(--text-sm);
+  color: var(--ui-muted);
 }
 
-.intro-cta {
-  pointer-events: auto;
-  margin-top: 28px;
-  min-height: 44px;
-  padding: 0 28px;
-  border-radius: 999px;
-  background-color: var(--ui-bg);
-  border: 1px solid var(--ui-border);
-  color: var(--ui-text);
-  font-size: var(--text-body);
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
-  animation: introRise 1000ms 340ms var(--ease-out) both;
-  transition:
-    background-color var(--t-fast) var(--ease-out),
-    border-color var(--t-fast) var(--ease-out),
-    color var(--t-fast) var(--ease-out),
-    transform var(--t-fast) var(--ease-out);
-}
-
-.intro-cta:hover {
-  background-color: var(--ui-accent);
-  border-color: var(--ui-accent);
-  color: var(--ui-accent-text);
-  transform: translateY(-1px);
-}
-
-.intro-cta:active {
-  transform: translateY(0) scale(0.98);
-}
-
-@keyframes introRise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Collapsible settings drawer */
+/* Crisp hairline settings panel (NO nested cards, NO invisible click blockers!) */
 .settings-drawer {
   position: fixed;
-  top: calc(68px + var(--safe-top));
-  right: calc(18px + var(--safe-right));
-  bottom: calc(18px + var(--safe-bottom));
+  top: calc(56px + var(--safe-top));
+  right: calc(20px + var(--safe-right));
+  bottom: calc(20px + var(--safe-bottom));
   z-index: 30;
-  width: min(336px, calc(100vw - 36px - var(--safe-left) - var(--safe-right)));
+  width: min(288px, calc(100vw - 40px - var(--safe-left) - var(--safe-right)));
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
   pointer-events: none;
+  visibility: hidden;
   opacity: 0;
-  transform: translateX(18px);
-  transition: opacity var(--t-mid) var(--ease-out), transform var(--t-mid) var(--ease-out);
+  transform: translateY(-6px);
+  transition: opacity 220ms var(--ease), transform 220ms var(--ease), visibility 0ms linear 220ms;
 }
 
 .settings-drawer.is-open {
-  opacity: 1;
-  transform: translateX(0);
   pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 220ms var(--ease), transform 220ms var(--ease), visibility 0ms;
 }
 
 .drawer-sheet {
   display: flex;
   flex-direction: column;
   max-height: 100%;
-  border-radius: 20px;
   background-color: var(--ui-bg);
   border: 1px solid var(--ui-border);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.44);
+  border-radius: 4px;
   overflow: hidden;
-}
-
-.drawer-handle {
-  display: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .drawer-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 20px 14px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--ui-border);
 }
 
 .drawer-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
   font-weight: 500;
-  letter-spacing: -0.01em;
   color: var(--ui-text);
 }
 
@@ -345,15 +256,13 @@ input:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
+  width: 28px;
+  height: 28px;
   color: var(--ui-muted);
-  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+  transition: color 150ms var(--ease);
 }
 
 .drawer-close:hover {
-  background-color: var(--ui-bg-hover);
   color: var(--ui-text);
 }
 
@@ -361,21 +270,10 @@ input:focus-visible {
   flex: 1 1 auto;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 18px 20px 16px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
-}
-
-.drawer-body::-webkit-scrollbar {
-  width: 5px;
-}
-
-.drawer-body::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
+  gap: 16px;
 }
 
 .control-group {
@@ -384,23 +282,21 @@ input:focus-visible {
   border: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .control-group + .control-group {
-  padding-top: 18px;
+  padding-top: 14px;
   border-top: 1px solid var(--ui-border);
 }
 
 .group-label {
   display: block;
-  padding: 0;
+  font-family: var(--font-mono);
   font-size: var(--text-sm);
-  font-weight: 500;
   color: var(--ui-muted);
 }
 
-/* Custom message input */
 .input-wrap {
   position: relative;
   display: flex;
@@ -409,71 +305,61 @@ input:focus-visible {
 
 .text-input {
   width: 100%;
-  min-height: 42px;
-  padding: 0 38px 0 13px;
-  border-radius: 12px;
-  background-color: var(--ui-surface-subtle);
+  height: 36px;
+  padding: 0 30px 0 10px;
+  border-radius: 2px;
+  background-color: transparent;
   border: 1px solid var(--ui-border);
   color: var(--ui-text);
   font-size: var(--text-body);
-  transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+  transition: border-color 150ms var(--ease);
 }
 
 .text-input::placeholder {
   color: var(--ui-muted);
-  opacity: 0.72;
-}
-
-.text-input:hover {
-  background-color: rgba(255, 255, 255, 0.075);
 }
 
 .text-input:focus {
   outline: none;
-  border-color: var(--ui-accent);
-  background-color: rgba(255, 255, 255, 0.085);
+  border-color: var(--ui-text);
 }
 
 .input-clear {
   position: absolute;
-  right: 6px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
   color: var(--ui-muted);
-  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
 }
 
 .input-clear:hover {
-  background-color: var(--ui-bg-hover);
   color: var(--ui-text);
 }
 
-/* Palette radio list */
+/* Minimal palette rows */
 .palette-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
 }
 
 .palette-option {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 40px;
-  padding: 6px 10px;
-  border-radius: 12px;
+  gap: 10px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 2px;
   cursor: pointer;
-  border: 1px solid transparent;
-  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+  transition: background-color 140ms var(--ease);
 }
 
 .palette-option:hover {
-  background-color: var(--ui-surface-subtle);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .palette-option input {
@@ -481,32 +367,20 @@ input:focus-visible {
   opacity: 0;
   width: 0;
   height: 0;
-  margin: 0;
 }
 
 .palette-swatch {
-  flex: 0 0 38px;
-  height: 20px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: linear-gradient(120deg, var(--c1) 0%, var(--c2) 58%, var(--c3) 100%);
-  transition: transform var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+  flex: 0 0 14px;
+  height: 14px;
+  border-radius: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(135deg, var(--c1) 0%, var(--c2) 55%, var(--c3) 100%);
 }
 
 .palette-name {
   font-size: var(--text-body);
   color: var(--ui-muted);
-  transition: color var(--t-fast) var(--ease-out);
-}
-
-.palette-option:has(input:checked) {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: var(--ui-accent);
-}
-
-.palette-option input:checked ~ .palette-swatch {
-  border-color: var(--ui-text);
-  transform: scale(1.04);
+  transition: color 140ms var(--ease);
 }
 
 .palette-option input:checked ~ .palette-name {
@@ -514,27 +388,29 @@ input:focus-visible {
   font-weight: 500;
 }
 
-.palette-option:has(input:focus-visible) {
-  outline: 2px solid var(--ui-accent);
-  outline-offset: 2px;
+.palette-option input:checked ~ .palette-swatch {
+  border-color: var(--ui-text);
 }
 
-/* Sliders */
+.palette-option:has(input:checked) {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+/* Flat hairline sliders */
 .sliders-group {
-  gap: 14px;
+  gap: 12px;
 }
 
 .slider-row {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 4px;
 }
 
 .slider-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
 }
 
 .slider-head label {
@@ -543,6 +419,7 @@ input:focus-visible {
 }
 
 .slider-head output {
+  font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--ui-muted);
   font-variant-numeric: tabular-nums;
@@ -552,55 +429,44 @@ input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 22px;
+  height: 20px;
   margin: 0;
   background: transparent;
   cursor: pointer;
 }
 
 input[type='range']::-webkit-slider-runnable-track {
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.28);
 }
 
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
-  margin-top: -6.5px;
-  border-radius: 50%;
-  background: var(--ui-accent);
-  border: 2px solid var(--canvas-bg);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
-}
-
-input[type='range']:hover::-webkit-slider-thumb,
-input[type='range']:active::-webkit-slider-thumb {
-  transform: scale(1.16);
+  width: 10px;
+  height: 10px;
+  margin-top: -4.5px;
+  border-radius: 1px;
+  background: var(--ui-text);
+  border: none;
 }
 
 input[type='range']::-moz-range-track {
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.28);
 }
 
 input[type='range']::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--ui-accent);
-  border: 2px solid var(--canvas-bg);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+  background: var(--ui-text);
+  border: none;
 }
 
-/* Toggle switches */
+/* Flat switches */
 .toggles-group {
-  gap: 8px;
+  gap: 4px;
 }
 
 .toggle-row {
@@ -608,8 +474,7 @@ input[type='range']::-moz-range-thumb {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 40px;
+  min-height: 32px;
   font-size: var(--text-body);
   color: var(--ui-text);
   cursor: pointer;
@@ -620,174 +485,111 @@ input[type='range']::-moz-range-thumb {
   opacity: 0;
   width: 0;
   height: 0;
-  margin: 0;
 }
 
-.toggle-track {
-  position: relative;
-  flex: 0 0 42px;
-  width: 42px;
-  height: 24px;
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.14);
-  border: 1px solid var(--ui-border);
-  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+.toggle-mark {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ui-muted);
+  transition: color 140ms var(--ease);
 }
 
-.toggle-track::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background-color: var(--ui-text);
-  opacity: 0.9;
-  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+.toggle-mark::before {
+  content: 'выкл';
 }
 
-.toggle-row input:checked + .toggle-track {
-  background-color: var(--ui-accent);
-  border-color: var(--ui-accent);
+.toggle-row input:checked + .toggle-mark {
+  color: var(--ui-text);
 }
 
-.toggle-row input:checked + .toggle-track::after {
-  transform: translateX(18px);
-  background-color: var(--ui-accent-text);
-  opacity: 1;
+.toggle-row input:checked + .toggle-mark::before {
+  content: 'вкл';
 }
 
-.toggle-row input:focus-visible + .toggle-track {
-  outline: 2px solid var(--ui-accent);
-  outline-offset: 2px;
-}
-
-/* Drawer footer */
 .drawer-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 20px 16px;
+  padding: 10px 16px 12px;
   border-top: 1px solid var(--ui-border);
 }
 
 .text-action {
-  min-height: 36px;
-  padding: 0 6px;
+  font-family: var(--font-mono);
   font-size: var(--text-sm);
-  font-weight: 500;
   color: var(--ui-muted);
-  border-radius: 8px;
-  transition: color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+  min-height: 30px;
+  transition: color 150ms var(--ease);
 }
 
 .text-action:hover {
   color: var(--ui-text);
-  background-color: var(--ui-bg-hover);
 }
 
-/* Pure immersion mode */
+/* Immersion restore control */
 .restore-ui-btn {
   position: fixed;
-  right: calc(18px + var(--safe-right));
-  bottom: calc(18px + var(--safe-bottom));
+  right: calc(20px + var(--safe-right));
+  bottom: calc(20px + var(--safe-bottom));
   z-index: 25;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background-color: var(--ui-bg);
-  border: 1px solid var(--ui-border);
-  color: var(--ui-text);
+  font-family: var(--font-mono);
   font-size: var(--text-sm);
-  font-weight: 500;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  color: var(--ui-text);
+  padding: 6px 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: 2px;
+  background-color: var(--ui-bg);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transform: translateY(8px);
-  transition:
-    opacity var(--t-mid) var(--ease-out),
-    transform var(--t-mid) var(--ease-out),
-    background-color var(--t-fast) var(--ease-out),
-    border-color var(--t-fast) var(--ease-out);
-}
-
-.restore-ui-btn:hover {
-  opacity: 1 !important;
-  border-color: var(--ui-accent);
-  background-color: rgba(255, 255, 255, 0.14);
+  transition: opacity 220ms var(--ease), visibility 0ms linear 220ms;
 }
 
 .ui-toast {
   position: fixed;
-  left: 50%;
-  bottom: calc(70px + var(--safe-bottom));
+  left: calc(20px + var(--safe-left));
+  bottom: calc(20px + var(--safe-bottom));
   z-index: 26;
-  max-width: calc(100vw - 40px - var(--safe-left) - var(--safe-right));
-  padding: 10px 18px;
-  border-radius: 999px;
-  background-color: var(--ui-bg);
-  border: 1px solid var(--ui-border);
-  color: var(--ui-text);
+  font-family: var(--font-mono);
   font-size: var(--text-sm);
-  text-align: center;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  color: var(--ui-muted);
   pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, 8px);
-  transition: opacity var(--t-mid) var(--ease-out), transform var(--t-mid) var(--ease-out);
+  transition: opacity 240ms var(--ease);
 }
 
 .ui-toast.is-visible {
-  opacity: 0.95;
-  transform: translate(-50%, 0);
+  opacity: 1;
 }
 
 body.ui-hidden .top-bar,
-body.ui-hidden .intro-overlay,
+body.ui-hidden .intro-caption,
 body.ui-hidden .settings-drawer {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
-body.ui-hidden .top-bar {
-  transform: translateY(-10px);
-}
-
 body.ui-hidden .restore-ui-btn {
-  opacity: 0.42;
+  opacity: 0.55;
+  visibility: visible;
   pointer-events: auto;
-  transform: translateY(0);
+  transition: opacity 220ms var(--ease), visibility 0ms;
 }
 
-/* Mobile bottom sheet & compact controls */
+body.ui-hidden .restore-ui-btn:hover {
+  opacity: 1;
+}
+
+/* Mobile adaptation */
 @media (max-width: 640px) {
   .top-bar {
     padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) 10px calc(14px + var(--safe-left));
   }
 
-  .bar-control {
+  .bar-control,
+  .brand-mark {
     min-height: 44px;
-    min-width: 44px;
-    padding: 0 12px;
-  }
-
-  .control-label-desktop {
-    display: none;
-  }
-
-  .intro-overlay {
-    padding: calc(64px + var(--safe-top)) calc(22px + var(--safe-right)) calc(44px + var(--safe-bottom)) calc(22px + var(--safe-left));
-  }
-
-  .intro-line {
-    max-width: 28ch;
   }
 
   .settings-drawer {
@@ -796,88 +598,21 @@ body.ui-hidden .restore-ui-btn {
     right: calc(10px + var(--safe-right));
     bottom: calc(10px + var(--safe-bottom));
     width: auto;
-    max-height: 76dvh;
-    transform: translateY(24px);
-  }
-
-  .settings-drawer.is-open {
-    transform: translateY(0);
-  }
-
-  .drawer-sheet {
-    border-radius: 22px;
-  }
-
-  .drawer-handle {
-    display: block;
-    width: 36px;
-    height: 4px;
-    margin: 10px auto 0;
-    border-radius: 999px;
-    background-color: rgba(255, 255, 255, 0.24);
-  }
-
-  .drawer-header {
-    padding: 10px 18px 12px;
-  }
-
-  .drawer-body {
-    padding: 14px 18px 14px;
-    gap: 16px;
-  }
-
-  .drawer-footer {
-    padding: 10px 18px 14px;
+    max-height: 70dvh;
+    transform: translateY(14px);
   }
 
   .restore-ui-btn {
-    min-height: 44px;
+    min-height: 40px;
     right: calc(14px + var(--safe-right));
     bottom: calc(14px + var(--safe-bottom));
   }
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html,
-  body,
-  .top-bar,
-  .brand-mark,
-  .bar-control,
-  .intro-overlay,
-  .intro-cta,
-  .settings-drawer,
-  .drawer-close,
-  .text-input,
-  .input-clear,
-  .palette-option,
-  .palette-swatch,
-  .palette-name,
-  .toggle-track,
-  .toggle-track::after,
-  .text-action,
-  .restore-ui-btn,
-  .ui-toast {
+  *, *::before, *::after {
     transition-duration: 0.01ms !important;
   }
-
-  .intro-title,
-  .intro-line,
-  .intro-cta {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
-
-.msg-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  pointer-events: none;
-  z-index: 4;
 }
 
 </style>
@@ -887,95 +622,61 @@ body.ui-hidden .restore-ui-btn {
   <canvas id="msg-canvas" class="msg-canvas" aria-hidden="true"></canvas>
 
   <header class="top-bar" id="top-bar">
-    <button type="button" class="brand-mark" id="brand-replay" title="Повторить появление" aria-label="Сакура у воды, повторить появление">
-      Сакура у воды
-    </button>
-
+    <button type="button" class="brand-mark" id="brand-replay" title="Повторить появление">сакура у воды</button>
     <div class="top-actions">
-      <button type="button" class="bar-control" id="settings-toggle" aria-expanded="false" aria-controls="settings-drawer">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <circle cx="9" cy="7" r="2" fill="currentColor"></circle>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
-          <line x1="4" y1="17" x2="20" y2="17"></line>
-          <circle cx="11" cy="17" r="2" fill="currentColor"></circle>
-        </svg>
-        <span class="control-label">Настройки</span>
-      </button>
-
-      <button type="button" class="bar-control" id="hide-ui-btn" aria-label="Скрыть интерфейс" title="Скрыть интерфейс (H)">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path>
-          <circle cx="12" cy="12" r="2.8"></circle>
-          <line x1="4" y1="4" x2="20" y2="20"></line>
-        </svg>
-        <span class="control-label control-label-desktop">Скрыть</span>
-      </button>
+      <button type="button" class="bar-control" id="settings-toggle" aria-expanded="false" aria-controls="settings-drawer">Настройки</button>
+      <button type="button" class="bar-control" id="hide-ui-btn" title="Скрыть интерфейс (H)">Скрыть</button>
     </div>
   </header>
 
-  <section class="intro-overlay" id="intro-overlay" aria-live="polite">
-    <h1 class="intro-title">Тишина у воды</h1>
-    <p class="intro-line">Вечер дышит светом, и каждый лепесток знает дорогу к воде.</p>
-    <button type="button" class="intro-cta" id="intro-enter">Прикоснуться</button>
-  </section>
+  <div class="intro-caption" id="intro-caption" aria-live="polite">
+    <h1 class="intro-title">Сакура у воды</h1>
+    <p class="intro-line">Коснитесь экрана, чтобы вызвать волну лепестков.</p>
+  </div>
 
   <aside class="settings-drawer" id="settings-drawer" aria-hidden="true" aria-label="Настройки сцены">
     <div class="drawer-sheet" role="dialog" aria-modal="false" aria-labelledby="drawer-title">
-      <div class="drawer-handle" aria-hidden="true"></div>
-
       <div class="drawer-header">
-        <h2 class="drawer-title" id="drawer-title">Атмосфера</h2>
-        <button type="button" class="drawer-close" id="settings-close" aria-label="Закрыть настройки">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-          </svg>
-        </button>
+        <h2 class="drawer-title" id="drawer-title">параметры</h2>
+        <button type="button" class="drawer-close" id="settings-close" aria-label="Закрыть настройки">×</button>
       </div>
 
       <div class="drawer-body">
         <div class="control-group">
-          <label class="group-label" for="message-input">Послание в небе</label>
+          <label class="group-label" for="message-input">послание</label>
           <div class="input-wrap">
-            <input id="message-input" class="text-input" type="text" maxlength="32" placeholder="Имя или тёплое слово..." autocomplete="off" spellcheck="false">
-            <button type="button" class="input-clear" id="message-clear" aria-label="Очистить послание" hidden>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-              </svg>
-            </button>
+            <input id="message-input" class="text-input" type="text" maxlength="32" placeholder="Имя или строка..." autocomplete="off" spellcheck="false">
+            <button type="button" class="input-clear" id="message-clear" aria-label="Очистить послание" hidden>×</button>
           </div>
         </div>
 
-        <fieldset class="control-group palette-group">
-          <legend class="group-label">Палитра</legend>
-          <div class="palette-list" id="palette-list" role="radiogroup" aria-label="Выбор цветовой палитры">
+        <fieldset class="control-group">
+          <legend class="group-label">палитра</legend>
+          <div class="palette-list" role="radiogroup" aria-label="Выбор цветовой палитры">
             <label class="palette-option">
-              <input type="radio" name="palette" value="rose" checked>
-              <span class="palette-swatch" style="--c1:#070308;--c2:#e0588d;--c3:#ffe8f1" aria-hidden="true"></span>
-              <span class="palette-name">Ночная роза</span>
-            </label>
-            <label class="palette-option">
-              <input type="radio" name="palette" value="sunset">
-              <span class="palette-swatch" style="--c1:#0b0506;--c2:#eb6e4e;--c3:#ffd8a2" aria-hidden="true"></span>
-              <span class="palette-name">Тёплый закат</span>
-            </label>
-            <label class="palette-option">
-              <input type="radio" name="palette" value="moonlight">
-              <span class="palette-swatch" style="--c1:#04070f;--c2:#72a8ee;--c3:#ebf4ff" aria-hidden="true"></span>
-              <span class="palette-name">Лунный свет</span>
+              <input type="radio" name="palette" value="ink" checked>
+              <span class="palette-swatch" style="--c1:#050506;--c2:#c8728a;--c3:#f2e8eb" aria-hidden="true"></span>
+              <span class="palette-name">Ночная тушь</span>
             </label>
             <label class="palette-option">
               <input type="radio" name="palette" value="gold">
-              <span class="palette-swatch" style="--c1:#080604;--c2:#d89b44;--c3:#fff0be" aria-hidden="true"></span>
-              <span class="palette-name">Мягкое золото</span>
+              <span class="palette-swatch" style="--c1:#050504;--c2:#be8b42;--c3:#f4e4bd" aria-hidden="true"></span>
+              <span class="palette-name">Тёплое золото</span>
             </label>
             <label class="palette-option">
-              <input type="radio" name="palette" value="mono">
-              <span class="palette-swatch" style="--c1:#060607;--c2:#96969e;--c3:#f5f5f2" aria-hidden="true"></span>
-              <span class="palette-name">Тихий монохром</span>
+              <input type="radio" name="palette" value="moon">
+              <span class="palette-swatch" style="--c1:#040609;--c2:#6e8db2;--c3:#e4ecf5" aria-hidden="true"></span>
+              <span class="palette-name">Лунный мел</span>
+            </label>
+            <label class="palette-option">
+              <input type="radio" name="palette" value="ember">
+              <span class="palette-swatch" style="--c1:#070404;--c2:#b85642;--c3:#f2d3be" aria-hidden="true"></span>
+              <span class="palette-name">Угли заката</span>
+            </label>
+            <label class="palette-option">
+              <input type="radio" name="palette" value="silver">
+              <span class="palette-swatch" style="--c1:#040404;--c2:#86868a;--c3:#f0f0ec" aria-hidden="true"></span>
+              <span class="palette-name">Серебро</span>
             </label>
           </div>
         </fieldset>
@@ -984,9 +685,9 @@ body.ui-hidden .restore-ui-btn {
           <div class="slider-row">
             <div class="slider-head">
               <label for="density-slider">Детализация</label>
-              <output id="density-value" for="density-slider">110%</output>
+              <output id="density-value" for="density-slider">120%</output>
             </div>
-            <input id="density-slider" type="range" min="60" max="160" step="5" value="110">
+            <input id="density-slider" type="range" min="60" max="160" step="5" value="120">
           </div>
 
           <div class="slider-row">
@@ -1000,17 +701,17 @@ body.ui-hidden .restore-ui-btn {
           <div class="slider-row">
             <div class="slider-head">
               <label for="wind-slider">Ветер</label>
-              <output id="wind-value" for="wind-slider">45%</output>
+              <output id="wind-value" for="wind-slider">40%</output>
             </div>
-            <input id="wind-slider" type="range" min="0" max="100" step="5" value="45">
+            <input id="wind-slider" type="range" min="0" max="100" step="5" value="40">
           </div>
 
           <div class="slider-row">
             <div class="slider-head">
               <label for="glow-slider">Свечение</label>
-              <output id="glow-value" for="glow-slider">90%</output>
+              <output id="glow-value" for="glow-slider">85%</output>
             </div>
-            <input id="glow-slider" type="range" min="0" max="150" step="5" value="90">
+            <input id="glow-slider" type="range" min="0" max="150" step="5" value="85">
           </div>
         </div>
 
@@ -1018,181 +719,175 @@ body.ui-hidden .restore-ui-btn {
           <label class="toggle-row" for="toggle-petals">
             <span>Падающие лепестки</span>
             <input id="toggle-petals" type="checkbox" checked>
-            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-mark" aria-hidden="true"></span>
           </label>
           <label class="toggle-row" for="toggle-fireflies">
             <span>Светлячки</span>
             <input id="toggle-fireflies" type="checkbox" checked>
-            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-mark" aria-hidden="true"></span>
           </label>
           <label class="toggle-row" for="toggle-stars">
-            <span>Мерцающие звёзды</span>
+            <span>Звёзды</span>
             <input id="toggle-stars" type="checkbox" checked>
-            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-mark" aria-hidden="true"></span>
           </label>
         </div>
       </div>
 
       <div class="drawer-footer">
-        <button type="button" class="text-action" id="replay-btn">Повторить появление</button>
-        <button type="button" class="text-action" id="reset-btn">Сбросить</button>
+        <button type="button" class="text-action" id="replay-btn">повторить</button>
+        <button type="button" class="text-action" id="reset-btn">сбросить</button>
       </div>
     </div>
   </aside>
 
-  <button type="button" class="restore-ui-btn" id="restore-ui-btn" aria-label="Вернуть интерфейс" title="Вернуть интерфейс (H или Esc)">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path>
-      <circle cx="12" cy="12" r="2.8"></circle>
-    </svg>
-    <span>Показать</span>
-  </button>
+  <button type="button" class="restore-ui-btn" id="restore-ui-btn" aria-label="Показать интерфейс">показать</button>
 
   <div class="ui-toast" id="ui-toast" role="status" aria-live="polite" aria-hidden="true">
-    Коснитесь дважды или нажмите Esc, чтобы вернуть интерфейс
+    двойной тап или Esc
   </div>
 
 <script>
 /* === js/palettes.js === */
-/* Velvet-dark HDR palettes for 3D WebGL micro-ASCII sakura over still water */
+/* Restrained, photographic dark palettes for micro-ASCII sakura */
 (function () {
   window.SakuraV2 = window.SakuraV2 || {};
 
   const PALETTES = {
-    rose: {
-      id: 'rose',
-      name: 'Ночная роза',
-      swatch: ['#070308', '#e0588d', '#ffe8f1'],
-      uiBg: 'rgba(13, 7, 13, 0.72)',
-      uiBorder: 'rgba(255, 198, 222, 0.16)',
-      uiText: '#fff0f6',
-      uiMuted: 'rgba(246, 208, 226, 0.68)',
-      uiAccent: '#f294ba',
-      uiAccentText: '#1c0b14',
-      skyTop: [0.018, 0.008, 0.022],
-      skyHorizon: [0.068, 0.026, 0.056],
-      waterDeep: [0.010, 0.005, 0.014],
-      barkDark: [0.16, 0.08, 0.13],
-      barkLit: [0.56, 0.30, 0.42],
-      blossomCore: [1.00, 0.92, 0.96],
-      blossomDeep: [0.76, 0.18, 0.44],
-      blossomMid: [0.96, 0.48, 0.68],
-      blossomEdge: [1.00, 0.84, 0.92],
-      stamen: [1.00, 0.82, 0.42],
-      moon: [1.00, 0.93, 0.90],
-      moonRim: [0.96, 0.72, 0.82],
-      lanternCore: [1.00, 0.94, 0.72],
-      lanternGlow: [1.00, 0.58, 0.24],
-      mist: [0.58, 0.30, 0.46],
-      star: [1.00, 0.90, 0.96]
-    },
-    sunset: {
-      id: 'sunset',
-      name: 'Тёплый закат',
-      swatch: ['#0b0506', '#eb6e4e', '#ffd8a2'],
-      uiBg: 'rgba(20, 9, 10, 0.74)',
-      uiBorder: 'rgba(255, 198, 160, 0.18)',
-      uiText: '#fff2e8',
-      uiMuted: 'rgba(252, 208, 184, 0.68)',
-      uiAccent: '#ff9f72',
-      uiAccentText: '#220d08',
-      skyTop: [0.026, 0.010, 0.018],
-      skyHorizon: [0.115, 0.036, 0.032],
-      waterDeep: [0.014, 0.006, 0.010],
-      barkDark: [0.18, 0.08, 0.08],
-      barkLit: [0.64, 0.30, 0.24],
-      blossomCore: [1.00, 0.95, 0.82],
-      blossomDeep: [0.84, 0.22, 0.24],
-      blossomMid: [1.00, 0.52, 0.38],
-      blossomEdge: [1.00, 0.82, 0.62],
-      stamen: [1.00, 0.90, 0.48],
-      moon: [1.00, 0.90, 0.68],
-      moonRim: [1.00, 0.64, 0.38],
-      lanternCore: [1.00, 0.96, 0.76],
-      lanternGlow: [1.00, 0.66, 0.22],
-      mist: [0.70, 0.32, 0.28],
-      star: [1.00, 0.92, 0.78]
-    },
-    moonlight: {
-      id: 'moonlight',
-      name: 'Лунный свет',
-      swatch: ['#04070f', '#72a8ee', '#ebf4ff'],
-      uiBg: 'rgba(7, 13, 24, 0.74)',
-      uiBorder: 'rgba(182, 214, 255, 0.16)',
-      uiText: '#eef6ff',
-      uiMuted: 'rgba(194, 218, 248, 0.68)',
-      uiAccent: '#90c2f8',
-      uiAccentText: '#081424',
-      skyTop: [0.008, 0.016, 0.036],
-      skyHorizon: [0.028, 0.062, 0.122],
-      waterDeep: [0.006, 0.012, 0.028],
-      barkDark: [0.08, 0.12, 0.20],
-      barkLit: [0.38, 0.52, 0.76],
-      blossomCore: [0.96, 0.99, 1.00],
-      blossomDeep: [0.24, 0.46, 0.86],
-      blossomMid: [0.60, 0.80, 0.99],
-      blossomEdge: [0.88, 0.95, 1.00],
-      stamen: [1.00, 0.92, 0.70],
-      moon: [0.95, 0.98, 1.00],
-      moonRim: [0.68, 0.84, 1.00],
-      lanternCore: [1.00, 0.95, 0.82],
-      lanternGlow: [0.76, 0.88, 1.00],
-      mist: [0.34, 0.52, 0.82],
-      star: [0.90, 0.95, 1.00]
+    ink: {
+      id: 'ink',
+      name: 'Ночная тушь',
+      swatch: ['#050506', '#c8728a', '#f2e8eb'],
+      uiBg: 'rgba(10, 10, 12, 0.88)',
+      uiBorder: 'rgba(255, 255, 255, 0.12)',
+      uiText: '#eae9e4',
+      uiMuted: 'rgba(234, 233, 228, 0.56)',
+      uiAccent: '#eae9e4',
+      uiAccentText: '#0a0a0c',
+      skyTop: [0.008, 0.008, 0.011],
+      skyHorizon: [0.022, 0.018, 0.024],
+      waterDeep: [0.005, 0.005, 0.008],
+      barkDark: [0.14, 0.11, 0.11],
+      barkLit: [0.52, 0.43, 0.42],
+      blossomCore: [1.00, 0.94, 0.92],
+      blossomDeep: [0.62, 0.24, 0.34],
+      blossomMid: [0.84, 0.56, 0.64],
+      blossomEdge: [0.97, 0.90, 0.92],
+      stamen: [0.96, 0.78, 0.42],
+      moon: [0.96, 0.94, 0.89],
+      moonRim: [0.76, 0.74, 0.72],
+      lanternCore: [1.00, 0.92, 0.70],
+      lanternGlow: [0.96, 0.60, 0.28],
+      mist: [0.34, 0.30, 0.34],
+      star: [0.94, 0.93, 0.90]
     },
     gold: {
       id: 'gold',
-      name: 'Мягкое золото',
-      swatch: ['#080604', '#d89b44', '#fff0be'],
-      uiBg: 'rgba(16, 12, 7, 0.74)',
-      uiBorder: 'rgba(248, 210, 140, 0.18)',
-      uiText: '#fff6e2',
-      uiMuted: 'rgba(242, 214, 166, 0.68)',
-      uiAccent: '#e6ba6e',
-      uiAccentText: '#1b1206',
-      skyTop: [0.018, 0.014, 0.008],
-      skyHorizon: [0.082, 0.056, 0.024],
-      waterDeep: [0.010, 0.008, 0.004],
-      barkDark: [0.16, 0.10, 0.06],
-      barkLit: [0.58, 0.40, 0.22],
-      blossomCore: [1.00, 0.96, 0.82],
-      blossomDeep: [0.68, 0.40, 0.12],
-      blossomMid: [0.94, 0.68, 0.30],
-      blossomEdge: [1.00, 0.90, 0.64],
-      stamen: [1.00, 0.92, 0.56],
-      moon: [1.00, 0.94, 0.78],
-      moonRim: [0.92, 0.72, 0.38],
-      lanternCore: [1.00, 0.96, 0.78],
-      lanternGlow: [1.00, 0.68, 0.24],
-      mist: [0.56, 0.42, 0.22],
-      star: [1.00, 0.92, 0.74]
+      name: 'Тёплое золото',
+      swatch: ['#050504', '#be8b42', '#f4e4bd'],
+      uiBg: 'rgba(11, 10, 8, 0.88)',
+      uiBorder: 'rgba(244, 228, 189, 0.14)',
+      uiText: '#efeadd',
+      uiMuted: 'rgba(239, 234, 221, 0.56)',
+      uiAccent: '#e2c284',
+      uiAccentText: '#0b0a08',
+      skyTop: [0.009, 0.008, 0.006],
+      skyHorizon: [0.026, 0.020, 0.012],
+      waterDeep: [0.005, 0.004, 0.003],
+      barkDark: [0.16, 0.12, 0.08],
+      barkLit: [0.54, 0.40, 0.26],
+      blossomCore: [1.00, 0.95, 0.82],
+      blossomDeep: [0.58, 0.36, 0.14],
+      blossomMid: [0.84, 0.64, 0.32],
+      blossomEdge: [0.98, 0.90, 0.68],
+      stamen: [1.00, 0.88, 0.50],
+      moon: [0.98, 0.93, 0.80],
+      moonRim: [0.80, 0.68, 0.44],
+      lanternCore: [1.00, 0.94, 0.74],
+      lanternGlow: [0.98, 0.64, 0.26],
+      mist: [0.36, 0.28, 0.18],
+      star: [0.96, 0.92, 0.80]
     },
-    mono: {
-      id: 'mono',
-      name: 'Тихий монохром',
-      swatch: ['#060607', '#96969e', '#f5f5f2'],
-      uiBg: 'rgba(12, 12, 14, 0.74)',
-      uiBorder: 'rgba(232, 232, 236, 0.16)',
-      uiText: '#f4f4f2',
-      uiMuted: 'rgba(216, 216, 222, 0.68)',
-      uiAccent: '#e2e2dd',
-      uiAccentText: '#121214',
-      skyTop: [0.012, 0.012, 0.015],
-      skyHorizon: [0.055, 0.055, 0.064],
-      waterDeep: [0.008, 0.008, 0.010],
-      barkDark: [0.12, 0.12, 0.14],
-      barkLit: [0.46, 0.46, 0.50],
+    moon: {
+      id: 'moon',
+      name: 'Лунный мел',
+      swatch: ['#040609', '#6e8db2', '#e4ecf5'],
+      uiBg: 'rgba(8, 10, 14, 0.88)',
+      uiBorder: 'rgba(220, 232, 246, 0.13)',
+      uiText: '#e6edf4',
+      uiMuted: 'rgba(230, 237, 244, 0.56)',
+      uiAccent: '#c4d6ea',
+      uiAccentText: '#080a0e',
+      skyTop: [0.006, 0.009, 0.016],
+      skyHorizon: [0.018, 0.028, 0.046],
+      waterDeep: [0.004, 0.006, 0.011],
+      barkDark: [0.10, 0.12, 0.16],
+      barkLit: [0.38, 0.46, 0.58],
+      blossomCore: [0.95, 0.97, 1.00],
+      blossomDeep: [0.28, 0.42, 0.62],
+      blossomMid: [0.58, 0.72, 0.88],
+      blossomEdge: [0.90, 0.94, 0.98],
+      stamen: [0.98, 0.88, 0.62],
+      moon: [0.94, 0.96, 1.00],
+      moonRim: [0.64, 0.74, 0.88],
+      lanternCore: [1.00, 0.92, 0.74],
+      lanternGlow: [0.88, 0.76, 0.54],
+      mist: [0.24, 0.32, 0.44],
+      star: [0.90, 0.94, 0.98]
+    },
+    ember: {
+      id: 'ember',
+      name: 'Угли заката',
+      swatch: ['#070404', '#b85642', '#f2d3be'],
+      uiBg: 'rgba(13, 9, 8, 0.88)',
+      uiBorder: 'rgba(242, 210, 190, 0.14)',
+      uiText: '#f1e7e0',
+      uiMuted: 'rgba(241, 231, 224, 0.56)',
+      uiAccent: '#e2a484',
+      uiAccentText: '#0d0908',
+      skyTop: [0.012, 0.007, 0.008],
+      skyHorizon: [0.042, 0.018, 0.016],
+      waterDeep: [0.006, 0.004, 0.004],
+      barkDark: [0.16, 0.09, 0.08],
+      barkLit: [0.54, 0.32, 0.26],
+      blossomCore: [1.00, 0.92, 0.82],
+      blossomDeep: [0.64, 0.22, 0.18],
+      blossomMid: [0.86, 0.48, 0.36],
+      blossomEdge: [0.98, 0.84, 0.70],
+      stamen: [1.00, 0.84, 0.48],
+      moon: [0.98, 0.88, 0.72],
+      moonRim: [0.84, 0.56, 0.40],
+      lanternCore: [1.00, 0.94, 0.72],
+      lanternGlow: [0.98, 0.58, 0.22],
+      mist: [0.38, 0.22, 0.20],
+      star: [0.96, 0.90, 0.82]
+    },
+    silver: {
+      id: 'silver',
+      name: 'Серебро',
+      swatch: ['#040404', '#86868a', '#f0f0ec'],
+      uiBg: 'rgba(10, 10, 10, 0.88)',
+      uiBorder: 'rgba(255, 255, 255, 0.12)',
+      uiText: '#ededeb',
+      uiMuted: 'rgba(237, 237, 235, 0.54)',
+      uiAccent: '#ededeb',
+      uiAccentText: '#0a0a0a',
+      skyTop: [0.007, 0.007, 0.008],
+      skyHorizon: [0.022, 0.022, 0.025],
+      waterDeep: [0.004, 0.004, 0.005],
+      barkDark: [0.12, 0.12, 0.13],
+      barkLit: [0.44, 0.44, 0.46],
       blossomCore: [1.00, 1.00, 0.98],
-      blossomDeep: [0.44, 0.44, 0.48],
-      blossomMid: [0.76, 0.76, 0.80],
-      blossomEdge: [0.98, 0.98, 0.96],
-      stamen: [1.00, 0.99, 0.94],
-      moon: [0.98, 0.98, 0.96],
-      moonRim: [0.74, 0.74, 0.80],
-      lanternCore: [1.00, 1.00, 0.98],
-      lanternGlow: [0.84, 0.84, 0.88],
-      mist: [0.40, 0.40, 0.46],
-      star: [0.96, 0.96, 0.94]
+      blossomDeep: [0.42, 0.42, 0.45],
+      blossomMid: [0.72, 0.72, 0.75],
+      blossomEdge: [0.96, 0.96, 0.94],
+      stamen: [0.98, 0.98, 0.92],
+      moon: [0.96, 0.96, 0.94],
+      moonRim: [0.68, 0.68, 0.72],
+      lanternCore: [1.00, 1.00, 0.96],
+      lanternGlow: [0.80, 0.80, 0.84],
+      mist: [0.28, 0.28, 0.31],
+      star: [0.94, 0.94, 0.92]
     }
   };
 
@@ -1211,7 +906,7 @@ body.ui-hidden .restore-ui-btn {
 
   window.SakuraV2.Palettes = {
     MAP: PALETTES,
-    ORDER: ['rose', 'sunset', 'moonlight', 'gold', 'mono'],
+    ORDER: ['ink', 'gold', 'moon', 'ember', 'silver'],
     applyCSS
   };
 })();
@@ -1843,9 +1538,9 @@ body.ui-hidden .restore-ui-btn {
       float gi = floor(q * 16.0);
       float gMask = texture2D(uAtlas, vec2((gi + clamp(local.x, 0.06, 0.94)) / 16.0, 1.0 - clamp(local.y, 0.06, 0.94))).r;
 
-      // Boost micro-glyph brilliance + subtle volumetric under-glow behind petals
-      vec3 boosted = samp * 1.38 + vec3(pow(max(0.0, lum), 2.4) * 0.28);
-      vec3 finalCol = bg + boosted * (gMask * 1.15 + 0.16);
+      // Boost micro-glyph brilliance with dark matrix gaps (diamond-art precision)
+      vec3 boosted = samp * 1.48 + vec3(pow(max(0.0, lum), 2.8) * 0.24);
+      vec3 finalCol = bg + boosted * (gMask * 1.32 + 0.055);
       gl_FragColor = vec4(finalCol, 1.0);
     }
   `;
@@ -1860,7 +1555,7 @@ body.ui-hidden .restore-ui-btn {
       vec3 c = texture2D(uTex, uv).rgb;
       if (uExtract > 0.5) {
         float l = dot(c, vec3(0.299, 0.587, 0.114));
-        c *= smoothstep(0.16, 0.78, l);
+        c *= smoothstep(0.28, 0.90, l);
       }
       return c;
     }
@@ -1883,12 +1578,11 @@ body.ui-hidden .restore-ui-btn {
     void main() {
       vec3 base = texture2D(uAscii, vUv).rgb;
       vec3 bloom = texture2D(uBloom, vUv).rgb;
-      vec3 col = base + bloom * uGlow * 1.45;
-      // Soft shoulder filmic tonemap + velvet vignette
-      col = col / (1.0 + col * 0.22);
-      float vig = 1.0 - smoothstep(0.42, 0.96, distance(vUv, vec2(0.5, 0.48)));
-      col *= (0.72 + 0.28 * vig);
-      gl_FragColor = vec4(pow(max(col, vec3(0.0)), vec3(0.96)), 1.0);
+      vec3 col = base + bloom * uGlow * 1.15;
+      col = col / (1.0 + col * 0.20);
+      float vig = 1.0 - smoothstep(0.45, 0.98, distance(vUv, vec2(0.5, 0.48)));
+      col *= (0.76 + 0.24 * vig);
+      gl_FragColor = vec4(pow(max(col, vec3(0.0)), vec3(0.97)), 1.0);
     }
   `;
 
@@ -2079,7 +1773,7 @@ body.ui-hidden .restore-ui-btn {
     }
 
     function setPal(id, instant) {
-      const p = Pal.MAP[id] || Pal.MAP.rose;
+      const p = Pal.MAP[id] || Pal.MAP.ink;
       palId = p.id;
       palTgt = clonePal(p);
       if (!palCur || instant) palCur = clonePal(p);
@@ -2100,9 +1794,9 @@ body.ui-hidden .restore-ui-btn {
       }
 
       const dScale = state.density / 100;
-      const cellPx = Math.max(3.6, (w < 560 ? 4.8 : w < 1080 ? 5.2 : 5.6) / Math.pow(dScale, 0.55));
-      cols = Math.max(72, Math.min(300, Math.floor(w / cellPx)));
-      rows = Math.max(56, Math.min(200, Math.floor(h / (cellPx * 1.18))));
+      const cellPx = Math.max(3.2, (w < 560 ? 4.2 : w < 1080 ? 4.6 : 5.0) / Math.pow(dScale, 0.55));
+      cols = Math.max(84, Math.min(340, Math.floor(w / cellPx)));
+      rows = Math.max(64, Math.min(220, Math.floor(h / (cellPx * 1.15))));
 
       if (!force && lastDensity === state.density && sceneFBO && asciiFBO && asciiFBO.w === canvas.width && asciiFBO.h === canvas.height) return;
       lastDensity = state.density;
@@ -2130,18 +1824,18 @@ body.ui-hidden .restore-ui-btn {
     }
 
     function uploadPalScene() {
-      gl.uniform3fv(uScene.barkDark, palCur.barkDark);
-      gl.uniform3fv(uScene.barkLit, palCur.barkLit);
-      gl.uniform3fv(uScene.blossomCore, palCur.blossomCore);
-      gl.uniform3fv(uScene.blossomDeep, palCur.blossomDeep);
-      gl.uniform3fv(uScene.blossomMid, palCur.blossomMid);
-      gl.uniform3fv(uScene.blossomEdge, palCur.blossomEdge);
-      gl.uniform3fv(uScene.stamen, palCur.stamen);
-      gl.uniform3fv(uScene.moon, palCur.moon);
-      gl.uniform3fv(uScene.moonRim, palCur.moonRim);
-      gl.uniform3fv(uScene.lanternCore, palCur.lanternCore);
-      gl.uniform3fv(uScene.lanternGlow, palCur.lanternGlow);
-      gl.uniform3fv(uScene.mist, palCur.mist);
+      gl.uniform3fv(uScene.uBarkDark, palCur.barkDark);
+      gl.uniform3fv(uScene.uBarkLit, palCur.barkLit);
+      gl.uniform3fv(uScene.uBlossomCore, palCur.blossomCore);
+      gl.uniform3fv(uScene.uBlossomDeep, palCur.blossomDeep);
+      gl.uniform3fv(uScene.uBlossomMid, palCur.blossomMid);
+      gl.uniform3fv(uScene.uBlossomEdge, palCur.blossomEdge);
+      gl.uniform3fv(uScene.uStamen, palCur.stamen);
+      gl.uniform3fv(uScene.uMoon, palCur.moon);
+      gl.uniform3fv(uScene.uMoonRim, palCur.moonRim);
+      gl.uniform3fv(uScene.uLanternCore, palCur.lanternCore);
+      gl.uniform3fv(uScene.uLanternGlow, palCur.lanternGlow);
+      gl.uniform3fv(uScene.uMist, palCur.mist);
     }
 
     function drawQuad(prog, loc) {
@@ -2399,16 +2093,16 @@ body.ui-hidden .restore-ui-btn {
 
 
 /* === js/app.js === */
-/* App controller for Sakura v2 (WebGL 3D micro-ASCII + HDR Bloom) */
+/* App controller for Sakura v2 (guaranteed listener binding + safe WebGL start) */
 (function () {
-  const STORAGE_KEY = 'sakura-ascii-v2-settings';
+  const STORAGE_KEY = 'sakura-ascii-v3-settings';
 
   const DEFAULTS = {
-    palette: 'rose',
-    density: 110,
+    palette: 'ink',
+    density: 120,
     speed: 1.0,
-    wind: 45,
-    glow: 90,
+    wind: 40,
+    glow: 85,
     petals: true,
     fireflies: true,
     stars: true,
@@ -2455,8 +2149,7 @@ body.ui-hidden .restore-ui-btn {
   function init() {
     const canvas = document.getElementById('scene-canvas');
     const msgCanvas = document.getElementById('msg-canvas');
-    const introOverlay = document.getElementById('intro-overlay');
-    const introEnter = document.getElementById('intro-enter');
+    const introCaption = document.getElementById('intro-caption');
     const brandReplay = document.getElementById('brand-replay');
     const settingsToggle = document.getElementById('settings-toggle');
     const settingsDrawer = document.getElementById('settings-drawer');
@@ -2483,12 +2176,7 @@ body.ui-hidden .restore-ui-btn {
 
     const state = loadState();
     let introTimer = 0, toastTimer = 0, resizeTimer = 0, lastTapTs = 0;
-
-    const renderer = window.SakuraV2.Renderer.create(canvas, msgCanvas, () => state);
-    if (!renderer) {
-      introOverlay.querySelector('.intro-line').textContent = 'Браузер не поддерживает WebGL. Откройте страницу в современном Chrome или Safari.';
-      return;
-    }
+    let renderer = null;
 
     function syncControls() {
       messageInput.value = state.message;
@@ -2509,23 +2197,23 @@ body.ui-hidden .restore-ui-btn {
       }
     }
 
-    function hideIntro() {
+    function hideCaption() {
       if (introTimer) { clearTimeout(introTimer); introTimer = 0; }
-      introOverlay.classList.add('is-hidden');
+      if (introCaption) introCaption.classList.add('is-hidden');
     }
 
     function replayIntro() {
-      introOverlay.classList.remove('is-hidden');
-      renderer.replayIntro();
+      if (introCaption) introCaption.classList.remove('is-hidden');
+      if (renderer) renderer.replayIntro();
       if (introTimer) clearTimeout(introTimer);
-      introTimer = setTimeout(hideIntro, state.reducedMotion ? 3200 : 5400);
+      introTimer = setTimeout(hideCaption, state.reducedMotion ? 2600 : 4800);
     }
 
     function setDrawerOpen(open) {
       settingsDrawer.classList.toggle('is-open', open);
       settingsDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
       settingsToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) hideIntro();
+      if (open) hideCaption();
     }
 
     function showToast() {
@@ -2535,7 +2223,7 @@ body.ui-hidden .restore-ui-btn {
       toastTimer = setTimeout(() => {
         uiToast.classList.remove('is-visible');
         uiToast.setAttribute('aria-hidden', 'true');
-      }, 2800);
+      }, 2400);
     }
 
     function setUiHidden(hidden) {
@@ -2543,7 +2231,7 @@ body.ui-hidden .restore-ui-btn {
       document.body.classList.toggle('ui-visible', !hidden);
       if (hidden) {
         setDrawerOpen(false);
-        hideIntro();
+        hideCaption();
         showToast();
       } else if (toastTimer) {
         clearTimeout(toastTimer);
@@ -2554,14 +2242,7 @@ body.ui-hidden .restore-ui-btn {
 
     function commit() { saveState(state); }
 
-    syncControls();
-    renderer.start();
-    introTimer = setTimeout(hideIntro, state.reducedMotion ? 3200 : 5400);
-
-    introEnter.addEventListener('click', () => {
-      hideIntro();
-      renderer.triggerCenterBurst();
-    });
+    // Bind ALL UI handlers BEFORE starting WebGL so controls always work
     brandReplay.addEventListener('click', replayIntro);
     replayBtn.addEventListener('click', () => { setDrawerOpen(false); replayIntro(); });
     settingsToggle.addEventListener('click', () => setDrawerOpen(!settingsDrawer.classList.contains('is-open')));
@@ -2591,7 +2272,7 @@ body.ui-hidden .restore-ui-btn {
     densitySlider.addEventListener('input', () => {
       state.density = Number(densitySlider.value);
       densityValue.textContent = `${state.density}%`;
-      renderer.resize();
+      if (renderer) renderer.resize();
       commit();
     });
     speedSlider.addEventListener('input', () => {
@@ -2617,23 +2298,25 @@ body.ui-hidden .restore-ui-btn {
     resetBtn.addEventListener('click', () => {
       Object.assign(state, DEFAULTS, { reducedMotion: motionQuery.matches });
       syncControls();
-      renderer.resize();
+      if (renderer) renderer.resize();
       commit();
       replayIntro();
     });
 
-    canvas.addEventListener('pointermove', (e) => renderer.pointerMove(e.clientX, e.clientY), { passive: true });
-    canvas.addEventListener('pointerleave', () => renderer.pointerLeave(), { passive: true });
-    canvas.addEventListener('pointercancel', () => renderer.pointerLeave(), { passive: true });
+    canvas.addEventListener('pointermove', (e) => { if (renderer) renderer.pointerMove(e.clientX, e.clientY); }, { passive: true });
+    canvas.addEventListener('pointerleave', () => { if (renderer) renderer.pointerLeave(); }, { passive: true });
+    canvas.addEventListener('pointercancel', () => { if (renderer) renderer.pointerLeave(); }, { passive: true });
     canvas.addEventListener('pointerdown', (e) => {
       const now = performance.now();
       if (document.body.classList.contains('ui-hidden') && now - lastTapTs < 320) {
         setUiHidden(false); lastTapTs = 0; return;
       }
       lastTapTs = now;
-      if (!introOverlay.classList.contains('is-hidden')) hideIntro();
-      renderer.pointerBurst(e.clientX, e.clientY);
-      renderer.pointerMove(e.clientX, e.clientY);
+      hideCaption();
+      if (renderer) {
+        renderer.pointerBurst(e.clientX, e.clientY);
+        renderer.pointerMove(e.clientX, e.clientY);
+      }
     }, { passive: true });
 
     window.addEventListener('keydown', (e) => {
@@ -2649,19 +2332,37 @@ body.ui-hidden .restore-ui-btn {
       } else if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') {
         replayIntro();
       } else if (e.code === 'Space') {
-        e.preventDefault(); hideIntro(); renderer.triggerCenterBurst();
+        e.preventDefault(); hideCaption(); if (renderer) renderer.triggerCenterBurst();
       }
     });
 
     function onResize() {
       if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => renderer.resize(), 110);
+      resizeTimer = setTimeout(() => { if (renderer) renderer.resize(); }, 110);
     }
     window.addEventListener('resize', onResize, { passive: true });
     window.addEventListener('orientationchange', onResize, { passive: true });
     if (motionQuery.addEventListener) {
       motionQuery.addEventListener('change', (e) => { state.reducedMotion = e.matches; });
     }
+
+    syncControls();
+    window.SakuraV2.Palettes.applyCSS(window.SakuraV2.Palettes.MAP[state.palette] || window.SakuraV2.Palettes.MAP.ink);
+
+    try {
+      renderer = window.SakuraV2.Renderer.create(canvas, msgCanvas, () => state);
+      if (!renderer) {
+        introCaption.querySelector('.intro-line').textContent = 'WebGL недоступен в этом браузере.';
+        return;
+      }
+      renderer.start();
+    } catch (err) {
+      console.error('Renderer init error:', err);
+      introCaption.querySelector('.intro-line').textContent = 'Ошибка WebGL: ' + (err && err.message ? err.message : err);
+      return;
+    }
+
+    introTimer = setTimeout(hideCaption, state.reducedMotion ? 2600 : 4800);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
