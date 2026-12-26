@@ -1271,29 +1271,28 @@ body.ui-hidden .restore-ui-btn:hover {
     return tex;
   }
 
-  function compileShader(gl, type, src) {
+  function compileShader(gl, type, src, label) {
     const sh = gl.createShader(type);
     gl.shaderSource(sh, src);
     gl.compileShader(sh);
     if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      console.error('Shader error:', gl.getShaderInfoLog(sh));
+      const log = gl.getShaderInfoLog(sh) || 'unknown compile error';
       gl.deleteShader(sh);
-      return null;
+      throw new Error(`Shader ${label}: ${log}`);
     }
     return sh;
   }
 
-  function createProgram(gl, vsSrc, fsSrc) {
-    const vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc);
-    const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc);
-    if (!vs || !fs) return null;
+  function createProgram(gl, vsSrc, fsSrc, label) {
+    const vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc, label + '_VS');
+    const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc, label + '_FS');
     const p = gl.createProgram();
     gl.attachShader(p, vs);
     gl.attachShader(p, fs);
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
-      console.error('Program error:', gl.getProgramInfoLog(p));
-      return null;
+      const log = gl.getProgramInfoLog(p) || 'unknown link error';
+      throw new Error(`Program ${label}: ${log}`);
     }
     return p;
   }
@@ -1328,6 +1327,7 @@ body.ui-hidden .restore-ui-btn:hover {
   }
 
   const VS_SCENE = `
+    precision mediump float;
     attribute vec3 aPos;
     attribute vec3 aNorm;
     attribute vec2 aUv;
@@ -1336,7 +1336,6 @@ body.ui-hidden .restore-ui-btn:hover {
     uniform float uTime;
     uniform float uWind;
     uniform float uMirror;
-    uniform vec3 uCamPos;
     uniform vec4 uPulse;
     varying vec3 vNorm;
     varying vec3 vWorld;
@@ -1459,6 +1458,7 @@ body.ui-hidden .restore-ui-btn:hover {
   `;
 
   const VS_QUAD = `
+    precision mediump float;
     attribute vec2 aPos;
     varying vec2 vUv;
     void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }
@@ -1599,6 +1599,7 @@ body.ui-hidden .restore-ui-btn:hover {
   const MeshMod = window.SakuraV2.Mesh;
 
   const VS_PTS = `
+    precision mediump float;
     attribute vec3 aPos;
     attribute vec3 aCol;
     attribute float aSize;
@@ -1670,11 +1671,11 @@ body.ui-hidden .restore-ui-btn:hover {
     if (!gl) return null;
 
     const msgCtx = msgCanvas ? msgCanvas.getContext('2d') : null;
-    const progScene = G.createProgram(gl, G.VS_SCENE, G.FS_SCENE);
-    const progPts = G.createProgram(gl, VS_PTS, FS_PTS);
-    const progAscii = G.createProgram(gl, G.VS_QUAD, G.FS_ASCII);
-    const progBlur = G.createProgram(gl, G.VS_QUAD, G.FS_BLUR);
-    const progComp = G.createProgram(gl, G.VS_QUAD, G.FS_COMP);
+    const progScene = G.createProgram(gl, G.VS_SCENE, G.FS_SCENE, 'SCENE');
+    const progPts = G.createProgram(gl, VS_PTS, FS_PTS, 'PTS');
+    const progAscii = G.createProgram(gl, G.VS_QUAD, G.FS_ASCII, 'ASCII');
+    const progBlur = G.createProgram(gl, G.VS_QUAD, G.FS_BLUR, 'BLUR');
+    const progComp = G.createProgram(gl, G.VS_QUAD, G.FS_COMP, 'COMP');
     const atlasTex = G.createGlyphAtlas(gl);
 
     const mesh = MeshMod.buildWorld();
