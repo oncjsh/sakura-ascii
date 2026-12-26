@@ -1,0 +1,2673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#070308">
+  <meta name="description" content="Гипердетализированная 3D micro-ASCII сцена цветущей сакуры над тихой водой с отражением, падающими лепестками и оптическим свечением.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Сакура у воды</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMzBkMTciLz4KICA8Y2lyY2xlIGN4PSIzOCIgY3k9IjI0IiByPSIxMyIgZmlsbD0iI2ZmZTZkYyIgZmlsbC1vcGFjaXR5PSIwLjkyIi8+CiAgPGNpcmNsZSBjeD0iNDMiIGN5PSIyMSIgcj0iMTEiIGZpbGw9IiMxMzBkMTciLz4KICA8cGF0aCBkPSJNMTQgNDhDMjIgNDAgMjggMzMgMzcgMzFDMzIgMzQgMjYgNDAgMjIgNDhIMTRaIiBmaWxsPSIjZjNhOGMxIiBmaWxsLW9wYWNpdHk9IjAuODgiLz4KICA8cGF0aCBkPSJNMTIgNTJINTIiIHN0cm9rZT0iI2YzYThjMSIgc3Ryb2tlLW9wYWNpdHk9IjAuMzUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjI1IiByPSIyLjIiIGZpbGw9IiNmOGM4ZDgiLz4KICA8Y2lyY2xlIGN4PSIyOSIgY3k9IjE5IiByPSIxLjUiIGZpbGw9IiNmZmRjYTgiLz4KICA8Y2lyY2xlIGN4PSIxOSIgY3k9IjMxIiByPSIxLjciIGZpbGw9IiNlODgyYTYiLz4KPC9zdmc+Cg==">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --ui-bg: rgba(18, 12, 22, 0.72);
+  --ui-bg-hover: rgba(255, 255, 255, 0.08);
+  --ui-surface-subtle: rgba(255, 255, 255, 0.045);
+  --ui-border: rgba(248, 198, 214, 0.16);
+  --ui-text: #faecf1;
+  --ui-muted: rgba(244, 216, 226, 0.68);
+  --ui-accent: #f29eb8;
+  --ui-accent-text: #1b0f18;
+  --canvas-bg: rgb(10, 7, 15);
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --text-lg: 1.25rem;
+  --text-body: 0.9375rem;
+  --text-sm: 0.8125rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;
+  --t-mid: 280ms;
+  --t-slow: 620ms;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--canvas-bg);
+  color: var(--ui-text);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  transition: background-color 700ms var(--ease-out);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+#scene-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: crosshair;
+}
+
+/* Top borderless floating bar */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(14px + var(--safe-top)) calc(18px + var(--safe-right)) 14px calc(18px + var(--safe-left));
+  pointer-events: none;
+  transition: opacity var(--t-mid) var(--ease-out), transform var(--t-mid) var(--ease-out);
+}
+
+.brand-mark {
+  pointer-events: auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ui-text);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 10px;
+  transition: opacity var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.brand-mark:hover {
+  opacity: 0.86;
+}
+
+.top-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background-color: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
+}
+
+.bar-control:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--ui-accent);
+}
+
+.bar-control:active {
+  transform: scale(0.97);
+}
+
+.bar-control[aria-expanded='true'] {
+  background-color: var(--ui-accent);
+  border-color: var(--ui-accent);
+  color: var(--ui-accent-text);
+}
+
+/* Poetic intro dedication */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(72px + var(--safe-top)) calc(24px + var(--safe-right)) calc(48px + var(--safe-bottom)) calc(24px + var(--safe-left));
+  pointer-events: none;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out);
+}
+
+.intro-overlay.is-hidden {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.intro-overlay.is-hidden .intro-cta {
+  pointer-events: none;
+}
+
+.intro-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 6.4vw, 5.4rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--ui-text);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.72), 0 0 60px rgba(0, 0, 0, 0.48);
+  animation: introRise 900ms var(--ease-out) both;
+}
+
+.intro-line {
+  margin: 18px 0 0;
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.48rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-text);
+  opacity: 0.92;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8), 0 0 36px rgba(0, 0, 0, 0.55);
+  animation: introRise 950ms 180ms var(--ease-out) both;
+}
+
+.intro-cta {
+  pointer-events: auto;
+  margin-top: 28px;
+  min-height: 44px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background-color: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  font-size: var(--text-body);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  animation: introRise 1000ms 340ms var(--ease-out) both;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-out);
+}
+
+.intro-cta:hover {
+  background-color: var(--ui-accent);
+  border-color: var(--ui-accent);
+  color: var(--ui-accent-text);
+  transform: translateY(-1px);
+}
+
+.intro-cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes introRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Collapsible settings drawer */
+.settings-drawer {
+  position: fixed;
+  top: calc(68px + var(--safe-top));
+  right: calc(18px + var(--safe-right));
+  bottom: calc(18px + var(--safe-bottom));
+  z-index: 30;
+  width: min(336px, calc(100vw - 36px - var(--safe-left) - var(--safe-right)));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(18px);
+  transition: opacity var(--t-mid) var(--ease-out), transform var(--t-mid) var(--ease-out);
+}
+
+.settings-drawer.is-open {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.drawer-sheet {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  border-radius: 20px;
+  background-color: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.44);
+  overflow: hidden;
+}
+
+.drawer-handle {
+  display: none;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.drawer-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ui-text);
+}
+
+.drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: var(--ui-muted);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.drawer-close:hover {
+  background-color: var(--ui-bg-hover);
+  color: var(--ui-text);
+}
+
+.drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.drawer-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.drawer-body::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.control-group {
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.control-group + .control-group {
+  padding-top: 18px;
+  border-top: 1px solid var(--ui-border);
+}
+
+.group-label {
+  display: block;
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ui-muted);
+}
+
+/* Custom message input */
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.text-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 38px 0 13px;
+  border-radius: 12px;
+  background-color: var(--ui-surface-subtle);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  font-size: var(--text-body);
+  transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+}
+
+.text-input::placeholder {
+  color: var(--ui-muted);
+  opacity: 0.72;
+}
+
+.text-input:hover {
+  background-color: rgba(255, 255, 255, 0.075);
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--ui-accent);
+  background-color: rgba(255, 255, 255, 0.085);
+}
+
+.input-clear {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  color: var(--ui-muted);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.input-clear:hover {
+  background-color: var(--ui-bg-hover);
+  color: var(--ui-text);
+}
+
+/* Palette radio list */
+.palette-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.palette-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.palette-option:hover {
+  background-color: var(--ui-surface-subtle);
+}
+
+.palette-option input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.palette-swatch {
+  flex: 0 0 38px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(120deg, var(--c1) 0%, var(--c2) 58%, var(--c3) 100%);
+  transition: transform var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.palette-name {
+  font-size: var(--text-body);
+  color: var(--ui-muted);
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.palette-option:has(input:checked) {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--ui-accent);
+}
+
+.palette-option input:checked ~ .palette-swatch {
+  border-color: var(--ui-text);
+  transform: scale(1.04);
+}
+
+.palette-option input:checked ~ .palette-name {
+  color: var(--ui-text);
+  font-weight: 500;
+}
+
+.palette-option:has(input:focus-visible) {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+/* Sliders */
+.sliders-group {
+  gap: 14px;
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.slider-head label {
+  font-size: var(--text-body);
+  color: var(--ui-text);
+}
+
+.slider-head output {
+  font-size: var(--text-sm);
+  color: var(--ui-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6.5px;
+  border-radius: 50%;
+  background: var(--ui-accent);
+  border: 2px solid var(--canvas-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+}
+
+input[type='range']:hover::-webkit-slider-thumb,
+input[type='range']:active::-webkit-slider-thumb {
+  transform: scale(1.16);
+}
+
+input[type='range']::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ui-accent);
+  border: 2px solid var(--canvas-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+}
+
+/* Toggle switches */
+.toggles-group {
+  gap: 8px;
+}
+
+.toggle-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  font-size: var(--text-body);
+  color: var(--ui-text);
+  cursor: pointer;
+}
+
+.toggle-row input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.toggle-track {
+  position: relative;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--ui-border);
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--ui-text);
+  opacity: 0.9;
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+}
+
+.toggle-row input:checked + .toggle-track {
+  background-color: var(--ui-accent);
+  border-color: var(--ui-accent);
+}
+
+.toggle-row input:checked + .toggle-track::after {
+  transform: translateX(18px);
+  background-color: var(--ui-accent-text);
+  opacity: 1;
+}
+
+.toggle-row input:focus-visible + .toggle-track {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+/* Drawer footer */
+.drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--ui-border);
+}
+
+.text-action {
+  min-height: 36px;
+  padding: 0 6px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ui-muted);
+  border-radius: 8px;
+  transition: color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+}
+
+.text-action:hover {
+  color: var(--ui-text);
+  background-color: var(--ui-bg-hover);
+}
+
+/* Pure immersion mode */
+.restore-ui-btn {
+  position: fixed;
+  right: calc(18px + var(--safe-right));
+  bottom: calc(18px + var(--safe-bottom));
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background-color: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity var(--t-mid) var(--ease-out),
+    transform var(--t-mid) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out);
+}
+
+.restore-ui-btn:hover {
+  opacity: 1 !important;
+  border-color: var(--ui-accent);
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.ui-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(70px + var(--safe-bottom));
+  z-index: 26;
+  max-width: calc(100vw - 40px - var(--safe-left) - var(--safe-right));
+  padding: 10px 18px;
+  border-radius: 999px;
+  background-color: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  font-size: var(--text-sm);
+  text-align: center;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity var(--t-mid) var(--ease-out), transform var(--t-mid) var(--ease-out);
+}
+
+.ui-toast.is-visible {
+  opacity: 0.95;
+  transform: translate(-50%, 0);
+}
+
+body.ui-hidden .top-bar,
+body.ui-hidden .intro-overlay,
+body.ui-hidden .settings-drawer {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.ui-hidden .top-bar {
+  transform: translateY(-10px);
+}
+
+body.ui-hidden .restore-ui-btn {
+  opacity: 0.42;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Mobile bottom sheet & compact controls */
+@media (max-width: 640px) {
+  .top-bar {
+    padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) 10px calc(14px + var(--safe-left));
+  }
+
+  .bar-control {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+  }
+
+  .control-label-desktop {
+    display: none;
+  }
+
+  .intro-overlay {
+    padding: calc(64px + var(--safe-top)) calc(22px + var(--safe-right)) calc(44px + var(--safe-bottom)) calc(22px + var(--safe-left));
+  }
+
+  .intro-line {
+    max-width: 28ch;
+  }
+
+  .settings-drawer {
+    top: auto;
+    left: calc(10px + var(--safe-left));
+    right: calc(10px + var(--safe-right));
+    bottom: calc(10px + var(--safe-bottom));
+    width: auto;
+    max-height: 76dvh;
+    transform: translateY(24px);
+  }
+
+  .settings-drawer.is-open {
+    transform: translateY(0);
+  }
+
+  .drawer-sheet {
+    border-radius: 22px;
+  }
+
+  .drawer-handle {
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.24);
+  }
+
+  .drawer-header {
+    padding: 10px 18px 12px;
+  }
+
+  .drawer-body {
+    padding: 14px 18px 14px;
+    gap: 16px;
+  }
+
+  .drawer-footer {
+    padding: 10px 18px 14px;
+  }
+
+  .restore-ui-btn {
+    min-height: 44px;
+    right: calc(14px + var(--safe-right));
+    bottom: calc(14px + var(--safe-bottom));
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  .top-bar,
+  .brand-mark,
+  .bar-control,
+  .intro-overlay,
+  .intro-cta,
+  .settings-drawer,
+  .drawer-close,
+  .text-input,
+  .input-clear,
+  .palette-option,
+  .palette-swatch,
+  .palette-name,
+  .toggle-track,
+  .toggle-track::after,
+  .text-action,
+  .restore-ui-btn,
+  .ui-toast {
+    transition-duration: 0.01ms !important;
+  }
+
+  .intro-title,
+  .intro-line,
+  .intro-cta {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.msg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 4;
+}
+
+</style>
+</head>
+<body class="ui-visible">
+  <canvas id="scene-canvas" aria-label="Интерактивная 3D micro-ASCII анимация цветущей сакуры над тихой водой" role="img"></canvas>
+  <canvas id="msg-canvas" class="msg-canvas" aria-hidden="true"></canvas>
+
+  <header class="top-bar" id="top-bar">
+    <button type="button" class="brand-mark" id="brand-replay" title="Повторить появление" aria-label="Сакура у воды, повторить появление">
+      Сакура у воды
+    </button>
+
+    <div class="top-actions">
+      <button type="button" class="bar-control" id="settings-toggle" aria-expanded="false" aria-controls="settings-drawer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <circle cx="9" cy="7" r="2" fill="currentColor"></circle>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+          <circle cx="11" cy="17" r="2" fill="currentColor"></circle>
+        </svg>
+        <span class="control-label">Настройки</span>
+      </button>
+
+      <button type="button" class="bar-control" id="hide-ui-btn" aria-label="Скрыть интерфейс" title="Скрыть интерфейс (H)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path>
+          <circle cx="12" cy="12" r="2.8"></circle>
+          <line x1="4" y1="4" x2="20" y2="20"></line>
+        </svg>
+        <span class="control-label control-label-desktop">Скрыть</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="intro-overlay" id="intro-overlay" aria-live="polite">
+    <h1 class="intro-title">Тишина у воды</h1>
+    <p class="intro-line">Вечер дышит светом, и каждый лепесток знает дорогу к воде.</p>
+    <button type="button" class="intro-cta" id="intro-enter">Прикоснуться</button>
+  </section>
+
+  <aside class="settings-drawer" id="settings-drawer" aria-hidden="true" aria-label="Настройки сцены">
+    <div class="drawer-sheet" role="dialog" aria-modal="false" aria-labelledby="drawer-title">
+      <div class="drawer-handle" aria-hidden="true"></div>
+
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="drawer-title">Атмосфера</h2>
+        <button type="button" class="drawer-close" id="settings-close" aria-label="Закрыть настройки">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="control-group">
+          <label class="group-label" for="message-input">Послание в небе</label>
+          <div class="input-wrap">
+            <input id="message-input" class="text-input" type="text" maxlength="32" placeholder="Имя или тёплое слово..." autocomplete="off" spellcheck="false">
+            <button type="button" class="input-clear" id="message-clear" aria-label="Очистить послание" hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <fieldset class="control-group palette-group">
+          <legend class="group-label">Палитра</legend>
+          <div class="palette-list" id="palette-list" role="radiogroup" aria-label="Выбор цветовой палитры">
+            <label class="palette-option">
+              <input type="radio" name="palette" value="rose" checked>
+              <span class="palette-swatch" style="--c1:#070308;--c2:#e0588d;--c3:#ffe8f1" aria-hidden="true"></span>
+              <span class="palette-name">Ночная роза</span>
+            </label>
+            <label class="palette-option">
+              <input type="radio" name="palette" value="sunset">
+              <span class="palette-swatch" style="--c1:#0b0506;--c2:#eb6e4e;--c3:#ffd8a2" aria-hidden="true"></span>
+              <span class="palette-name">Тёплый закат</span>
+            </label>
+            <label class="palette-option">
+              <input type="radio" name="palette" value="moonlight">
+              <span class="palette-swatch" style="--c1:#04070f;--c2:#72a8ee;--c3:#ebf4ff" aria-hidden="true"></span>
+              <span class="palette-name">Лунный свет</span>
+            </label>
+            <label class="palette-option">
+              <input type="radio" name="palette" value="gold">
+              <span class="palette-swatch" style="--c1:#080604;--c2:#d89b44;--c3:#fff0be" aria-hidden="true"></span>
+              <span class="palette-name">Мягкое золото</span>
+            </label>
+            <label class="palette-option">
+              <input type="radio" name="palette" value="mono">
+              <span class="palette-swatch" style="--c1:#060607;--c2:#96969e;--c3:#f5f5f2" aria-hidden="true"></span>
+              <span class="palette-name">Тихий монохром</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="control-group sliders-group">
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="density-slider">Детализация</label>
+              <output id="density-value" for="density-slider">110%</output>
+            </div>
+            <input id="density-slider" type="range" min="60" max="160" step="5" value="110">
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="speed-slider">Скорость</label>
+              <output id="speed-value" for="speed-slider">1.0x</output>
+            </div>
+            <input id="speed-slider" type="range" min="0.2" max="2.0" step="0.1" value="1.0">
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="wind-slider">Ветер</label>
+              <output id="wind-value" for="wind-slider">45%</output>
+            </div>
+            <input id="wind-slider" type="range" min="0" max="100" step="5" value="45">
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="glow-slider">Свечение</label>
+              <output id="glow-value" for="glow-slider">90%</output>
+            </div>
+            <input id="glow-slider" type="range" min="0" max="150" step="5" value="90">
+          </div>
+        </div>
+
+        <div class="control-group toggles-group">
+          <label class="toggle-row" for="toggle-petals">
+            <span>Падающие лепестки</span>
+            <input id="toggle-petals" type="checkbox" checked>
+            <span class="toggle-track" aria-hidden="true"></span>
+          </label>
+          <label class="toggle-row" for="toggle-fireflies">
+            <span>Светлячки</span>
+            <input id="toggle-fireflies" type="checkbox" checked>
+            <span class="toggle-track" aria-hidden="true"></span>
+          </label>
+          <label class="toggle-row" for="toggle-stars">
+            <span>Мерцающие звёзды</span>
+            <input id="toggle-stars" type="checkbox" checked>
+            <span class="toggle-track" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" class="text-action" id="replay-btn">Повторить появление</button>
+        <button type="button" class="text-action" id="reset-btn">Сбросить</button>
+      </div>
+    </div>
+  </aside>
+
+  <button type="button" class="restore-ui-btn" id="restore-ui-btn" aria-label="Вернуть интерфейс" title="Вернуть интерфейс (H или Esc)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path>
+      <circle cx="12" cy="12" r="2.8"></circle>
+    </svg>
+    <span>Показать</span>
+  </button>
+
+  <div class="ui-toast" id="ui-toast" role="status" aria-live="polite" aria-hidden="true">
+    Коснитесь дважды или нажмите Esc, чтобы вернуть интерфейс
+  </div>
+
+<script>
+/* === js/palettes.js === */
+/* Velvet-dark HDR palettes for 3D WebGL micro-ASCII sakura over still water */
+(function () {
+  window.SakuraV2 = window.SakuraV2 || {};
+
+  const PALETTES = {
+    rose: {
+      id: 'rose',
+      name: 'Ночная роза',
+      swatch: ['#070308', '#e0588d', '#ffe8f1'],
+      uiBg: 'rgba(13, 7, 13, 0.72)',
+      uiBorder: 'rgba(255, 198, 222, 0.16)',
+      uiText: '#fff0f6',
+      uiMuted: 'rgba(246, 208, 226, 0.68)',
+      uiAccent: '#f294ba',
+      uiAccentText: '#1c0b14',
+      skyTop: [0.018, 0.008, 0.022],
+      skyHorizon: [0.068, 0.026, 0.056],
+      waterDeep: [0.010, 0.005, 0.014],
+      barkDark: [0.16, 0.08, 0.13],
+      barkLit: [0.56, 0.30, 0.42],
+      blossomCore: [1.00, 0.92, 0.96],
+      blossomDeep: [0.76, 0.18, 0.44],
+      blossomMid: [0.96, 0.48, 0.68],
+      blossomEdge: [1.00, 0.84, 0.92],
+      stamen: [1.00, 0.82, 0.42],
+      moon: [1.00, 0.93, 0.90],
+      moonRim: [0.96, 0.72, 0.82],
+      lanternCore: [1.00, 0.94, 0.72],
+      lanternGlow: [1.00, 0.58, 0.24],
+      mist: [0.58, 0.30, 0.46],
+      star: [1.00, 0.90, 0.96]
+    },
+    sunset: {
+      id: 'sunset',
+      name: 'Тёплый закат',
+      swatch: ['#0b0506', '#eb6e4e', '#ffd8a2'],
+      uiBg: 'rgba(20, 9, 10, 0.74)',
+      uiBorder: 'rgba(255, 198, 160, 0.18)',
+      uiText: '#fff2e8',
+      uiMuted: 'rgba(252, 208, 184, 0.68)',
+      uiAccent: '#ff9f72',
+      uiAccentText: '#220d08',
+      skyTop: [0.026, 0.010, 0.018],
+      skyHorizon: [0.115, 0.036, 0.032],
+      waterDeep: [0.014, 0.006, 0.010],
+      barkDark: [0.18, 0.08, 0.08],
+      barkLit: [0.64, 0.30, 0.24],
+      blossomCore: [1.00, 0.95, 0.82],
+      blossomDeep: [0.84, 0.22, 0.24],
+      blossomMid: [1.00, 0.52, 0.38],
+      blossomEdge: [1.00, 0.82, 0.62],
+      stamen: [1.00, 0.90, 0.48],
+      moon: [1.00, 0.90, 0.68],
+      moonRim: [1.00, 0.64, 0.38],
+      lanternCore: [1.00, 0.96, 0.76],
+      lanternGlow: [1.00, 0.66, 0.22],
+      mist: [0.70, 0.32, 0.28],
+      star: [1.00, 0.92, 0.78]
+    },
+    moonlight: {
+      id: 'moonlight',
+      name: 'Лунный свет',
+      swatch: ['#04070f', '#72a8ee', '#ebf4ff'],
+      uiBg: 'rgba(7, 13, 24, 0.74)',
+      uiBorder: 'rgba(182, 214, 255, 0.16)',
+      uiText: '#eef6ff',
+      uiMuted: 'rgba(194, 218, 248, 0.68)',
+      uiAccent: '#90c2f8',
+      uiAccentText: '#081424',
+      skyTop: [0.008, 0.016, 0.036],
+      skyHorizon: [0.028, 0.062, 0.122],
+      waterDeep: [0.006, 0.012, 0.028],
+      barkDark: [0.08, 0.12, 0.20],
+      barkLit: [0.38, 0.52, 0.76],
+      blossomCore: [0.96, 0.99, 1.00],
+      blossomDeep: [0.24, 0.46, 0.86],
+      blossomMid: [0.60, 0.80, 0.99],
+      blossomEdge: [0.88, 0.95, 1.00],
+      stamen: [1.00, 0.92, 0.70],
+      moon: [0.95, 0.98, 1.00],
+      moonRim: [0.68, 0.84, 1.00],
+      lanternCore: [1.00, 0.95, 0.82],
+      lanternGlow: [0.76, 0.88, 1.00],
+      mist: [0.34, 0.52, 0.82],
+      star: [0.90, 0.95, 1.00]
+    },
+    gold: {
+      id: 'gold',
+      name: 'Мягкое золото',
+      swatch: ['#080604', '#d89b44', '#fff0be'],
+      uiBg: 'rgba(16, 12, 7, 0.74)',
+      uiBorder: 'rgba(248, 210, 140, 0.18)',
+      uiText: '#fff6e2',
+      uiMuted: 'rgba(242, 214, 166, 0.68)',
+      uiAccent: '#e6ba6e',
+      uiAccentText: '#1b1206',
+      skyTop: [0.018, 0.014, 0.008],
+      skyHorizon: [0.082, 0.056, 0.024],
+      waterDeep: [0.010, 0.008, 0.004],
+      barkDark: [0.16, 0.10, 0.06],
+      barkLit: [0.58, 0.40, 0.22],
+      blossomCore: [1.00, 0.96, 0.82],
+      blossomDeep: [0.68, 0.40, 0.12],
+      blossomMid: [0.94, 0.68, 0.30],
+      blossomEdge: [1.00, 0.90, 0.64],
+      stamen: [1.00, 0.92, 0.56],
+      moon: [1.00, 0.94, 0.78],
+      moonRim: [0.92, 0.72, 0.38],
+      lanternCore: [1.00, 0.96, 0.78],
+      lanternGlow: [1.00, 0.68, 0.24],
+      mist: [0.56, 0.42, 0.22],
+      star: [1.00, 0.92, 0.74]
+    },
+    mono: {
+      id: 'mono',
+      name: 'Тихий монохром',
+      swatch: ['#060607', '#96969e', '#f5f5f2'],
+      uiBg: 'rgba(12, 12, 14, 0.74)',
+      uiBorder: 'rgba(232, 232, 236, 0.16)',
+      uiText: '#f4f4f2',
+      uiMuted: 'rgba(216, 216, 222, 0.68)',
+      uiAccent: '#e2e2dd',
+      uiAccentText: '#121214',
+      skyTop: [0.012, 0.012, 0.015],
+      skyHorizon: [0.055, 0.055, 0.064],
+      waterDeep: [0.008, 0.008, 0.010],
+      barkDark: [0.12, 0.12, 0.14],
+      barkLit: [0.46, 0.46, 0.50],
+      blossomCore: [1.00, 1.00, 0.98],
+      blossomDeep: [0.44, 0.44, 0.48],
+      blossomMid: [0.76, 0.76, 0.80],
+      blossomEdge: [0.98, 0.98, 0.96],
+      stamen: [1.00, 0.99, 0.94],
+      moon: [0.98, 0.98, 0.96],
+      moonRim: [0.74, 0.74, 0.80],
+      lanternCore: [1.00, 1.00, 0.98],
+      lanternGlow: [0.84, 0.84, 0.88],
+      mist: [0.40, 0.40, 0.46],
+      star: [0.96, 0.96, 0.94]
+    }
+  };
+
+  function applyCSS(p) {
+    const r = document.documentElement.style;
+    r.setProperty('--ui-bg', p.uiBg);
+    r.setProperty('--ui-border', p.uiBorder);
+    r.setProperty('--ui-text', p.uiText);
+    r.setProperty('--ui-muted', p.uiMuted);
+    r.setProperty('--ui-accent', p.uiAccent);
+    r.setProperty('--ui-accent-text', p.uiAccentText);
+    r.setProperty('--canvas-bg', p.swatch[0]);
+    const mt = document.querySelector('meta[name="theme-color"]');
+    if (mt) mt.setAttribute('content', p.swatch[0]);
+  }
+
+  window.SakuraV2.Palettes = {
+    MAP: PALETTES,
+    ORDER: ['rose', 'sunset', 'moonlight', 'gold', 'mono'],
+    applyCSS
+  };
+})();
+
+
+/* === js/sakura_mesh.js === */
+/* Hyper-detailed procedural 3D sakura world geometry builder for WebGL1 */
+(function () {
+  window.SakuraV2 = window.SakuraV2 || {};
+
+  function rngCreate(seed) {
+    let s = seed >>> 0;
+    return function () {
+      s += 0x6d2b79f5;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function vSub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+  function vAdd(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+  function vScale(a, s) { return [a[0] * s, a[1] * s, a[2] * s]; }
+  function vCross(a, b) {
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  }
+  function vNorm(a) {
+    const l = Math.hypot(a[0], a[1], a[2]) || 1;
+    return [a[0] / l, a[1] / l, a[2] / l];
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+  function quadPos(p0, p1, p2, t) {
+    const i = 1 - t;
+    return [
+      i * i * p0[0] + 2 * i * t * p1[0] + t * t * p2[0],
+      i * i * p0[1] + 2 * i * t * p1[1] + t * t * p2[1],
+      i * i * p0[2] + 2 * i * t * p1[2] + t * t * p2[2]
+    ];
+  }
+  function quadTan(p0, p1, p2, t) {
+    const i = 1 - t;
+    return vNorm([
+      2 * i * (p1[0] - p0[0]) + 2 * t * (p2[0] - p1[0]),
+      2 * i * (p1[1] - p0[1]) + 2 * t * (p2[1] - p1[1]),
+      2 * i * (p1[2] - p0[2]) + 2 * t * (p2[2] - p1[2])
+    ]);
+  }
+
+  function makeBuilder() {
+    const data = [];
+    const idx = [];
+    let count = 0;
+
+    function pushV(pos, norm, u, v, mat, reveal, sway, phase) {
+      data.push(
+        pos[0], pos[1], pos[2],
+        norm[0], norm[1], norm[2],
+        u, v,
+        mat, reveal, sway, phase
+      );
+      return count++;
+    }
+
+    function pushTri(a, b, c) { idx.push(a, b, c); }
+
+    function addTube(p0, p1, p2, r0, r1, segs, sides, mat, rev0, rev1, swayMax, phase) {
+      const rings = [];
+      let prevUp = [0, 0, 1];
+      for (let i = 0; i <= segs; i++) {
+        const t = i / segs;
+        const p = quadPos(p0, p1, p2, t);
+        const tan = quadTan(p0, p1, p2, t);
+        if (Math.abs(tan[2]) > 0.92) prevUp = [0, 1, 0];
+        const side = vNorm(vCross(tan, prevUp));
+        const up = vNorm(vCross(side, tan));
+        prevUp = up;
+        const r = lerp(r0, r1, Math.pow(t, 0.85));
+        const twist = t * 1.4;
+        const ring = [];
+        for (let j = 0; j <= sides; j++) {
+          const ang = (j / sides) * Math.PI * 2 + twist;
+          const ca = Math.cos(ang), sa = Math.sin(ang);
+          const gnarl = mat === 0 ? 1 + 0.14 * Math.sin(ang * 3 + t * 9 + phase) : 1;
+          const n = vNorm(vAdd(vScale(side, ca), vScale(up, sa)));
+          const vp = vAdd(p, vScale(n, r * gnarl));
+          ring.push(pushV(vp, n, j / sides, t, mat, lerp(rev0, rev1, t), swayMax * t, phase));
+        }
+        rings.push(ring);
+      }
+      for (let i = 0; i < segs; i++) {
+        for (let j = 0; j < sides; j++) {
+          const a = rings[i][j], b = rings[i][j + 1];
+          const c = rings[i + 1][j], d = rings[i + 1][j + 1];
+          pushTri(a, c, b);
+          pushTri(b, c, d);
+        }
+      }
+    }
+
+    // Sculpted 3D 5-petal notched sakura flower with glowing veins & stamens
+    function addFlower(center, forward, scale, mat, reveal, sway, phase, hiRes) {
+      const f = vNorm(forward);
+      const ref = Math.abs(f[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+      const right = vNorm(vCross(ref, f));
+      const up = vNorm(vCross(f, right));
+      const uSegs = hiRes ? 8 : 5;
+      const vSegs = hiRes ? 5 : 3;
+
+      for (let p = 0; p < 5; p++) {
+        const ang = (p / 5) * Math.PI * 2 + phase * 0.7;
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        const dir = vNorm(vAdd(vScale(right, ca), vScale(up, sa)));
+        const lat = vNorm(vCross(f, dir));
+        const grid = [];
+        for (let iu = 0; iu <= uSegs; iu++) {
+          const u = iu / uSegs;
+          const notch = u > 0.74 ? 1 - Math.pow((u - 0.74) / 0.26, 2) * 0.34 : 1;
+          const width = Math.sin(Math.pow(u, 0.72) * Math.PI * 0.94) * scale * 0.56;
+          const row = [];
+          for (let iv = 0; iv <= vSegs; iv++) {
+            const v = (iv / vSegs) * 2 - 1;
+            const heartCut = u > 0.8 ? (1 - Math.min(1, Math.abs(v) * 2.1)) * (u - 0.8) * 0.9 : 0;
+            const r = (u - heartCut) * scale * notch;
+            const cup = Math.sin(u * Math.PI * 0.72) * 0.32 * scale - u * u * 0.14 * scale;
+            const curl = (1 - v * v) * -0.07 * scale * u + Math.sin(v * Math.PI * 1.5) * 0.025 * scale * u;
+            const pos = vAdd(
+              vAdd(center, vScale(dir, r)),
+              vAdd(vScale(lat, v * width), vScale(f, cup + curl))
+            );
+            const norm = vNorm(vAdd(vScale(f, 0.85), vAdd(vScale(dir, -0.35 * (u - 0.4)), vScale(lat, -v * 0.28))));
+            row.push(pushV(pos, norm, u, v * 0.5 + 0.5, mat, reveal, sway, phase + p * 0.25));
+          }
+          grid.push(row);
+        }
+        for (let iu = 0; iu < uSegs; iu++) {
+          for (let iv = 0; iv < vSegs; iv++) {
+            const a = grid[iu][iv], b = grid[iu][iv + 1];
+            const c = grid[iu + 1][iv], d = grid[iu + 1][iv + 1];
+            pushTri(a, c, b);
+            pushTri(b, c, d);
+          }
+        }
+      }
+
+      // Delicate glowing golden stamens radiating from throat
+      const stCount = hiRes ? 9 : 4;
+      for (let s = 0; s < stCount; s++) {
+        const a = (s / stCount) * Math.PI * 2 + phase;
+        const dir = vNorm(vAdd(vScale(right, Math.cos(a)), vScale(up, Math.sin(a))));
+        const tip = vAdd(vAdd(center, vScale(dir, scale * 0.34)), vScale(f, scale * 0.44));
+        const base = vAdd(center, vScale(f, scale * 0.03));
+        const mid = vAdd(vAdd(center, vScale(dir, scale * 0.14)), vScale(f, scale * 0.28));
+        addTube(base, mid, tip, scale * 0.022, scale * 0.015, 2, 3, 2.0, reveal + 0.04, reveal + 0.07, sway, phase);
+        // Tiny glowing pollen anther cap
+        const rA = scale * (hiRes ? 0.055 : 0.05);
+        const ax = vScale(right, rA), ay = vScale(up, rA), az = vScale(f, rA);
+        const v0 = pushV(vAdd(tip, az), f, 0.5, 1.0, 2.0, reveal + 0.06, sway, phase);
+        const v1 = pushV(vAdd(tip, ax), right, 1.0, 0.8, 2.0, reveal + 0.06, sway, phase);
+        const v2 = pushV(vAdd(tip, ay), up, 0.8, 0.9, 2.0, reveal + 0.06, sway, phase);
+        const v3 = pushV(vSub(tip, ax), vScale(right, -1), 0.2, 0.8, 2.0, reveal + 0.06, sway, phase);
+        const v4 = pushV(vSub(tip, ay), vScale(up, -1), 0.2, 0.9, 2.0, reveal + 0.06, sway, phase);
+        pushTri(v0, v1, v2); pushTri(v0, v2, v3); pushTri(v0, v3, v4); pushTri(v0, v4, v1);
+      }
+    }
+
+    function addDisk(center, radius, segs, mat, reveal, phase) {
+      const ci = pushV(center, [0, 0, 1], 0.5, 0.5, mat, reveal, 0, phase);
+      const ring = [];
+      for (let i = 0; i <= segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        const p = [center[0] + ca * radius, center[1] + sa * radius, center[2]];
+        const n = vNorm([ca * 0.45, sa * 0.45, 0.9]);
+        ring.push(pushV(p, n, 0.5 + ca * 0.5, 0.5 + sa * 0.5, mat, reveal, 0, phase));
+      }
+      for (let i = 0; i < segs; i++) pushTri(ci, ring[i], ring[i + 1]);
+    }
+
+    function addRibbon(pts, width, mat, reveal, sway, phase) {
+      const pairs = [];
+      for (let i = 0; i < pts.length; i++) {
+        const t = i / (pts.length - 1);
+        const w = Math.sin(t * Math.PI) * width;
+        const p = pts[i];
+        const a = pushV([p[0], p[1] + w, p[2]], [0, 0, 1], t, 0, mat, reveal, sway * (0.4 + 0.6 * t), phase);
+        const b = pushV([p[0], p[1] - w, p[2]], [0, 0, 1], t, 1, mat, reveal, sway * (0.4 + 0.6 * t), phase);
+        pairs.push([a, b]);
+      }
+      for (let i = 0; i < pairs.length - 1; i++) {
+        pushTri(pairs[i][0], pairs[i][1], pairs[i + 1][0]);
+        pushTri(pairs[i + 1][0], pairs[i][1], pairs[i + 1][1]);
+      }
+    }
+
+    return { data, idx, addTube, addFlower, addDisk, addRibbon };
+  }
+
+  function buildWorld() {
+    const rng = rngCreate(20260717);
+    const mb = makeBuilder();
+    const blossomAnchors = [];
+
+    // 1. Ethereal silk mist ribbons behind the canopy & moon
+    for (let i = 0; i < 4; i++) {
+      const yBase = 1.6 + i * 1.15;
+      const z = -4.2 - i * 0.7;
+      const pts = [];
+      for (let k = 0; k <= 28; k++) {
+        const t = k / 28;
+        pts.push([
+          lerp(-9.5, 9.5, t),
+          yBase + Math.sin(t * Math.PI * 2.4 + i * 1.3) * 0.85,
+          z + Math.cos(t * Math.PI * 1.7 + i) * 0.5
+        ]);
+      }
+      mb.addRibbon(pts, 0.58 + (i % 2) * 0.28, 7.0, 0.14 + i * 0.05, 0.45, i * 1.7);
+    }
+
+    // 2. Sculpted luminous cratered moon (upper-right diagonal balance)
+    mb.addDisk([4.35, 3.65, -3.5], 1.48, 36, 6.0, 0.08, 0.4);
+
+    // 3. Curved left shoreline bank & delicate swaying reeds
+    mb.addTube([-9.2, -0.18, 0.3], [-4.8, -0.05, 0.1], [-1.35, -0.26, -0.2], 0.92, 0.26, 20, 8, 5.0, 0.22, 0.36, 0.0, 0.1);
+    for (let r = 0; r < 18; r++) {
+      const rx = -3.8 + rng() * 3.1;
+      const rz = -0.3 + rng() * 1.1;
+      const h = 0.65 + rng() * 1.15;
+      const lean = (rng() - 0.3) * 0.65;
+      mb.addTube([rx, -0.1, rz], [rx + lean * 0.5, h * 0.55, rz], [rx + lean, h, rz + 0.1], 0.035, 0.008, 5, 3, 5.0, 0.34, 0.48, 0.45, rng() * 6.28);
+    }
+
+    // 4. Floating warm glowing paper lantern (Toro) on the mirror pond
+    const lx = 2.65, lz = 0.55;
+    mb.addTube([lx, 0.02, lz], [lx, 0.34, lz], [lx, 0.66, lz], 0.28, 0.30, 8, 10, 4.0, 0.46, 0.62, 0.15, 0.0);
+    mb.addTube([lx, -0.01, lz], [lx, 0.04, lz], [lx, 0.08, lz], 0.46, 0.38, 3, 10, 5.0, 0.44, 0.52, 0.05, 0.0);
+
+    // 5. Ancient gnarled roots & sweeping 3D weeping sakura trunk
+    mb.addTube([-4.75, 0.45, 0.15], [-5.9, 0.12, 0.5], [-6.8, -0.15, 0.8], 0.42, 0.12, 10, 6, 0.0, 0.18, 0.30, 0.02, 1.1);
+    mb.addTube([-4.45, 0.35, 0.05], [-3.4, 0.05, 0.3], [-2.5, -0.18, 0.4], 0.38, 0.10, 10, 6, 0.0, 0.18, 0.30, 0.02, 2.3);
+    mb.addTube([-4.6, -0.15, 0.0], [-3.75, 2.25, 0.25], [-1.95, 3.85, 0.1], 0.66, 0.30, 26, 10, 0.0, 0.16, 0.44, 0.12, 0.0);
+
+    // 6. Multi-tier arching 3D boughs & twigs
+    const boughs = [
+      { p0: [-1.95, 3.85, 0.10], p1: [0.65, 5.15, 0.35], p2: [3.25, 3.95, 0.65], r0: 0.29, r1: 0.07, cl: 16 },
+      { p0: [-2.45, 3.35, 0.15], p1: [0.15, 3.70, -0.15], p2: [2.45, 2.45, 0.20], r0: 0.22, r1: 0.055, cl: 14 },
+      { p0: [-1.95, 3.85, 0.10], p1: [-1.55, 5.55, -0.30], p2: [0.55, 5.85, -0.10], r0: 0.21, r1: 0.05, cl: 12 },
+      { p0: [-3.15, 2.75, 0.20], p1: [-5.15, 4.15, 0.40], p2: [-6.65, 3.55, 0.05], r0: 0.24, r1: 0.06, cl: 12 },
+      { p0: [-2.60, 3.50, -0.10], p1: [-3.95, 5.20, -0.45], p2: [-5.35, 4.95, -0.20], r0: 0.18, r1: 0.045, cl: 10 },
+      { p0: [-3.75, 1.95, 0.22], p1: [-5.25, 2.45, 0.65], p2: [-6.35, 1.85, 0.45], r0: 0.15, r1: 0.04, cl: 8 }
+    ];
+
+    for (let b = 0; b < boughs.length; b++) {
+      const br = boughs[b];
+      mb.addTube(br.p0, br.p1, br.p2, br.r0, br.r1, 18, 6, 0.0, 0.34, 0.56, 0.34, b * 0.9);
+
+      for (let i = 1; i <= br.cl; i++) {
+        const t = 0.14 + (i / br.cl) * 0.86;
+        const p = quadPos(br.p0, br.p1, br.p2, t);
+        const tan = quadTan(br.p0, br.p1, br.p2, t);
+        const rev = clamp(0.40 + t * 0.34 + rng() * 0.12, 0.38, 0.88);
+        const sw = 0.28 + t * 0.48;
+
+        // Branching twig
+        if (i % 2 === 1 && t < 0.88) {
+          const tx = p[0] + (rng() - 0.3) * 1.4;
+          const ty = p[1] + (rng() - 0.35) * 1.25;
+          const tz = p[2] + (rng() - 0.5) * 1.0;
+          mb.addTube(p, [(p[0] + tx) * 0.5, (p[1] + ty) * 0.5 + 0.15, (p[2] + tz) * 0.5], [tx, ty, tz], 0.065, 0.018, 6, 4, 0.0, rev - 0.08, rev, sw, rng() * 6.28);
+          // 3D 5-petal sakura bloom at twig tip
+          mb.addFlower([tx, ty, tz], [rng() - 0.3, rng() - 0.3, 0.8 + rng() * 0.4], 0.42 + rng() * 0.26, 1.0, rev, sw, rng() * 6.28, false);
+          blossomAnchors.push([tx, ty, tz]);
+        }
+
+        // Lush cluster of individual 3D sakura flowers along every bough
+        const fc = 1 + (rng() > 0.35 ? 1 : 0);
+        for (let k = 0; k < fc; k++) {
+          const fp = [
+            p[0] + (rng() - 0.5) * 1.15,
+            p[1] + (rng() - 0.42) * 0.95,
+            p[2] + (rng() - 0.5) * 1.15
+          ];
+          const sc = 0.38 + rng() * 0.34;
+          const dir = [tan[0] * 0.2 + (rng() - 0.5) * 0.7, (rng() - 0.3) * 0.65, 0.75 + rng() * 0.5];
+          mb.addFlower(fp, dir, sc, 1.0, rev, sw, rng() * 6.28, false);
+          blossomAnchors.push(fp);
+        }
+
+        // Weeping beaded blossom garlands hanging toward the water
+        if (i % 3 === 0 && t > 0.35 && p[1] > 2.2) {
+          const gLen = 1.0 + rng() * 1.65;
+          const gTop = [p[0] + (rng() - 0.5) * 0.5, p[1], p[2] + (rng() - 0.5) * 0.5];
+          const gBot = [gTop[0] + 0.12, Math.max(0.85, gTop[1] - gLen), gTop[2]];
+          mb.addTube(gTop, [(gTop[0] + gBot[0]) * 0.5, (gTop[1] + gBot[1]) * 0.5, gTop[2]], gBot, 0.015, 0.008, 6, 3, 3.0, rev + 0.05, rev + 0.14, sw * 1.3, rng() * 6.28);
+          const beads = Math.max(2, Math.round(gLen * 2.1));
+          for (let bd = 1; bd <= beads; bd++) {
+            const bt = bd / beads;
+            mb.addFlower(
+              [lerp(gTop[0], gBot[0], bt), lerp(gTop[1], gBot[1], bt), gTop[2]],
+              [rng() - 0.5, -0.2, 0.9],
+              lerp(0.28, 0.18, bt),
+              3.0,
+              clamp(rev + bt * 0.12, 0.45, 0.9),
+              sw * (1 + bt * 0.9),
+              rng() * 6.28,
+              false
+            );
+          }
+        }
+      }
+    }
+
+    // 7. Three high-resolution foreground HERO 3D sakura blossoms (lily-level anatomical detail!)
+    mb.addFlower([-3.35, 3.65, 1.55], [0.22, -0.05, 0.96], 0.96, 1.0, 0.54, 0.28, 0.25, true);
+    mb.addFlower([-0.65, 4.35, 1.35], [0.10, -0.18, 0.96], 0.86, 1.0, 0.60, 0.34, 1.45, true);
+    mb.addFlower([1.85, 3.25, 1.25], [-0.14, -0.12, 0.97], 0.78, 1.0, 0.66, 0.42, 2.75, true);
+
+    return {
+      vertices: new Float32Array(mb.data),
+      indices: new Uint16Array(mb.idx),
+      vertexCount: mb.data.length / 12,
+      indexCount: mb.idx.length,
+      blossomAnchors
+    };
+  }
+
+  window.SakuraV2.Mesh = { buildWorld };
+})();
+
+
+/* === js/gl_core.js === */
+/* WebGL1 micro-ASCII + multi-pass HDR Bloom core — Part 1: glyph atlas, FBOs, shaders */
+(function () {
+  window.SakuraV2 = window.SakuraV2 || {};
+
+  // Monotonic beaded glyph ramp (sharp micro-grid cells like diamond-art ASCII)
+  const GLYPHS = [' ', '.', '·', ':', '-', '~', '+', '*', '=', 'c', 'o', 'x', '#', '%', 'W', '@'];
+
+  function createGlyphAtlas(gl) {
+    const cell = 32;
+    const c = document.createElement('canvas');
+    c.width = cell * GLYPHS.length;
+    c.height = cell;
+    const g = c.getContext('2d');
+    g.fillStyle = '#000';
+    g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = '#fff';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = '700 25px "JetBrains Mono","Fira Code",ui-monospace,Menlo,Consolas,monospace';
+    for (let i = 0; i < GLYPHS.length; i++) {
+      g.fillText(GLYPHS[i], i * cell + cell * 0.5, cell * 0.53);
+    }
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return tex;
+  }
+
+  function compileShader(gl, type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      console.error('Shader error:', gl.getShaderInfoLog(sh));
+      gl.deleteShader(sh);
+      return null;
+    }
+    return sh;
+  }
+
+  function createProgram(gl, vsSrc, fsSrc) {
+    const vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc);
+    const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) return null;
+    const p = gl.createProgram();
+    gl.attachShader(p, vs);
+    gl.attachShader(p, fs);
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      console.error('Program error:', gl.getProgramInfoLog(p));
+      return null;
+    }
+    return p;
+  }
+
+  function createFBO(gl, w, h, withDepth) {
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const fb = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    let rb = null;
+    if (withDepth) {
+      rb = gl.createRenderbuffer();
+      gl.bindRenderbuffer(gl.RENDERBUFFER, rb);
+      gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, w, h);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return { fb, tex, rb, w, h };
+  }
+
+  function destroyFBO(gl, f) {
+    if (!f) return;
+    if (f.tex) gl.deleteTexture(f.tex);
+    if (f.rb) gl.deleteRenderbuffer(f.rb);
+    if (f.fb) gl.deleteFramebuffer(f.fb);
+  }
+
+  const VS_SCENE = `
+    attribute vec3 aPos;
+    attribute vec3 aNorm;
+    attribute vec2 aUv;
+    attribute vec4 aMeta;
+    uniform mat4 uMVP;
+    uniform float uTime;
+    uniform float uWind;
+    uniform float uMirror;
+    uniform vec3 uCamPos;
+    uniform vec4 uPulse;
+    varying vec3 vNorm;
+    varying vec3 vWorld;
+    varying vec2 vUv;
+    varying vec4 vMeta;
+    void main() {
+      vec3 p = aPos;
+      float sway = aMeta.z * (0.28 + uWind * 1.15);
+      if (sway > 0.001) {
+        p.x += sin(uTime * 0.95 + p.y * 0.65 + aMeta.w) * 0.14 * sway;
+        p.y += cos(uTime * 0.72 + p.x * 0.55 + aMeta.w) * 0.06 * sway;
+        p.z += sin(uTime * 0.8 + p.x * 0.4 + aMeta.w) * 0.08 * sway;
+      }
+      if (aMeta.x > 3.5 && aMeta.x < 4.5) {
+        p.y += sin(uTime * 1.9) * 0.05;
+      }
+      if (uMirror > 0.5) {
+        float depth = max(0.0, p.y);
+        p.y = -p.y;
+        p.x += sin(depth * 3.8 - uTime * (2.6 + uWind * 1.5)) * (0.06 + depth * 0.045);
+        p.x += sin(depth * 1.9 + p.z * 2.0 + uTime * 1.4) * 0.04;
+      }
+      vWorld = p;
+      vNorm = normalize(vec3(aNorm.x, uMirror > 0.5 ? -aNorm.y : aNorm.y, aNorm.z));
+      vUv = aUv;
+      vMeta = aMeta;
+      gl_Position = uMVP * vec4(p, 1.0);
+    }
+  `;
+
+  const FS_SCENE = `
+    precision mediump float;
+    varying vec3 vNorm;
+    varying vec3 vWorld;
+    varying vec2 vUv;
+    varying vec4 vMeta;
+    uniform float uTime;
+    uniform float uIntro;
+    uniform float uMirror;
+    uniform vec3 uBarkDark, uBarkLit;
+    uniform vec3 uBlossomCore, uBlossomDeep, uBlossomMid, uBlossomEdge;
+    uniform vec3 uStamen, uMoon, uMoonRim, uLanternCore, uLanternGlow, uMist;
+    uniform vec4 uPulse;
+
+    void main() {
+      float mat = vMeta.x;
+      float rev = smoothstep(min(0.83, vMeta.y), min(1.0, vMeta.y + 0.16), uIntro);
+      if (rev <= 0.01) discard;
+      if (uMirror > 0.5 && vWorld.y > 0.02) discard;
+      if (uMirror < 0.5 && vWorld.y < -0.35 && mat < 4.5) discard;
+
+      vec3 N = normalize(vNorm);
+      vec3 moonDir = normalize(vec3(0.58, 0.55, 0.60));
+      vec3 lantVec = vec3(2.65, 0.34, 0.55) - vWorld;
+      float lantDist = length(lantVec);
+      vec3 lantDir = lantVec / max(0.05, lantDist);
+      float ndl = max(0.0, dot(N, moonDir));
+      float rim = pow(max(0.0, 1.0 - abs(N.z)), 1.8);
+      float lantLight = (0.85 + 0.15 * sin(uTime * 5.2)) / (1.0 + lantDist * lantDist * 0.12);
+      float pulseGlow = 0.0;
+      if (uPulse.w > 0.01) {
+        float pd = abs(distance(vWorld.xy, uPulse.xy) - uPulse.z);
+        pulseGlow = max(0.0, 1.0 - pd * 0.65) * uPulse.w;
+      }
+
+      vec3 col = vec3(0.0);
+      float alpha = rev;
+
+      if (mat < 0.5) {
+        float furrow = 0.5 + 0.5 * sin(vUv.x * 26.0 + sin(vUv.y * 18.0) * 2.2);
+        col = mix(uBarkDark, uBarkLit, 0.18 + ndl * 0.68 + furrow * 0.24 + rim * 0.28);
+        col += uLanternGlow * max(0.0, dot(N, lantDir)) * lantLight * 0.55;
+      } else if (mat < 1.5 || (mat > 2.5 && mat < 3.5)) {
+        float u = vUv.x;
+        float v = abs(vUv.y * 2.0 - 1.0);
+        // Glowing central midrib & delicate branching radial veins
+        float midrib = (1.0 - smoothstep(0.0, 0.14, v)) * (1.0 - u * 0.38);
+        float veins = pow(max(0.0, sin(v * 24.0 - u * 10.0 + sin(u * 8.0))), 6.0) * 0.48 * (1.0 - v * 0.4);
+        float freckle = pow(max(0.0, sin(u * 42.0 + vMeta.w * 7.0) * sin((vUv.y - 0.5) * 34.0 + vMeta.w)), 14.0) * (1.0 - u) * 0.7;
+        float edgeGlow = smoothstep(0.68, 0.99, v) * 0.45 + smoothstep(0.76, 1.0, u) * 0.36;
+        vec3 base = mix(uBlossomDeep, uBlossomMid, smoothstep(0.08, 0.68, u));
+        base = mix(base, uBlossomEdge, clamp(smoothstep(0.55, 1.0, u) * 0.78 + edgeGlow * 0.55, 0.0, 1.0));
+        base = mix(uBlossomCore, base, smoothstep(0.0, 0.30, u));
+        float lit = 0.42 + 0.44 * abs(N.z) + 0.26 * ndl + 0.22 * rim + midrib * 0.55 + veins + freckle * 0.35;
+        col = base * lit + uBlossomCore * (midrib * 0.45 + edgeGlow * 0.28 + pulseGlow * 0.65);
+        col += uLanternGlow * lantLight * 0.28;
+        if (mat > 2.5) col *= 0.88;
+      } else if (mat < 2.5) {
+        float tip = smoothstep(0.45, 1.0, vUv.y);
+        col = mix(uStamen * 0.75, uStamen * 1.45, tip) + vec3(0.35) * tip;
+      } else if (mat < 4.5) {
+        float rib = 0.65 + 0.35 * smoothstep(0.15, 0.45, abs(sin(vUv.x * 18.85)));
+        float core = 0.88 + 0.12 * sin(uTime * 6.5);
+        col = mix(uLanternGlow, uLanternCore, (1.0 - abs(vUv.y - 0.5) * 1.8) * 0.82) * rib * core * 1.45;
+      } else if (mat < 5.5) {
+        float grain = 0.5 + 0.5 * sin(vUv.x * 18.0 + vUv.y * 12.0);
+        col = mix(uBarkDark, uBlossomMid * 0.68, 0.25 + grain * 0.32 + ndl * 0.35) + uLanternGlow * lantLight * 0.35;
+      } else if (mat < 6.5) {
+        vec2 m = vUv * 2.0 - 1.0;
+        float r = length(m);
+        float c1 = 0.5 + 0.5 * sin(m.x * 6.2 + m.y * 4.5) * cos(m.y * 5.8 - m.x * 3.1);
+        float limb = 1.0 - smoothstep(0.22, 1.02, r);
+        col = mix(uMoonRim, uMoon, limb * (0.86 - c1 * 0.24)) * (0.88 + limb * 0.52);
+        alpha *= 1.0 - smoothstep(0.84, 1.0, r);
+      } else {
+        float band = sin(vUv.y * 3.14159);
+        float silk = pow(max(0.0, sin(vUv.x * 16.0 - uTime * 0.55 + vMeta.w + sin(vUv.y * 7.0) * 1.6)), 3.0);
+        col = uMist * (band * band * (0.20 + silk * 0.48));
+        alpha *= band * band * 0.42;
+      }
+
+      if (uMirror > 0.5) {
+        float fade = exp(-abs(vWorld.y) * 0.38);
+        col *= fade * 0.72;
+        alpha *= fade;
+      }
+      col += uBlossomCore * pulseGlow * 0.35;
+      gl_FragColor = vec4(col * rev, alpha);
+    }
+  `;
+
+  const VS_QUAD = `
+    attribute vec2 aPos;
+    varying vec2 vUv;
+    void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }
+  `;
+
+  const FS_ASCII = `
+    precision mediump float;
+    varying vec2 vUv;
+    uniform sampler2D uScene;
+    uniform sampler2D uAtlas;
+    uniform vec2 uGrid;
+    uniform float uTime;
+    uniform float uStars;
+    uniform float uWaterY;
+    uniform vec3 uSkyTop, uSkyHorizon, uWaterDeep, uMoonRim, uLanternGlow, uStarCol;
+    uniform vec2 uPointer;
+    uniform vec4 uPulse;
+
+    float hash(vec2 p) {
+      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+    }
+
+    void main() {
+      vec2 cellId = floor(vUv * uGrid);
+      vec2 cellUv = (cellId + 0.5) / uGrid;
+      vec2 local = fract(vUv * uGrid);
+
+      // Subtle atmospheric backdrop & shimmering water moonpath
+      vec3 bg = vUv.y >= uWaterY
+        ? mix(uSkyHorizon, uSkyTop, smoothstep(uWaterY, 1.0, vUv.y))
+        : mix(uWaterDeep, uSkyHorizon * 0.78, smoothstep(0.0, uWaterY, vUv.y));
+
+      vec3 samp = texture2D(uScene, cellUv).rgb;
+      float lum = dot(samp, vec3(0.299, 0.587, 0.114));
+
+      // Twinkling micro-starfield in empty sky cells
+      if (uStars > 0.5 && vUv.y > uWaterY + 0.03 && lum < 0.08) {
+        float h = hash(cellId);
+        if (h > 0.988) {
+          float tw = 0.45 + 0.55 * sin(uTime * (1.2 + fract(h * 17.0) * 2.2) + h * 40.0);
+          samp += uStarCol * (0.48 + 0.42 * tw);
+          lum = max(lum, 0.42 * tw);
+        }
+      }
+
+      // Shimmering moonlight & warm lantern reflection columns on water
+      if (vUv.y < uWaterY) {
+        float wt = (uWaterY - vUv.y) / max(0.01, uWaterY);
+        float wave = sin(cellId.y * 0.75 - uTime * 2.5) * 0.025 + sin(cellId.x * 0.35 + uTime * 1.4) * 0.015;
+        float horizon = 1.0 - smoothstep(0.0, 0.025, abs(vUv.y - uWaterY));
+        float md = (vUv.x - 0.72 + wave) / (0.028 + wt * 0.09);
+        float ld = (vUv.x - 0.63 + wave * 0.7) / (0.018 + wt * 0.055);
+        float mCol = exp(-md * md);
+        float lCol = exp(-ld * ld);
+        float sh = 0.5 + 0.5 * sin(cellId.y * 1.8 - uTime * 3.4 + cellId.x * 0.4);
+        samp += uMoonRim * mCol * sh * (1.0 - wt * 0.45) * 0.58;
+        samp += uLanternGlow * lCol * (0.55 + 0.45 * sh) * (1.0 - wt * 0.55) * 0.72;
+        samp += uMoonRim * horizon * (0.28 + 0.22 * sin(cellId.x * 0.5 + uTime * 1.8));
+        lum = max(lum, dot(samp, vec3(0.299, 0.587, 0.114)));
+      }
+
+      // Soft interactive pointer halo & expanding pulse ring
+      float pd = distance(vUv, uPointer);
+      float ph = exp(-pd * pd * 60.0) * 0.16;
+      samp += mix(uMoonRim, uLanternGlow, 0.35) * ph;
+      lum += ph * 0.8;
+
+      if (uPulse.w > 0.01) {
+        float rd = abs(distance(vUv, uPulse.xy) - uPulse.z);
+        float ring = (1.0 - smoothstep(0.0, 0.025, rd)) * uPulse.w;
+        samp += uStarCol * ring * 0.85;
+        lum += ring * 0.9;
+      }
+
+      // Map luminance -> crisp 16-glyph density atlas (crystalline beaded diamond-art look!)
+      float q = clamp(pow(max(0.0, lum), 0.78), 0.0, 0.999);
+      float gi = floor(q * 16.0);
+      float gMask = texture2D(uAtlas, vec2((gi + clamp(local.x, 0.06, 0.94)) / 16.0, 1.0 - clamp(local.y, 0.06, 0.94))).r;
+
+      // Boost micro-glyph brilliance + subtle volumetric under-glow behind petals
+      vec3 boosted = samp * 1.38 + vec3(pow(max(0.0, lum), 2.4) * 0.28);
+      vec3 finalCol = bg + boosted * (gMask * 1.15 + 0.16);
+      gl_FragColor = vec4(finalCol, 1.0);
+    }
+  `;
+
+  const FS_BLUR = `
+    precision mediump float;
+    varying vec2 vUv;
+    uniform sampler2D uTex;
+    uniform vec2 uDir;
+    uniform float uExtract;
+    vec3 tap(vec2 uv) {
+      vec3 c = texture2D(uTex, uv).rgb;
+      if (uExtract > 0.5) {
+        float l = dot(c, vec3(0.299, 0.587, 0.114));
+        c *= smoothstep(0.16, 0.78, l);
+      }
+      return c;
+    }
+    void main() {
+      vec3 acc = tap(vUv) * 0.2270;
+      acc += (tap(vUv + uDir * 1.0) + tap(vUv - uDir * 1.0)) * 0.1946;
+      acc += (tap(vUv + uDir * 2.0) + tap(vUv - uDir * 2.0)) * 0.1216;
+      acc += (tap(vUv + uDir * 3.0) + tap(vUv - uDir * 3.0)) * 0.0541;
+      acc += (tap(vUv + uDir * 4.0) + tap(vUv - uDir * 4.0)) * 0.0162;
+      gl_FragColor = vec4(acc, 1.0);
+    }
+  `;
+
+  const FS_COMP = `
+    precision mediump float;
+    varying vec2 vUv;
+    uniform sampler2D uAscii;
+    uniform sampler2D uBloom;
+    uniform float uGlow;
+    void main() {
+      vec3 base = texture2D(uAscii, vUv).rgb;
+      vec3 bloom = texture2D(uBloom, vUv).rgb;
+      vec3 col = base + bloom * uGlow * 1.45;
+      // Soft shoulder filmic tonemap + velvet vignette
+      col = col / (1.0 + col * 0.22);
+      float vig = 1.0 - smoothstep(0.42, 0.96, distance(vUv, vec2(0.5, 0.48)));
+      col *= (0.72 + 0.28 * vig);
+      gl_FragColor = vec4(pow(max(col, vec3(0.0)), vec3(0.96)), 1.0);
+    }
+  `;
+
+  window.SakuraV2._GLCore = {
+    createGlyphAtlas, createProgram, createFBO, destroyFBO,
+    VS_SCENE, FS_SCENE, VS_QUAD, FS_ASCII, FS_BLUR, FS_COMP
+  };
+})();
+
+/* WebGL1 micro-ASCII + multi-pass HDR Bloom core — Part 2: renderer pipeline */
+(function () {
+  const G = window.SakuraV2._GLCore;
+  const Pal = window.SakuraV2.Palettes;
+  const MeshMod = window.SakuraV2.Mesh;
+
+  const VS_PTS = `
+    attribute vec3 aPos;
+    attribute vec3 aCol;
+    attribute float aSize;
+    uniform mat4 uMVP;
+    uniform float uScale;
+    varying vec3 vCol;
+    void main() {
+      vCol = aCol;
+      vec4 clip = uMVP * vec4(aPos, 1.0);
+      gl_Position = clip;
+      gl_PointSize = max(1.5, aSize * uScale / max(1.0, clip.w));
+    }
+  `;
+  const FS_PTS = `
+    precision mediump float;
+    varying vec3 vCol;
+    void main() {
+      vec2 d = gl_PointCoord - 0.5;
+      float r = length(d) * 2.0;
+      if (r > 1.0) discard;
+      float a = pow(1.0 - r, 1.6);
+      gl_FragColor = vec4(vCol * a, a);
+    }
+  `;
+
+  function mat4Perspective(fov, aspect, near, far) {
+    const f = 1.0 / Math.tan(fov * 0.5);
+    const nf = 1 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, 2 * far * near * nf, 0
+    ]);
+  }
+
+  function mat4LookAt(eye, target, up) {
+    let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+    let zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+    let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    let xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+      1
+    ]);
+  }
+
+  function mat4Mul(a, b) {
+    const o = new Float32Array(16);
+    for (let i = 0; i < 4; i++) {
+      for (let j = 0; j < 4; j++) {
+        o[j * 4 + i] =
+          a[i] * b[j * 4] + a[4 + i] * b[j * 4 + 1] +
+          a[8 + i] * b[j * 4 + 2] + a[12 + i] * b[j * 4 + 3];
+      }
+    }
+    return o;
+  }
+
+  function createRenderer(canvas, msgCanvas, getState) {
+    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' })
+      || canvas.getContext('experimental-webgl', { alpha: false });
+    if (!gl) return null;
+
+    const msgCtx = msgCanvas ? msgCanvas.getContext('2d') : null;
+    const progScene = G.createProgram(gl, G.VS_SCENE, G.FS_SCENE);
+    const progPts = G.createProgram(gl, VS_PTS, FS_PTS);
+    const progAscii = G.createProgram(gl, G.VS_QUAD, G.FS_ASCII);
+    const progBlur = G.createProgram(gl, G.VS_QUAD, G.FS_BLUR);
+    const progComp = G.createProgram(gl, G.VS_QUAD, G.FS_COMP);
+    const atlasTex = G.createGlyphAtlas(gl);
+
+    const mesh = MeshMod.buildWorld();
+    const vbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, mesh.vertices, gl.STATIC_DRAW);
+    const ibo = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.indices, gl.STATIC_DRAW);
+
+    const quadBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+    const MAX_PTS = 520;
+    const ptData = new Float32Array(MAX_PTS * 7);
+    const ptBuf = gl.createBuffer();
+
+    const uLoc = (p, names) => {
+      const m = {};
+      names.forEach((n) => { m[n] = gl.getUniformLocation(p, n); });
+      return m;
+    };
+    const aScene = {
+      pos: gl.getAttribLocation(progScene, 'aPos'),
+      norm: gl.getAttribLocation(progScene, 'aNorm'),
+      uv: gl.getAttribLocation(progScene, 'aUv'),
+      meta: gl.getAttribLocation(progScene, 'aMeta')
+    };
+    const uScene = uLoc(progScene, [
+      'uMVP', 'uTime', 'uWind', 'uMirror', 'uIntro', 'uPulse',
+      'uBarkDark', 'uBarkLit', 'uBlossomCore', 'uBlossomDeep', 'uBlossomMid', 'uBlossomEdge',
+      'uStamen', 'uMoon', 'uMoonRim', 'uLanternCore', 'uLanternGlow', 'uMist'
+    ]);
+    const aPts = {
+      pos: gl.getAttribLocation(progPts, 'aPos'),
+      col: gl.getAttribLocation(progPts, 'aCol'),
+      size: gl.getAttribLocation(progPts, 'aSize')
+    };
+    const uPts = uLoc(progPts, ['uMVP', 'uScale']);
+    const uAscii = uLoc(progAscii, [
+      'uScene', 'uAtlas', 'uGrid', 'uTime', 'uStars', 'uWaterY',
+      'uSkyTop', 'uSkyHorizon', 'uWaterDeep', 'uMoonRim', 'uLanternGlow', 'uStarCol',
+      'uPointer', 'uPulse'
+    ]);
+    const uBlur = uLoc(progBlur, ['uTex', 'uDir', 'uExtract']);
+    const uComp = uLoc(progComp, ['uAscii', 'uBloom', 'uGlow']);
+    const aQuadAscii = gl.getAttribLocation(progAscii, 'aPos');
+    const aQuadBlur = gl.getAttribLocation(progBlur, 'aPos');
+    const aQuadComp = gl.getAttribLocation(progComp, 'aPos');
+
+    let w = 1, h = 1, dpr = 1, cols = 180, rows = 100, lastDensity = -1;
+    let sceneFBO = null, asciiFBO = null, bloomA = null, bloomB = null;
+    let rafId = 0, lastTs = 0, elapsed = 0, introElapsed = 0;
+    let palId = '', palCur = null, palTgt = null;
+
+    const pointer = { x: 0.5, y: 0.5, sx: 0, sy: 0, active: false };
+    const pulse = { x: 0.5, y: 0.5, wx: 0, wy: 2.8, r: 0, w: 0 };
+    const petals = [];
+    const flies = [];
+    const sparks = [];
+
+    function spawnPetal(init) {
+      const anc = mesh.blossomAnchors;
+      const a = anc.length ? anc[Math.floor(Math.random() * anc.length)] : [0, 3.5, 0];
+      return {
+        x: init ? (Math.random() - 0.48) * 12 : a[0] + (Math.random() - 0.5) * 1.4,
+        y: init ? Math.random() * 5.6 : a[1],
+        z: init ? (Math.random() - 0.5) * 3.0 : a[2] + (Math.random() - 0.5) * 0.8,
+        vx: (Math.random() - 0.2) * 0.4,
+        vy: -(0.35 + Math.random() * 0.55),
+        ph: Math.random() * 6.28,
+        sz: 1.9 + Math.random() * 2.1
+      };
+    }
+
+    function spawnFly() {
+      return {
+        x: (Math.random() - 0.5) * 11,
+        y: 0.35 + Math.random() * 4.4,
+        z: (Math.random() - 0.5) * 2.8,
+        ph: Math.random() * 6.28,
+        sp: 0.6 + Math.random() * 1.1
+      };
+    }
+
+    for (let i = 0; i < 160; i++) petals.push(spawnPetal(true));
+    for (let i = 0; i < 42; i++) flies.push(spawnFly());
+
+    function clonePal(p) {
+      const o = {};
+      ['skyTop', 'skyHorizon', 'waterDeep', 'barkDark', 'barkLit', 'blossomCore',
+        'blossomDeep', 'blossomMid', 'blossomEdge', 'stamen', 'moon', 'moonRim',
+        'lanternCore', 'lanternGlow', 'mist', 'star'].forEach((k) => { o[k] = p[k].slice(); });
+      return o;
+    }
+
+    function setPal(id, instant) {
+      const p = Pal.MAP[id] || Pal.MAP.rose;
+      palId = p.id;
+      palTgt = clonePal(p);
+      if (!palCur || instant) palCur = clonePal(p);
+      Pal.applyCSS(p);
+    }
+
+    function resize(force) {
+      const state = getState();
+      const rect = canvas.getBoundingClientRect();
+      w = Math.max(1, Math.round(rect.width || window.innerWidth));
+      h = Math.max(1, Math.round(rect.height || window.innerHeight));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      if (msgCanvas) {
+        msgCanvas.width = Math.round(w * dpr);
+        msgCanvas.height = Math.round(h * dpr);
+      }
+
+      const dScale = state.density / 100;
+      const cellPx = Math.max(3.6, (w < 560 ? 4.8 : w < 1080 ? 5.2 : 5.6) / Math.pow(dScale, 0.55));
+      cols = Math.max(72, Math.min(300, Math.floor(w / cellPx)));
+      rows = Math.max(56, Math.min(200, Math.floor(h / (cellPx * 1.18))));
+
+      if (!force && lastDensity === state.density && sceneFBO && asciiFBO && asciiFBO.w === canvas.width && asciiFBO.h === canvas.height) return;
+      lastDensity = state.density;
+      G.destroyFBO(gl, sceneFBO);
+      G.destroyFBO(gl, asciiFBO);
+      G.destroyFBO(gl, bloomA);
+      G.destroyFBO(gl, bloomB);
+      // 2x supersampled sceneFBO for silky stems, veins & stamens!
+      sceneFBO = G.createFBO(gl, Math.min(1024, cols * 2), Math.min(768, rows * 2), true);
+      asciiFBO = G.createFBO(gl, canvas.width, canvas.height, false);
+      const bw = Math.max(128, Math.floor(canvas.width * 0.5));
+      const bh = Math.max(128, Math.floor(canvas.height * 0.5));
+      bloomA = G.createFBO(gl, bw, bh, false);
+      bloomB = G.createFBO(gl, bw, bh, false);
+    }
+
+    function bindSceneAttribs() {
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+      const S = 48;
+      gl.enableVertexAttribArray(aScene.pos); gl.vertexAttribPointer(aScene.pos, 3, gl.FLOAT, false, S, 0);
+      gl.enableVertexAttribArray(aScene.norm); gl.vertexAttribPointer(aScene.norm, 3, gl.FLOAT, false, S, 12);
+      gl.enableVertexAttribArray(aScene.uv); gl.vertexAttribPointer(aScene.uv, 2, gl.FLOAT, false, S, 24);
+      gl.enableVertexAttribArray(aScene.meta); gl.vertexAttribPointer(aScene.meta, 4, gl.FLOAT, false, S, 32);
+    }
+
+    function uploadPalScene() {
+      gl.uniform3fv(uScene.barkDark, palCur.barkDark);
+      gl.uniform3fv(uScene.barkLit, palCur.barkLit);
+      gl.uniform3fv(uScene.blossomCore, palCur.blossomCore);
+      gl.uniform3fv(uScene.blossomDeep, palCur.blossomDeep);
+      gl.uniform3fv(uScene.blossomMid, palCur.blossomMid);
+      gl.uniform3fv(uScene.blossomEdge, palCur.blossomEdge);
+      gl.uniform3fv(uScene.stamen, palCur.stamen);
+      gl.uniform3fv(uScene.moon, palCur.moon);
+      gl.uniform3fv(uScene.moonRim, palCur.moonRim);
+      gl.uniform3fv(uScene.lanternCore, palCur.lanternCore);
+      gl.uniform3fv(uScene.lanternGlow, palCur.lanternGlow);
+      gl.uniform3fv(uScene.mist, palCur.mist);
+    }
+
+    function drawQuad(prog, loc) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
+    function drawMessage(state, introProg) {
+      if (!msgCtx) return;
+      msgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      msgCtx.clearRect(0, 0, w, h);
+      const text = (state.message || '').trim().slice(0, 32);
+      if (!text) return;
+      const alpha = Math.max(0, Math.min(1, (introProg - 0.65) / 0.25));
+      if (alpha <= 0.01) return;
+      const p = palCur;
+      const fsize = Math.max(20, Math.min(44, w * 0.042));
+      msgCtx.font = `italic 500 ${fsize.toFixed(1)}px "Cormorant Garamond", Georgia, serif`;
+      msgCtx.textAlign = 'center';
+      msgCtx.textBaseline = 'middle';
+      const mx = w * (w < 640 ? 0.5 : 0.68);
+      const my = h * (w < 640 ? 0.56 : 0.50);
+      const rgb = `rgb(${Math.round(p.blossomCore[0] * 255)},${Math.round(p.blossomCore[1] * 255)},${Math.round(p.blossomCore[2] * 255)})`;
+      const glow = `rgba(${Math.round(p.blossomMid[0] * 255)},${Math.round(p.blossomMid[1] * 255)},${Math.round(p.blossomMid[2] * 255)},0.85)`;
+      msgCtx.save();
+      msgCtx.globalAlpha = alpha * (0.86 + 0.14 * Math.sin(elapsed * 1.9));
+      msgCtx.shadowColor = glow;
+      msgCtx.shadowBlur = 18 * (state.glow / 75);
+      msgCtx.fillStyle = rgb;
+      msgCtx.fillText(text, mx, my);
+      // Soft upside-down mirror reflection in the water!
+      msgCtx.globalAlpha = alpha * 0.22;
+      msgCtx.translate(mx, h * 0.78);
+      msgCtx.scale(1, -0.58);
+      msgCtx.fillText(text, 0, 0);
+      msgCtx.restore();
+    }
+
+    function burst(nx, ny) {
+      const wx = (nx - 0.5) * 11.5;
+      const wy = (0.7 - ny) * 6.8;
+      pulse.x = nx; pulse.y = 1 - ny; pulse.wx = wx; pulse.wy = wy; pulse.r = 0.01; pulse.w = 1.0;
+      for (let i = 0; i < 64; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 0.8 + Math.random() * 2.8;
+        sparks.push({
+          x: wx, y: Math.max(0.15, wy), z: 0.6 + (Math.random() - 0.5) * 1.2,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp + 0.8, vz: (Math.random() - 0.5) * 1.4,
+          life: 1, decay: 0.45 + Math.random() * 0.55,
+          sz: 2.2 + Math.random() * 3.0, gold: Math.random() > 0.55
+        });
+      }
+      if (sparks.length > 260) sparks.splice(0, sparks.length - 260);
+    }
+
+    function render(ts) {
+      rafId = requestAnimationFrame(render);
+      const state = getState();
+      const rawDt = lastTs ? (ts - lastTs) / 1000 : 1 / 60;
+      lastTs = ts;
+      const dt = Math.min(rawDt, 0.05);
+      const red = state.reducedMotion;
+      const simDt = dt * (red ? 0.2 : state.speed);
+      elapsed += simDt;
+      introElapsed = red ? 10 : introElapsed + dt;
+      const introProg = Math.min(1, introElapsed / 3.6);
+      const wind = (state.wind / 100) * (0.72 + 0.28 * Math.sin(elapsed * 0.42));
+
+      if (state.palette !== palId) setPal(state.palette, false);
+      const mixA = Math.min(1, dt * 4.5);
+      Object.keys(palCur).forEach((k) => {
+        for (let i = 0; i < 3; i++) palCur[k][i] += (palTgt[k][i] - palCur[k][i]) * mixA;
+      });
+
+      pointer.sx += ((pointer.active ? (pointer.x - 0.5) * 2 : Math.sin(elapsed * 0.18) * 0.25) - pointer.sx) * Math.min(1, dt * 3.2);
+      pointer.sy += ((pointer.active ? (pointer.y - 0.5) * 2 : Math.cos(elapsed * 0.15) * 0.12) - pointer.sy) * Math.min(1, dt * 3.2);
+
+      if (pulse.w > 0.005) { pulse.r += dt * 0.55; pulse.w -= dt * 0.72; } else pulse.w = 0;
+
+      // Build camera matrix (reframed gracefully for portrait mobile vs desktop!)
+      const isPort = w < h * 0.92;
+      const dist = isPort ? 15.6 : 12.2;
+      const eye = [
+        (isPort ? -0.4 : -0.15) + pointer.sx * 1.45,
+        (isPort ? 2.5 : 2.35) - pointer.sy * 0.75,
+        dist
+      ];
+      const tgt = [isPort ? -0.55 : -0.1, isPort ? 1.85 : 1.95, 0];
+      const mvp = mat4Mul(mat4Perspective(isPort ? 0.78 : 0.66, w / h, 0.5, 45), mat4LookAt(eye, tgt, [0, 1, 0]));
+
+      // --- Pass 1: True 3D Scene + Mirror Water Reflection -> sceneFBO ---
+      gl.bindFramebuffer(gl.FRAMEBUFFER, sceneFBO.fb);
+      gl.viewport(0, 0, sceneFBO.w, sceneFBO.h);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+      gl.useProgram(progScene);
+      bindSceneAttribs();
+      gl.uniformMatrix4fv(uScene.uMVP, false, mvp);
+      gl.uniform1f(uScene.uTime, elapsed);
+      gl.uniform1f(uScene.uWind, wind);
+      gl.uniform1f(uScene.uIntro, introProg);
+      gl.uniform4f(uScene.uPulse, pulse.wx, pulse.wy, pulse.r * 14, pulse.w);
+      uploadPalScene();
+
+      // Normal world above water
+      gl.uniform1f(uScene.uMirror, 0.0);
+      gl.drawElements(gl.TRIANGLES, mesh.indexCount, gl.UNSIGNED_SHORT, 0);
+      // Mirrored reflection below water plane (y = 0)
+      gl.uniform1f(uScene.uMirror, 1.0);
+      gl.depthMask(false);
+      gl.drawElements(gl.TRIANGLES, mesh.indexCount, gl.UNSIGNED_SHORT, 0);
+
+      // Update & draw 3D falling petals + fireflies + tap burst sparks
+      let pn = 0;
+      const pushPt = (x, y, z, col, sz) => {
+        if (pn >= MAX_PTS) return;
+        const o = pn * 7;
+        ptData[o] = x; ptData[o + 1] = y; ptData[o + 2] = z;
+        ptData[o + 3] = col[0]; ptData[o + 4] = col[1]; ptData[o + 5] = col[2];
+        ptData[o + 6] = sz;
+        pn++;
+      };
+      if (state.petals) {
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          p.ph += simDt * 1.8;
+          p.x += (p.vx + wind * 0.95 + Math.sin(p.ph) * 0.38) * simDt;
+          p.y += p.vy * simDt;
+          if (p.y < -0.15 || p.x > 8.5 || p.x < -8.5) petals[i] = spawnPetal(false);
+          const col = (i % 3 === 0) ? palCur.blossomEdge : palCur.blossomMid;
+          pushPt(p.x, p.y, p.z, col, p.sz * introProg);
+          if (p.y < 1.2) pushPt(p.x, -p.y * 0.65, p.z, col, p.sz * 0.6 * introProg);
+        }
+      }
+      if (state.fireflies) {
+        for (let i = 0; i < flies.length; i++) {
+          const f = flies[i];
+          f.ph += simDt * f.sp;
+          const fx = f.x + Math.sin(f.ph * 0.7) * 0.65;
+          const fy = f.y + Math.cos(f.ph * 0.9) * 0.45;
+          const br = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(f.ph * 2.2), 2.0);
+          pushPt(fx, fy, f.z, [palCur.stamen[0] * br, palCur.stamen[1] * br, palCur.stamen[2] * br], 3.2 * introProg);
+        }
+      }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt;
+        s.vy -= 1.4 * dt; s.life -= s.decay * dt;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        const sc = s.gold ? palCur.stamen : palCur.blossomCore;
+        pushPt(s.x, s.y, s.z, [sc[0] * s.life * 1.4, sc[1] * s.life * 1.4, sc[2] * s.life * 1.4], s.sz * (0.6 + s.life * 0.7));
+      }
+      if (pn > 0) {
+        gl.useProgram(progPts);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        gl.uniformMatrix4fv(uPts.uMVP, false, mvp);
+        gl.uniform1f(uPts.uScale, sceneFBO.h * 0.042);
+        gl.bindBuffer(gl.ARRAY_BUFFER, ptBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, ptData.subarray(0, pn * 7), gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(aPts.pos); gl.vertexAttribPointer(aPts.pos, 3, gl.FLOAT, false, 28, 0);
+        gl.enableVertexAttribArray(aPts.col); gl.vertexAttribPointer(aPts.col, 3, gl.FLOAT, false, 28, 12);
+        gl.enableVertexAttribArray(aPts.size); gl.vertexAttribPointer(aPts.size, 1, gl.FLOAT, false, 28, 24);
+        gl.drawArrays(gl.POINTS, 0, pn);
+      }
+      gl.depthMask(true);
+      gl.disable(gl.DEPTH_TEST);
+      gl.disable(gl.BLEND);
+
+      // --- Pass 2: GPU Micro-ASCII Quantization -> asciiFBO ---
+      gl.bindFramebuffer(gl.FRAMEBUFFER, asciiFBO.fb);
+      gl.viewport(0, 0, asciiFBO.w, asciiFBO.h);
+      gl.useProgram(progAscii);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sceneFBO.tex); gl.uniform1i(uAscii.uScene, 0);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, atlasTex); gl.uniform1i(uAscii.uAtlas, 1);
+      gl.uniform2f(uAscii.uGrid, cols, rows);
+      gl.uniform1f(uAscii.uTime, elapsed);
+      gl.uniform1f(uAscii.uStars, state.stars ? 1.0 : 0.0);
+      // Exact projected screen Y of world horizon y = 0
+      const waterY = Math.max(0.05, Math.min(0.65, (mvp[13] / Math.max(0.001, mvp[15])) * 0.5 + 0.5));
+      gl.uniform1f(uAscii.uWaterY, waterY);
+      gl.uniform3fv(uAscii.uSkyTop, palCur.skyTop);
+      gl.uniform3fv(uAscii.uSkyHorizon, palCur.skyHorizon);
+      gl.uniform3fv(uAscii.uWaterDeep, palCur.waterDeep);
+      gl.uniform3fv(uAscii.uMoonRim, palCur.moonRim);
+      gl.uniform3fv(uAscii.uLanternGlow, palCur.lanternGlow);
+      gl.uniform3fv(uAscii.uStarCol, palCur.star);
+      gl.uniform2f(uAscii.uPointer, pointer.active ? pointer.x : -1, pointer.active ? 1 - pointer.y : -1);
+      gl.uniform4f(uAscii.uPulse, pulse.x, pulse.y, pulse.r, pulse.w);
+      drawQuad(progAscii, aQuadAscii);
+
+      // --- Pass 3: Separable Multi-Pass HDR Bloom (ping-pong half-res FBOs) ---
+      gl.useProgram(progBlur);
+      const tx = 1.6 / bloomA.w, ty = 1.6 / bloomA.h;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bloomA.fb);
+      gl.viewport(0, 0, bloomA.w, bloomA.h);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, asciiFBO.tex); gl.uniform1i(uBlur.uTex, 0);
+      gl.uniform2f(uBlur.uDir, tx, 0); gl.uniform1f(uBlur.uExtract, 1.0);
+      drawQuad(progBlur, aQuadBlur);
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bloomB.fb);
+      gl.bindTexture(gl.TEXTURE_2D, bloomA.tex);
+      gl.uniform2f(uBlur.uDir, 0, ty); gl.uniform1f(uBlur.uExtract, 0.0);
+      drawQuad(progBlur, aQuadBlur);
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bloomA.fb);
+      gl.bindTexture(gl.TEXTURE_2D, bloomB.tex);
+      gl.uniform2f(uBlur.uDir, tx * 2.2, 0);
+      drawQuad(progBlur, aQuadBlur);
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bloomB.fb);
+      gl.bindTexture(gl.TEXTURE_2D, bloomA.tex);
+      gl.uniform2f(uBlur.uDir, 0, ty * 2.2);
+      drawQuad(progBlur, aQuadBlur);
+
+      // --- Pass 4: Final Velvet Composite to Screen ---
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.useProgram(progComp);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, asciiFBO.tex); gl.uniform1i(uComp.uAscii, 0);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, bloomB.tex); gl.uniform1i(uComp.uBloom, 1);
+      gl.uniform1f(uComp.uGlow, state.glow / 100);
+      drawQuad(progComp, aQuadComp);
+
+      drawMessage(state, introProg);
+    }
+
+    return {
+      start() { setPal(getState().palette, true); resize(true); lastTs = 0; rafId = requestAnimationFrame(render); },
+      stop() { if (rafId) cancelAnimationFrame(rafId); rafId = 0; },
+      resize() { resize(false); },
+      replayIntro() { introElapsed = 0; },
+      triggerCenterBurst() { burst(0.5, 0.42); },
+      pointerMove(cx, cy) {
+        const r = canvas.getBoundingClientRect();
+        pointer.x = (cx - r.left) / Math.max(1, r.width);
+        pointer.y = (cy - r.top) / Math.max(1, r.height);
+        pointer.active = true;
+      },
+      pointerLeave() { pointer.active = false; },
+      pointerBurst(cx, cy) {
+        const r = canvas.getBoundingClientRect();
+        burst((cx - r.left) / Math.max(1, r.width), (cy - r.top) / Math.max(1, r.height));
+      }
+    };
+  }
+
+  window.SakuraV2.Renderer = { create: createRenderer };
+})();
+
+
+/* === js/app.js === */
+/* App controller for Sakura v2 (WebGL 3D micro-ASCII + HDR Bloom) */
+(function () {
+  const STORAGE_KEY = 'sakura-ascii-v2-settings';
+
+  const DEFAULTS = {
+    palette: 'rose',
+    density: 110,
+    speed: 1.0,
+    wind: 45,
+    glow: 90,
+    petals: true,
+    fireflies: true,
+    stars: true,
+    message: ''
+  };
+
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function loadState() {
+    const state = Object.assign({}, DEFAULTS, { reducedMotion: motionQuery.matches });
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        if (window.SakuraV2.Palettes.MAP[saved.palette]) state.palette = saved.palette;
+        if (typeof saved.density === 'number') state.density = Math.max(60, Math.min(160, saved.density));
+        if (typeof saved.speed === 'number') state.speed = Math.max(0.2, Math.min(2.0, saved.speed));
+        if (typeof saved.wind === 'number') state.wind = Math.max(0, Math.min(100, saved.wind));
+        if (typeof saved.glow === 'number') state.glow = Math.max(0, Math.min(150, saved.glow));
+        if (typeof saved.petals === 'boolean') state.petals = saved.petals;
+        if (typeof saved.fireflies === 'boolean') state.fireflies = saved.fireflies;
+        if (typeof saved.stars === 'boolean') state.stars = saved.stars;
+        if (typeof saved.message === 'string') state.message = saved.message.slice(0, 32);
+      }
+    } catch (_) {}
+    return state;
+  }
+
+  function saveState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        palette: state.palette,
+        density: state.density,
+        speed: state.speed,
+        wind: state.wind,
+        glow: state.glow,
+        petals: state.petals,
+        fireflies: state.fireflies,
+        stars: state.stars,
+        message: state.message
+      }));
+    } catch (_) {}
+  }
+
+  function init() {
+    const canvas = document.getElementById('scene-canvas');
+    const msgCanvas = document.getElementById('msg-canvas');
+    const introOverlay = document.getElementById('intro-overlay');
+    const introEnter = document.getElementById('intro-enter');
+    const brandReplay = document.getElementById('brand-replay');
+    const settingsToggle = document.getElementById('settings-toggle');
+    const settingsDrawer = document.getElementById('settings-drawer');
+    const settingsClose = document.getElementById('settings-close');
+    const hideUiBtn = document.getElementById('hide-ui-btn');
+    const restoreUiBtn = document.getElementById('restore-ui-btn');
+    const uiToast = document.getElementById('ui-toast');
+    const messageInput = document.getElementById('message-input');
+    const messageClear = document.getElementById('message-clear');
+    const densitySlider = document.getElementById('density-slider');
+    const densityValue = document.getElementById('density-value');
+    const speedSlider = document.getElementById('speed-slider');
+    const speedValue = document.getElementById('speed-value');
+    const windSlider = document.getElementById('wind-slider');
+    const windValue = document.getElementById('wind-value');
+    const glowSlider = document.getElementById('glow-slider');
+    const glowValue = document.getElementById('glow-value');
+    const togglePetals = document.getElementById('toggle-petals');
+    const toggleFireflies = document.getElementById('toggle-fireflies');
+    const toggleStars = document.getElementById('toggle-stars');
+    const replayBtn = document.getElementById('replay-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const paletteInputs = document.querySelectorAll('input[name="palette"]');
+
+    const state = loadState();
+    let introTimer = 0, toastTimer = 0, resizeTimer = 0, lastTapTs = 0;
+
+    const renderer = window.SakuraV2.Renderer.create(canvas, msgCanvas, () => state);
+    if (!renderer) {
+      introOverlay.querySelector('.intro-line').textContent = 'Браузер не поддерживает WebGL. Откройте страницу в современном Chrome или Safari.';
+      return;
+    }
+
+    function syncControls() {
+      messageInput.value = state.message;
+      messageClear.hidden = state.message.length === 0;
+      densitySlider.value = String(state.density);
+      densityValue.textContent = `${state.density}%`;
+      speedSlider.value = state.speed.toFixed(1);
+      speedValue.textContent = `${state.speed.toFixed(1)}x`;
+      windSlider.value = String(state.wind);
+      windValue.textContent = `${state.wind}%`;
+      glowSlider.value = String(state.glow);
+      glowValue.textContent = `${state.glow}%`;
+      togglePetals.checked = state.petals;
+      toggleFireflies.checked = state.fireflies;
+      toggleStars.checked = state.stars;
+      for (let i = 0; i < paletteInputs.length; i++) {
+        paletteInputs[i].checked = paletteInputs[i].value === state.palette;
+      }
+    }
+
+    function hideIntro() {
+      if (introTimer) { clearTimeout(introTimer); introTimer = 0; }
+      introOverlay.classList.add('is-hidden');
+    }
+
+    function replayIntro() {
+      introOverlay.classList.remove('is-hidden');
+      renderer.replayIntro();
+      if (introTimer) clearTimeout(introTimer);
+      introTimer = setTimeout(hideIntro, state.reducedMotion ? 3200 : 5400);
+    }
+
+    function setDrawerOpen(open) {
+      settingsDrawer.classList.toggle('is-open', open);
+      settingsDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      settingsToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) hideIntro();
+    }
+
+    function showToast() {
+      uiToast.classList.add('is-visible');
+      uiToast.setAttribute('aria-hidden', 'false');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        uiToast.classList.remove('is-visible');
+        uiToast.setAttribute('aria-hidden', 'true');
+      }, 2800);
+    }
+
+    function setUiHidden(hidden) {
+      document.body.classList.toggle('ui-hidden', hidden);
+      document.body.classList.toggle('ui-visible', !hidden);
+      if (hidden) {
+        setDrawerOpen(false);
+        hideIntro();
+        showToast();
+      } else if (toastTimer) {
+        clearTimeout(toastTimer);
+        uiToast.classList.remove('is-visible');
+        uiToast.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    function commit() { saveState(state); }
+
+    syncControls();
+    renderer.start();
+    introTimer = setTimeout(hideIntro, state.reducedMotion ? 3200 : 5400);
+
+    introEnter.addEventListener('click', () => {
+      hideIntro();
+      renderer.triggerCenterBurst();
+    });
+    brandReplay.addEventListener('click', replayIntro);
+    replayBtn.addEventListener('click', () => { setDrawerOpen(false); replayIntro(); });
+    settingsToggle.addEventListener('click', () => setDrawerOpen(!settingsDrawer.classList.contains('is-open')));
+    settingsClose.addEventListener('click', () => setDrawerOpen(false));
+    hideUiBtn.addEventListener('click', () => setUiHidden(true));
+    restoreUiBtn.addEventListener('click', () => setUiHidden(false));
+
+    messageInput.addEventListener('input', () => {
+      state.message = messageInput.value.slice(0, 32);
+      messageClear.hidden = state.message.length === 0;
+      commit();
+    });
+    messageClear.addEventListener('click', () => {
+      state.message = '';
+      messageInput.value = '';
+      messageClear.hidden = true;
+      messageInput.focus();
+      commit();
+    });
+
+    for (let i = 0; i < paletteInputs.length; i++) {
+      paletteInputs[i].addEventListener('change', (e) => {
+        if (e.target.checked) { state.palette = e.target.value; commit(); }
+      });
+    }
+
+    densitySlider.addEventListener('input', () => {
+      state.density = Number(densitySlider.value);
+      densityValue.textContent = `${state.density}%`;
+      renderer.resize();
+      commit();
+    });
+    speedSlider.addEventListener('input', () => {
+      state.speed = Number(speedSlider.value);
+      speedValue.textContent = `${state.speed.toFixed(1)}x`;
+      commit();
+    });
+    windSlider.addEventListener('input', () => {
+      state.wind = Number(windSlider.value);
+      windValue.textContent = `${state.wind}%`;
+      commit();
+    });
+    glowSlider.addEventListener('input', () => {
+      state.glow = Number(glowSlider.value);
+      glowValue.textContent = `${state.glow}%`;
+      commit();
+    });
+
+    togglePetals.addEventListener('change', () => { state.petals = togglePetals.checked; commit(); });
+    toggleFireflies.addEventListener('change', () => { state.fireflies = toggleFireflies.checked; commit(); });
+    toggleStars.addEventListener('change', () => { state.stars = toggleStars.checked; commit(); });
+
+    resetBtn.addEventListener('click', () => {
+      Object.assign(state, DEFAULTS, { reducedMotion: motionQuery.matches });
+      syncControls();
+      renderer.resize();
+      commit();
+      replayIntro();
+    });
+
+    canvas.addEventListener('pointermove', (e) => renderer.pointerMove(e.clientX, e.clientY), { passive: true });
+    canvas.addEventListener('pointerleave', () => renderer.pointerLeave(), { passive: true });
+    canvas.addEventListener('pointercancel', () => renderer.pointerLeave(), { passive: true });
+    canvas.addEventListener('pointerdown', (e) => {
+      const now = performance.now();
+      if (document.body.classList.contains('ui-hidden') && now - lastTapTs < 320) {
+        setUiHidden(false); lastTapTs = 0; return;
+      }
+      lastTapTs = now;
+      if (!introOverlay.classList.contains('is-hidden')) hideIntro();
+      renderer.pointerBurst(e.clientX, e.clientY);
+      renderer.pointerMove(e.clientX, e.clientY);
+    }, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (e.key === 'Escape') {
+        if (document.body.classList.contains('ui-hidden')) setUiHidden(false);
+        else if (settingsDrawer.classList.contains('is-open')) setDrawerOpen(false);
+        return;
+      }
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === 'h' || e.key === 'H' || e.key === 'р' || e.key === 'Р') {
+        setUiHidden(!document.body.classList.contains('ui-hidden'));
+      } else if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') {
+        replayIntro();
+      } else if (e.code === 'Space') {
+        e.preventDefault(); hideIntro(); renderer.triggerCenterBurst();
+      }
+    });
+
+    function onResize() {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => renderer.resize(), 110);
+    }
+    window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener('orientationchange', onResize, { passive: true });
+    if (motionQuery.addEventListener) {
+      motionQuery.addEventListener('change', (e) => { state.reducedMotion = e.matches; });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
