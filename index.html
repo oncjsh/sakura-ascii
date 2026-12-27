@@ -1109,13 +1109,13 @@ body.ui-hidden .author-sign {
       mb.addRibbon(pts, (t) => Math.sin(t * Math.PI) * (i === 0 ? 0.22 : 0.34), 7.0, 0.12 + i * 0.04, 0.42, i * 1.6);
     }
 
-    // 3. Crisp cratered full moon + single subtle corona halo (cleanly framed on mobile & desktop!)
-    const moonPos = [1.95, 5.55, -3.6];
-    mb.addDisk(moonPos, [0, 0, 1], 1.28, 56, 6.0, 0.05, 0.0, 0.4);
-    mb.addDisk([1.95, 5.55, -3.72], [0, 0, 1], 1.72, 48, 7.0, 0.09, 0.0, 1.3);
+    // 3. Crisp cratered full moon cleanly in open sky ABOVE right canopy (zero overlap!)
+    const moonPos = [2.15, 6.45, -3.6];
+    mb.addDisk(moonPos, [0, 0, 1], 1.18, 56, 6.0, 0.05, 0.0, 0.4);
+    mb.addDisk([2.15, 6.45, -3.72], [0, 0, 1], 1.56, 48, 7.0, 0.09, 0.0, 1.3);
 
     // 4. Distant moonlit vermilion Torii gate rising quietly from glassy black pond
-    mb.addTorii(2.15, -3.85, 0.82, 0.26);
+    mb.addTorii(2.05, -4.45, 0.72, 0.26);
 
     // 5. Left mossy bank, carved stone lantern (tōrō), stepping stones & crisp reeds
     mb.addTube([-9.4, -0.22, 0.40], [-4.8, -0.02, 0.12], [-0.95, -0.28, -0.25], 0.96, 0.26, 24, 9, 5.0, 0.16, 0.32, 0, 0.1, 0.08);
@@ -1362,63 +1362,63 @@ body.ui-hidden .author-sign {
       float alpha = rev;
 
       if (mat < 0.5) {
-        float furrow = pow(max(0.0, sin(vUv.x * 36.0 + sin(vUv.y * 24.0) * 2.4) * 0.5 + 0.5), 1.5);
-        col = mix(uBarkDark, uBarkLit, 0.10 + ndl * 0.66 * furrow + rim * 0.44);
-        col += uLanternGlow * max(0.0, dot(N, lv2 / max(0.05, ld2))) * ll2 * 1.15;
-        col += uLanternGlow * max(0.0, dot(N, lv1 / max(0.05, ld1))) * ll1 * 0.55;
+        float furrow = pow(max(0.0, sin(vUv.x * 36.0 + sin(vUv.y * 24.0) * 2.4) * 0.5 + 0.5), 1.6);
+        col = mix(uBarkDark, uBarkLit, 0.08 + ndl * 0.52 * furrow + rim * 0.34);
+        col += uLanternGlow * max(0.0, dot(N, lv2 / max(0.05, ld2))) * ll2 * 0.72;
+        col += uLanternGlow * max(0.0, dot(N, lv1 / max(0.05, ld1))) * ll1 * 0.35;
       } else if (mat < 1.5 || (mat > 2.5 && mat < 3.5)) {
+        // High-contrast 3D petals: dark crimson-plum folds -> vivid rose body -> bright glowing veins & margins
         float u = vUv.x, v = abs(vUv.y * 2.0 - 1.0);
-        float midrib = (1.0 - smoothstep(0.0, 0.085, v)) * (1.0 - u * 0.22);
-        float vein = pow(max(0.0, sin(v * 38.0 - u * 16.0 + sin(u * 9.0) * 1.3)), 8.0) * 0.85 * (1.0 - v * 0.22);
-        float freckle = pow(max(0.0, sin(u * 54.0 + vMeta.w * 7.0) * sin((vUv.y - 0.5) * 44.0 + vMeta.w)), 16.0) * (1.0 - u) * 0.9;
-        float outline = smoothstep(0.75, 0.99, v) * 0.86 + smoothstep(0.83, 1.0, u) * 0.78;
-        float shadeFold = 0.30 + 0.56 * smoothstep(0.08, 0.84, u) * (0.45 + 0.55 * ndl);
-        vec3 base = mix(uBlossomDeep, uBlossomMid, smoothstep(0.10, 0.62, u));
-        base = mix(base, uBlossomEdge, clamp(smoothstep(0.64, 1.0, u) * 0.68 + outline * 0.45, 0.0, 1.0));
-        col = base * (shadeFold + 0.36 * rim)
-            + uBlossomMid * (vein * 0.55 + freckle * 0.30)
-            + uBlossomEdge * (midrib * 0.72 + outline * 0.58)
-            + uBlossomCore * (midrib * 0.22 + pulseGlow * 0.72);
-        col += uLanternGlow * (ll1 * 0.24 + ll2 * 0.32);
-        if (mat > 2.5) col *= 0.88;
+        float midrib = (1.0 - smoothstep(0.0, 0.075, v)) * (1.0 - u * 0.22);
+        float vein = pow(max(0.0, sin(v * 38.0 - u * 16.0 + sin(u * 9.0) * 1.3)), 10.0) * 0.55 * (1.0 - v * 0.22);
+        float outline = smoothstep(0.80, 0.99, v) * 0.85 + smoothstep(0.86, 1.0, u) * 0.78;
+        float shadeFold = 0.14 + 0.42 * smoothstep(0.14, 0.86, u) * (0.38 + 0.62 * ndl);
+        vec3 base = mix(uBlossomDeep, uBlossomMid, smoothstep(0.18, 0.72, u));
+        base = mix(base, uBlossomEdge, clamp(smoothstep(0.70, 1.0, u) * 0.58, 0.0, 1.0));
+        col = base * (shadeFold + 0.18 * rim)
+            + uBlossomMid * (vein * 0.55)
+            + uBlossomEdge * (midrib * 0.58 + outline * 0.56)
+            + uBlossomCore * (pulseGlow * 0.55);
+        col += uLanternGlow * (ll1 * 0.14 + ll2 * 0.18);
+        if (mat > 2.5) col *= 0.82;
       } else if (mat < 2.5) {
-        float tip = smoothstep(0.36, 1.0, vUv.y);
-        col = mix(uStamen * 0.85, uStamen * 1.85, tip) + uStamen * 0.35 * tip;
+        float tip = smoothstep(0.40, 1.0, vUv.y);
+        col = mix(uStamen * 0.58, uStamen * 0.98, tip);
       } else if (mat < 4.5) {
-        float rib = 0.42 + 0.58 * smoothstep(0.14, 0.42, abs(sin(vUv.x * 18.85)));
-        float core = 0.90 + 0.10 * sin(uTime * 6.8 + vMeta.w);
-        col = mix(uLanternGlow * 1.35, uLanternCore, (1.0 - abs(vUv.y - 0.5) * 1.8) * 0.72) * rib * core * 1.65;
+        float rib = 0.34 + 0.66 * smoothstep(0.14, 0.42, abs(sin(vUv.x * 18.85)));
+        float core = 0.88 + 0.12 * sin(uTime * 6.8 + vMeta.w);
+        col = mix(uLanternGlow * 0.95, uLanternCore * 0.96, (1.0 - abs(vUv.y - 0.5) * 1.8) * 0.52) * rib * core;
       } else if (mat < 5.5) {
         float grain = 0.5 + 0.5 * sin(vUv.x * 24.0 + vUv.y * 16.0);
-        col = mix(uBarkDark, uStone, 0.26 + grain * 0.32 + ndl * 0.34) + uLanternGlow * (ll1 * 0.32 + ll2 * 0.82);
+        col = mix(uBarkDark, uStone, 0.18 + grain * 0.24 + ndl * 0.28) + uLanternGlow * (ll1 * 0.20 + ll2 * 0.55);
       } else if (mat < 6.5) {
         vec2 m = vUv * 2.0 - 1.0;
         float r = length(m);
         float c1 = 0.5 + 0.5 * sin(m.x * 7.2 + m.y * 5.0) * cos(m.y * 6.4 - m.x * 3.8);
         float c2 = 0.5 + 0.5 * sin(m.x * 16.0 - m.y * 12.0);
         float limb = 1.0 - smoothstep(0.14, 1.02, r);
-        float edgeRing = smoothstep(0.76, 0.94, r) * (1.0 - smoothstep(0.94, 1.0, r));
-        col = mix(uMoonRim * 0.55, uMoon, limb * (0.90 - c1 * 0.34 - c2 * 0.12)) * (0.78 + limb * 0.68) + uMoon * edgeRing * 0.62;
+        float edgeRing = smoothstep(0.78, 0.94, r) * (1.0 - smoothstep(0.94, 1.0, r));
+        col = mix(uMoonRim * 0.42, uMoon * 0.92, limb * (0.86 - c1 * 0.38 - c2 * 0.14)) + uMoon * edgeRing * 0.32;
         alpha *= 1.0 - smoothstep(0.88, 1.0, r);
       } else if (mat < 7.5) {
         float band = sin(vUv.y * 3.14159);
         float silk = pow(max(0.0, sin(vUv.x * 20.0 - uTime * 0.55 + vMeta.w + sin(vUv.y * 8.0) * 1.8)), 4.0);
-        col = uMist * (band * band * (0.16 + silk * 0.48));
-        alpha *= band * band * 0.36;
+        col = uMist * (band * band * (0.14 + silk * 0.38));
+        alpha *= band * band * 0.28;
       } else if (mat < 8.5) {
         float stoneG = 0.5 + 0.5 * sin(vUv.x * 28.0) * cos(vUv.y * 22.0);
-        col = uStone * (0.34 + ndl * 0.60 + stoneG * 0.20 + rim * 0.28) + uLanternGlow * ll2 * 1.08;
+        col = uStone * (0.24 + ndl * 0.48 + stoneG * 0.16 + rim * 0.22) + uLanternGlow * ll2 * 0.65;
       } else {
-        float sheen = 0.42 + 0.64 * ndl + rim * 0.44;
-        col = uTorii * sheen * 1.25 + uMoonRim * rim * 0.25;
+        float sheen = 0.38 + 0.52 * ndl + rim * 0.30;
+        col = uTorii * sheen;
       }
 
       if (uMirror > 0.5) {
-        float fade = exp(-abs(vWorld.y) * 0.28);
-        col *= fade * 0.92;
+        float fade = exp(-abs(vWorld.y) * 0.30);
+        col *= fade * 0.82;
         alpha *= fade;
       }
-      col += uBlossomEdge * pulseGlow * 0.30;
+      col = clamp(col + uBlossomEdge * pulseGlow * 0.22, 0.0, 1.0);
       gl_FragColor = vec4(col * rev, alpha);
     }
   `;
@@ -1577,12 +1577,16 @@ body.ui-hidden .author-sign {
         lum += ring * 1.0;
       }
 
-      // Rich contrast curve keeping deep shadows AND vivid saturated hues!
-      float q = clamp(pow(max(0.0, lum), 1.02), 0.0, 0.999);
+      // Preserve TRUE jewel hue (rose-pink, gold, amber, crimson) with zero white RGBA8 clipping!
+      float q = clamp(pow(max(0.0, lum), 1.38), 0.0, 0.999);
       float gi = floor(q * 16.0);
-      float gMask = texture2D(uAtlas, vec2((gi + clamp(local.x, 0.04, 0.96)) / 16.0, 1.0 - clamp(local.y, 0.04, 0.96))).r;
+      float gMask = texture2D(uAtlas, vec2((gi + clamp(local.x, 0.05, 0.95)) / 16.0, 1.0 - clamp(local.y, 0.05, 0.95))).r;
 
-      vec3 finalCol = bg + samp * (gMask * 1.78 + 0.042);
+      float maxCh = max(0.001, max(samp.r, max(samp.g, samp.b)));
+      vec3 hue = samp / maxCh;
+      float amp = clamp(pow(max(0.0, lum), 0.88) * 1.15, 0.0, 1.0);
+      vec3 glyphCol = hue * amp;
+      vec3 finalCol = clamp(bg + glyphCol * (gMask * 1.12 + 0.03), 0.0, 1.0);
       gl_FragColor = vec4(finalCol, 1.0);
     }
   `;
@@ -1596,8 +1600,8 @@ body.ui-hidden .author-sign {
     vec3 tap(vec2 uv) {
       vec3 c = texture2D(uTex, uv).rgb;
       if (uExtract > 0.5) {
-        float l = dot(c, vec3(0.299, 0.587, 0.114));
-        c *= smoothstep(0.32, 0.86, l);
+        float l = max(c.r, max(c.g, c.b));
+        c *= smoothstep(0.36, 0.88, l);
       }
       return c;
     }
@@ -1622,14 +1626,10 @@ body.ui-hidden .author-sign {
       vec3 base = texture2D(uAscii, vUv).rgb;
       vec3 b1 = texture2D(uBloomTight, vUv).rgb;
       vec3 b2 = texture2D(uBloomWide, vUv).rgb;
-      vec3 col = base + (b1 * 0.78 + b2 * 0.44) * uGlow;
-      // Preserve rich rose/amber/gold saturation instead of ACES greying out highlights!
-      float l = dot(col, vec3(0.299, 0.587, 0.114));
-      col = mix(vec3(l), col, 1.48);
-      col = max(vec3(0.0), col) / (1.0 + max(vec3(0.0), col) * 0.16);
+      vec3 col = base + (b1 * 0.52 + b2 * 0.28) * uGlow;
       float vig = 1.0 - smoothstep(0.50, 0.99, distance(vUv, vec2(0.5, 0.48)));
-      col *= (0.82 + 0.18 * vig);
-      gl_FragColor = vec4(pow(max(col, vec3(0.0)), vec3(0.98)), 1.0);
+      col *= (0.84 + 0.16 * vig);
+      gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
     }
   `;
 
@@ -1733,9 +1733,9 @@ body.ui-hidden .author-sign {
       w = Math.max(1, Math.round(r.width || window.innerWidth)); h = Math.max(1, Math.round(r.height || window.innerHeight));
       dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       if (msgCanvas) { msgCanvas.width = canvas.width; msgCanvas.height = canvas.height; }
-      // Readable crisp diamond-art cell pitch (~3.8-6.2px) so EVERY single ASCII glyph shines cleanly!
-      const cellPx = Math.max(3.6, (w < 560 ? 4.4 : w < 1080 ? 5.0 : 5.4) / Math.pow(state.density / 100, 0.52));
-      cols = Math.max(76, Math.min(280, Math.floor(w / cellPx))); rows = Math.max(60, Math.min(220, Math.floor(h / (cellPx * 1.08))));
+      // Ultra-crisp readable diamond-art grid matching desktop sharpness on portrait phones!
+      const cellPx = Math.max(2.4, (w < 560 ? 2.95 : w < 1080 ? 4.4 : 5.0) / Math.pow(state.density / 100, 0.52));
+      cols = Math.max(108, Math.min(320, Math.floor(w / cellPx))); rows = Math.max(76, Math.min(280, Math.floor(h / (cellPx * 1.08))));
       if (!force && lastDensity === state.density && asciiFBO && asciiFBO.w === canvas.width && asciiFBO.h === canvas.height) return;
       lastDensity = state.density;
       [sceneFBO, asciiFBO, bT1, bT2, bW1, bW2].forEach((f) => G.destroyFBO(gl, f));
@@ -1927,7 +1927,7 @@ body.ui-hidden .author-sign {
 /* === js/app.js === */
 /* App controller for Sakura v4 (hold-vortex, drag wind, water ripples, safe WebGL init) */
 (function () {
-  const STORAGE_KEY = 'sakura-ascii-v6-settings';
+  const STORAGE_KEY = 'sakura-ascii-v7-settings';
   const DEFAULTS = { palette: 'ink', density: 115, speed: 1.0, wind: 42, glow: 90, petals: true, fireflies: true, stars: true, message: '' };
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
