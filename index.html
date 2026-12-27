@@ -649,7 +649,7 @@ body.ui-hidden .author-sign {
 
   <div class="intro-caption" id="intro-caption" aria-live="polite">
     <h1 class="intro-title">Сакура у воды</h1>
-    <p class="intro-line">Ведите, зажмите или коснитесь воды.</p>
+    <p class="intro-line">Ведите, зажмите или приблизьте щипком.</p>
   </div>
 
   <aside class="settings-drawer" id="settings-drawer" aria-hidden="true" aria-label="Настройки сцены">
@@ -703,9 +703,9 @@ body.ui-hidden .author-sign {
           <div class="slider-row">
             <div class="slider-head">
               <label for="density-slider">Детализация</label>
-              <output id="density-value" for="density-slider">135%</output>
+              <output id="density-value" for="density-slider">115%</output>
             </div>
-            <input id="density-slider" type="range" min="60" max="160" step="5" value="135">
+            <input id="density-slider" type="range" min="60" max="160" step="5" value="115">
           </div>
 
           <div class="slider-row">
@@ -767,104 +767,101 @@ body.ui-hidden .author-sign {
 
 <script>
 /* === js/palettes.js === */
-/* Restrained photographic dark palettes for Sakura v5 (by dont) */
+/* High-contrast velvet-black HDR palettes for Sakura v6 (by dont) */
 (function () {
-  window.SakuraV5 = window.SakuraV5 || {};
+  window.SakuraV6 = window.SakuraV6 || {};
 
   const PALETTES = {
     ink: {
-      id: 'ink', name: 'Ночная тушь', swatch: ['#040406', '#c86a88', '#f5eaed'],
-      uiBg: 'rgba(8, 8, 10, 0.90)', uiBorder: 'rgba(255, 255, 255, 0.12)',
-      uiText: '#eeede8', uiMuted: 'rgba(238, 237, 232, 0.56)', uiAccent: '#eeede8', uiAccentText: '#08080a',
-      skyTop: [0.005, 0.005, 0.009], skyHorizon: [0.024, 0.017, 0.027], waterDeep: [0.003, 0.003, 0.006],
-      barkDark: [0.12, 0.08, 0.09], barkLit: [0.58, 0.44, 0.44],
-      blossomCore: [1.00, 0.97, 0.95], blossomDeep: [0.70, 0.20, 0.36],
-      blossomMid: [0.92, 0.56, 0.70], blossomEdge: [1.00, 0.92, 0.95],
-      stamen: [1.00, 0.82, 0.42], moon: [0.98, 0.96, 0.91], moonRim: [0.78, 0.73, 0.76],
-      lanternCore: [1.00, 0.94, 0.70], lanternGlow: [0.99, 0.58, 0.24],
-      mist: [0.36, 0.30, 0.38], star: [0.96, 0.95, 0.91],
-      koiA: [1.00, 0.64, 0.26], koiB: [0.97, 0.95, 0.91],
-      stone: [0.34, 0.32, 0.35], torii: [0.58, 0.16, 0.18]
+      id: 'ink', name: 'Ночная тушь', swatch: ['#020203', '#c45078', '#fff2f5'],
+      uiBg: 'rgba(6, 6, 8, 0.90)', uiBorder: 'rgba(255, 255, 255, 0.12)',
+      uiText: '#efeee9', uiMuted: 'rgba(239, 238, 233, 0.56)', uiAccent: '#efeee9', uiAccentText: '#060608',
+      skyTop: [0.002, 0.002, 0.004], skyHorizon: [0.012, 0.009, 0.015], waterDeep: [0.001, 0.001, 0.003],
+      barkDark: [0.08, 0.05, 0.06], barkLit: [0.56, 0.40, 0.40],
+      blossomCore: [1.00, 0.96, 0.95], blossomDeep: [0.58, 0.11, 0.28],
+      blossomMid: [0.90, 0.38, 0.56], blossomEdge: [1.00, 0.88, 0.92],
+      stamen: [1.00, 0.80, 0.32], moon: [0.98, 0.96, 0.90], moonRim: [0.76, 0.72, 0.74],
+      lanternCore: [1.00, 0.94, 0.66], lanternGlow: [1.00, 0.54, 0.18],
+      mist: [0.24, 0.19, 0.25], star: [0.96, 0.95, 0.92],
+      koiA: [1.00, 0.62, 0.20], koiB: [0.94, 0.92, 0.88],
+      stone: [0.30, 0.28, 0.32], torii: [0.68, 0.16, 0.18]
     },
     gold: {
-      id: 'gold', name: 'Тёплое золото', swatch: ['#050403', '#c6903e', '#f8e6be'],
-      uiBg: 'rgba(11, 9, 7, 0.90)', uiBorder: 'rgba(248, 230, 190, 0.14)',
-      uiText: '#f2ece0', uiMuted: 'rgba(242, 236, 224, 0.56)', uiAccent: '#e6c484', uiAccentText: '#0b0907',
-      skyTop: [0.007, 0.006, 0.004], skyHorizon: [0.028, 0.020, 0.011], waterDeep: [0.004, 0.003, 0.002],
-      barkDark: [0.15, 0.10, 0.06], barkLit: [0.60, 0.43, 0.26],
-      blossomCore: [1.00, 0.96, 0.84], blossomDeep: [0.66, 0.38, 0.13],
-      blossomMid: [0.92, 0.68, 0.32], blossomEdge: [1.00, 0.93, 0.70],
-      stamen: [1.00, 0.91, 0.52], moon: [0.99, 0.94, 0.80], moonRim: [0.84, 0.69, 0.42],
-      lanternCore: [1.00, 0.95, 0.72], lanternGlow: [1.00, 0.64, 0.24],
-      mist: [0.40, 0.30, 0.18], star: [0.98, 0.93, 0.80],
-      koiA: [1.00, 0.68, 0.24], koiB: [0.98, 0.95, 0.86],
-      stone: [0.38, 0.32, 0.26], torii: [0.66, 0.28, 0.14]
+      id: 'gold', name: 'Тёплое золото', swatch: ['#030201', '#c88c34', '#ffefc4'],
+      uiBg: 'rgba(9, 7, 5, 0.90)', uiBorder: 'rgba(248, 228, 184, 0.14)',
+      uiText: '#f3ede0', uiMuted: 'rgba(243, 237, 224, 0.56)', uiAccent: '#e6c484', uiAccentText: '#090705',
+      skyTop: [0.003, 0.002, 0.001], skyHorizon: [0.015, 0.010, 0.005], waterDeep: [0.002, 0.001, 0.001],
+      barkDark: [0.10, 0.06, 0.03], barkLit: [0.58, 0.40, 0.22],
+      blossomCore: [1.00, 0.96, 0.82], blossomDeep: [0.56, 0.28, 0.08],
+      blossomMid: [0.92, 0.62, 0.24], blossomEdge: [1.00, 0.92, 0.66],
+      stamen: [1.00, 0.92, 0.48], moon: [0.99, 0.94, 0.80], moonRim: [0.84, 0.68, 0.40],
+      lanternCore: [1.00, 0.95, 0.70], lanternGlow: [1.00, 0.60, 0.18],
+      mist: [0.26, 0.20, 0.11], star: [0.98, 0.93, 0.80],
+      koiA: [1.00, 0.66, 0.18], koiB: [0.96, 0.92, 0.82],
+      stone: [0.34, 0.28, 0.22], torii: [0.72, 0.28, 0.12]
     },
     moon: {
-      id: 'moon', name: 'Лунный мел', swatch: ['#03060a', '#688cb8', '#e6eff8'],
-      uiBg: 'rgba(7, 10, 14, 0.90)', uiBorder: 'rgba(220, 234, 248, 0.13)',
-      uiText: '#e8eff6', uiMuted: 'rgba(232, 239, 246, 0.56)', uiAccent: '#c4d8ee', uiAccentText: '#070a0e',
-      skyTop: [0.004, 0.008, 0.016], skyHorizon: [0.018, 0.030, 0.054], waterDeep: [0.003, 0.005, 0.011],
-      barkDark: [0.09, 0.12, 0.17], barkLit: [0.42, 0.52, 0.66],
-      blossomCore: [0.97, 0.99, 1.00], blossomDeep: [0.28, 0.46, 0.72],
-      blossomMid: [0.62, 0.78, 0.95], blossomEdge: [0.93, 0.97, 1.00],
-      stamen: [0.98, 0.88, 0.62], moon: [0.96, 0.98, 1.00], moonRim: [0.64, 0.77, 0.92],
-      lanternCore: [1.00, 0.93, 0.74], lanternGlow: [0.92, 0.76, 0.50],
-      mist: [0.24, 0.34, 0.50], star: [0.91, 0.95, 1.00],
-      koiA: [0.94, 0.80, 0.56], koiB: [0.95, 0.97, 1.00],
-      stone: [0.28, 0.33, 0.40], torii: [0.34, 0.42, 0.56]
+      id: 'moon', name: 'Лунный мел', swatch: ['#020306', '#5684c4', '#eaf2ff'],
+      uiBg: 'rgba(5, 8, 12, 0.90)', uiBorder: 'rgba(218, 232, 248, 0.13)',
+      uiText: '#e8eff6', uiMuted: 'rgba(232, 239, 246, 0.56)', uiAccent: '#c4d8ee', uiAccentText: '#05080c',
+      skyTop: [0.002, 0.004, 0.009], skyHorizon: [0.010, 0.018, 0.036], waterDeep: [0.001, 0.002, 0.006],
+      barkDark: [0.06, 0.08, 0.12], barkLit: [0.40, 0.50, 0.66],
+      blossomCore: [0.97, 0.99, 1.00], blossomDeep: [0.18, 0.36, 0.68],
+      blossomMid: [0.54, 0.74, 0.96], blossomEdge: [0.92, 0.96, 1.00],
+      stamen: [1.00, 0.88, 0.56], moon: [0.96, 0.98, 1.00], moonRim: [0.64, 0.77, 0.92],
+      lanternCore: [1.00, 0.93, 0.72], lanternGlow: [0.94, 0.76, 0.46],
+      mist: [0.16, 0.24, 0.36], star: [0.92, 0.96, 1.00],
+      koiA: [0.96, 0.78, 0.48], koiB: [0.92, 0.96, 1.00],
+      stone: [0.24, 0.29, 0.36], torii: [0.34, 0.44, 0.62]
     },
     ember: {
-      id: 'ember', name: 'Угли заката', swatch: ['#060304', '#be563f', '#f4d4be'],
-      uiBg: 'rgba(13, 8, 7, 0.90)', uiBorder: 'rgba(244, 212, 190, 0.14)',
-      uiText: '#f2e8e0', uiMuted: 'rgba(242, 232, 224, 0.56)', uiAccent: '#e6a686', uiAccentText: '#0d0807',
-      skyTop: [0.010, 0.005, 0.007], skyHorizon: [0.048, 0.019, 0.016], waterDeep: [0.005, 0.003, 0.004],
-      barkDark: [0.16, 0.09, 0.08], barkLit: [0.60, 0.34, 0.26],
-      blossomCore: [1.00, 0.93, 0.82], blossomDeep: [0.70, 0.22, 0.18],
-      blossomMid: [0.94, 0.51, 0.36], blossomEdge: [0.99, 0.86, 0.71],
-      stamen: [1.00, 0.86, 0.46], moon: [0.99, 0.90, 0.72], moonRim: [0.88, 0.58, 0.38],
-      lanternCore: [1.00, 0.95, 0.70], lanternGlow: [1.00, 0.56, 0.20],
-      mist: [0.42, 0.22, 0.20], star: [0.97, 0.90, 0.82],
-      koiA: [1.00, 0.58, 0.26], koiB: [0.98, 0.92, 0.86],
-      stone: [0.36, 0.28, 0.26], torii: [0.74, 0.22, 0.16]
+      id: 'ember', name: 'Угли заката', swatch: ['#040202', '#c84c34', '#f6d6be'],
+      uiBg: 'rgba(10, 6, 5, 0.90)', uiBorder: 'rgba(244, 212, 190, 0.14)',
+      uiText: '#f2e8e0', uiMuted: 'rgba(242, 232, 224, 0.56)', uiAccent: '#e6a686', uiAccentText: '#0a0605',
+      skyTop: [0.004, 0.002, 0.003], skyHorizon: [0.028, 0.011, 0.009], waterDeep: [0.002, 0.001, 0.002],
+      barkDark: [0.11, 0.06, 0.05], barkLit: [0.58, 0.32, 0.24],
+      blossomCore: [1.00, 0.93, 0.80], blossomDeep: [0.64, 0.14, 0.12],
+      blossomMid: [0.94, 0.44, 0.28], blossomEdge: [0.99, 0.85, 0.68],
+      stamen: [1.00, 0.86, 0.42], moon: [0.99, 0.90, 0.72], moonRim: [0.88, 0.54, 0.34],
+      lanternCore: [1.00, 0.95, 0.68], lanternGlow: [1.00, 0.52, 0.16],
+      mist: [0.28, 0.14, 0.12], star: [0.97, 0.90, 0.82],
+      koiA: [1.00, 0.54, 0.22], koiB: [0.98, 0.92, 0.84],
+      stone: [0.32, 0.24, 0.22], torii: [0.78, 0.20, 0.14]
     },
     silver: {
-      id: 'silver', name: 'Серебро', swatch: ['#040404', '#8a8a8f', '#f4f4f0'],
-      uiBg: 'rgba(10, 10, 10, 0.90)', uiBorder: 'rgba(255, 255, 255, 0.12)',
-      uiText: '#f0f0ed', uiMuted: 'rgba(240, 240, 237, 0.54)', uiAccent: '#f0f0ed', uiAccentText: '#0a0a0a',
-      skyTop: [0.005, 0.005, 0.007], skyHorizon: [0.022, 0.022, 0.026], waterDeep: [0.003, 0.003, 0.005],
-      barkDark: [0.11, 0.11, 0.13], barkLit: [0.48, 0.48, 0.52],
-      blossomCore: [1.00, 1.00, 0.98], blossomDeep: [0.44, 0.44, 0.48],
-      blossomMid: [0.78, 0.78, 0.82], blossomEdge: [0.98, 0.98, 0.96],
-      stamen: [0.98, 0.98, 0.92], moon: [0.98, 0.98, 0.96], moonRim: [0.70, 0.70, 0.75],
-      lanternCore: [1.00, 1.00, 0.96], lanternGlow: [0.84, 0.84, 0.88],
-      mist: [0.30, 0.30, 0.34], star: [0.95, 0.95, 0.93],
-      koiA: [0.92, 0.92, 0.94], koiB: [0.64, 0.64, 0.68],
-      stone: [0.32, 0.32, 0.34], torii: [0.44, 0.44, 0.48]
+      id: 'silver', name: 'Серебро', swatch: ['#020202', '#86868c', '#f6f6f2'],
+      uiBg: 'rgba(8, 8, 8, 0.90)', uiBorder: 'rgba(255, 255, 255, 0.12)',
+      uiText: '#f0f0ed', uiMuted: 'rgba(240, 240, 237, 0.54)', uiAccent: '#f0f0ed', uiAccentText: '#080808',
+      skyTop: [0.002, 0.002, 0.003], skyHorizon: [0.012, 0.012, 0.015], waterDeep: [0.001, 0.001, 0.002],
+      barkDark: [0.08, 0.08, 0.09], barkLit: [0.46, 0.46, 0.50],
+      blossomCore: [1.00, 1.00, 0.98], blossomDeep: [0.34, 0.34, 0.38],
+      blossomMid: [0.74, 0.74, 0.78], blossomEdge: [0.98, 0.98, 0.96],
+      stamen: [0.98, 0.98, 0.92], moon: [0.98, 0.98, 0.96], moonRim: [0.68, 0.68, 0.74],
+      lanternCore: [1.00, 1.00, 0.96], lanternGlow: [0.82, 0.82, 0.86],
+      mist: [0.20, 0.20, 0.23], star: [0.95, 0.95, 0.93],
+      koiA: [0.92, 0.92, 0.94], koiB: [0.60, 0.60, 0.65],
+      stone: [0.28, 0.28, 0.30], torii: [0.44, 0.44, 0.48]
     }
   };
 
   function applyCSS(p) {
     const r = document.documentElement.style;
-    r.setProperty('--ui-bg', p.uiBg);
-    r.setProperty('--ui-border', p.uiBorder);
-    r.setProperty('--ui-text', p.uiText);
-    r.setProperty('--ui-muted', p.uiMuted);
-    r.setProperty('--ui-accent', p.uiAccent);
-    r.setProperty('--ui-accent-text', p.uiAccentText);
+    r.setProperty('--ui-bg', p.uiBg); r.setProperty('--ui-border', p.uiBorder);
+    r.setProperty('--ui-text', p.uiText); r.setProperty('--ui-muted', p.uiMuted);
+    r.setProperty('--ui-accent', p.uiAccent); r.setProperty('--ui-accent-text', p.uiAccentText);
     r.setProperty('--canvas-bg', p.swatch[0]);
     const mt = document.querySelector('meta[name="theme-color"]');
     if (mt) mt.setAttribute('content', p.swatch[0]);
   }
 
-  window.SakuraV5.Palettes = { MAP: PALETTES, ORDER: ['ink', 'gold', 'moon', 'ember', 'silver'], applyCSS };
+  window.SakuraV6.Palettes = { MAP: PALETTES, ORDER: ['ink', 'gold', 'moon', 'ember', 'silver'], applyCSS };
 })();
 
 
 /* === js/sakura_world.js === */
-/* Hyper-detailed multi-batch 3D Sakura World v5 (by dont) — Part 1: primitives */
+/* High-definition 3D Sakura World v6 (by dont) — Part 1: primitives + REAL 3D KOI MESH */
 (function () {
-  window.SakuraV5 = window.SakuraV5 || {};
+  window.SakuraV6 = window.SakuraV6 || {};
 
   function rngCreate(seed) {
     let s = seed >>> 0;
@@ -905,14 +902,12 @@ body.ui-hidden .author-sign {
 
     function addTube(p0, p1, p2, r0, r1, segs, sides, mat, rev0, rev1, swayMax, phase, gAmp) {
       reserve((segs + 1) * (sides + 1));
-      const rings = [];
-      let prevUp = [0, 0, 1];
+      const rings = []; let prevUp = [0, 0, 1];
       const ga = gAmp === undefined ? (mat === 0 ? 0.16 : 0) : gAmp;
       for (let i = 0; i <= segs; i++) {
         const t = i / segs, p = quadPos(p0, p1, p2, t), tan = quadTan(p0, p1, p2, t);
         if (Math.abs(tan[2]) > 0.92) prevUp = [0, 1, 0];
-        const side = vNorm(vCross(tan, prevUp)), up = vNorm(vCross(side, tan));
-        prevUp = up;
+        const side = vNorm(vCross(tan, prevUp)), up = vNorm(vCross(side, tan)); prevUp = up;
         const r = lerp(r0, r1, Math.pow(t, 0.84)), twist = t * 1.7, ring = [];
         for (let j = 0; j <= sides; j++) {
           const ang = (j / sides) * Math.PI * 2 + twist;
@@ -930,15 +925,13 @@ body.ui-hidden .author-sign {
 
     function addDisk(center, normal, radius, segs, mat, rev, sway, phase) {
       reserve(segs + 2);
-      const n = vNorm(normal);
-      const ref = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+      const n = vNorm(normal), ref = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
       const rx = vNorm(vCross(ref, n)), ry = vNorm(vCross(n, rx));
       const ci = pushV(center, n, 0.5, 0.5, mat, rev, sway, phase), ring = [];
       for (let i = 0; i <= segs; i++) {
         const a = (i / segs) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
         const p = vAdd(center, vAdd(vScale(rx, ca * radius), vScale(ry, sa * radius)));
-        const nn = vNorm(vAdd(n, vScale(vAdd(vScale(rx, ca), vScale(ry, sa)), 0.35)));
-        ring.push(pushV(p, nn, 0.5 + ca * 0.5, 0.5 + sa * 0.5, mat, rev, sway, phase));
+        ring.push(pushV(p, vNorm(vAdd(n, vScale(vAdd(vScale(rx, ca), vScale(ry, sa)), 0.35))), 0.5 + ca * 0.5, 0.5 + sa * 0.5, mat, rev, sway, phase));
       }
       for (let i = 0; i < segs; i++) pushTri(ci, ring[i], ring[i + 1]);
     }
@@ -953,24 +946,16 @@ body.ui-hidden .author-sign {
           pushV([p[0], p[1] - w, p[2]], [0, 0, 1], t, 1, mat, rev, sway * (0.35 + 0.65 * t), phase)
         ]);
       }
-      for (let i = 0; i < pairs.length - 1; i++) {
-        pushTri(pairs[i][0], pairs[i][1], pairs[i + 1][0]);
-        pushTri(pairs[i + 1][0], pairs[i][1], pairs[i + 1][1]);
-      }
+      for (let i = 0; i < pairs.length - 1; i++) { pushTri(pairs[i][0], pairs[i][1], pairs[i + 1][0]); pushTri(pairs[i + 1][0], pairs[i][1], pairs[i + 1][1]); }
     }
 
     function addTorii(cx, z, sc, rev) {
-      // Iconic distant vermilion Torii gate resting in misty water (mat 9.0)
       const px = 0.88 * sc, h = 2.05 * sc;
-      // Two tall tapered pillars leaning slightly inward
       addTube([cx - px, -0.05, z], [cx - px * 0.96, h * 0.52, z], [cx - px * 0.92, h, z], 0.12 * sc, 0.095 * sc, 8, 8, 9.0, rev, rev + 0.06, 0, 0.1, 0);
       addTube([cx + px, -0.05, z], [cx + px * 0.96, h * 0.52, z], [cx + px * 0.92, h, z], 0.12 * sc, 0.095 * sc, 8, 8, 9.0, rev, rev + 0.06, 0, 0.5, 0);
-      // Lower tie-beam (nuki)
       addTube([cx - px * 1.28, h * 0.77, z], [cx, h * 0.77, z], [cx + px * 1.28, h * 0.77, z], 0.065 * sc, 0.065 * sc, 8, 6, 9.0, rev + 0.04, rev + 0.08, 0, 0.8, 0);
-      // Graceful upturned upper lintel (kasagi & shimaki)
-      addTube([cx - px * 1.56, h * 1.07, z], [cx, h * 0.97, z], [cx + px * 1.56, h * 1.07, z], 0.105 * sc, 0.105 * sc, 12, 8, 9.0, rev + 0.05, rev + 0.10, 0, 1.2, 0);
-      addTube([cx - px * 1.48, h * 0.96, z], [cx, h * 0.91, z], [cx + px * 1.48, h * 0.96, z], 0.065 * sc, 0.065 * sc, 10, 6, 9.0, rev + 0.05, rev + 0.10, 0, 1.5, 0);
-      // Center tablet (gakuzuka)
+      addTube([cx - px * 1.58, h * 1.08, z], [cx, h * 0.97, z], [cx + px * 1.58, h * 1.08, z], 0.11 * sc, 0.11 * sc, 12, 8, 9.0, rev + 0.05, rev + 0.10, 0, 1.2, 0);
+      addTube([cx - px * 1.50, h * 0.96, z], [cx, h * 0.91, z], [cx + px * 1.50, h * 0.96, z], 0.065 * sc, 0.065 * sc, 10, 6, 9.0, rev + 0.05, rev + 0.10, 0, 1.5, 0);
       addTube([cx, h * 0.78, z], [cx, h * 0.87, z], [cx, h * 0.94, z], 0.075 * sc, 0.075 * sc, 3, 6, 8.0, rev + 0.07, rev + 0.11, 0, 2.0, 0);
     }
 
@@ -983,13 +968,13 @@ body.ui-hidden .author-sign {
       addTube([x, y + 1.76, z], [x, y + 1.84, z], [x, y + 1.94, z], 0.065, 0.015, 3, 5, 8.0, rev + 0.08, rev + 0.14, 0, 1.0, 0);
     }
 
+    // Anatomical high-res sakura flower: distinct notched petals with deep sculptural fold shading & glowing veins
     function addFlower(center, forward, scale, mat, rev, sway, phase, tier) {
-      const f = vNorm(forward);
-      const ref = Math.abs(f[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+      const f = vNorm(forward), ref = Math.abs(f[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
       const right = vNorm(vCross(ref, f)), up = vNorm(vCross(f, right));
-      const uSegs = tier === 2 ? 12 : tier === 1 ? 6 : 4;
-      const vSegs = tier === 2 ? 7 : tier === 1 ? 4 : 3;
-      const stCount = tier === 2 ? 16 : tier === 1 ? 6 : 3;
+      const uSegs = tier === 2 ? 14 : tier === 1 ? 7 : 5;
+      const vSegs = tier === 2 ? 9 : tier === 1 ? 5 : 3;
+      const stCount = tier === 2 ? 18 : tier === 1 ? 7 : 4;
       reserve(5 * (uSegs + 1) * (vSegs + 1) + stCount * 20);
 
       for (let p = 0; p < 5; p++) {
@@ -999,19 +984,20 @@ body.ui-hidden .author-sign {
         const grid = [];
         for (let iu = 0; iu <= uSegs; iu++) {
           const u = iu / uSegs;
-          const notch = u > 0.71 ? 1 - Math.pow((u - 0.71) / 0.29, 2) * 0.37 : 1;
-          const width = Math.sin(Math.pow(u, 0.70) * Math.PI * 0.95) * scale * 0.59;
+          // Distinct narrow base separating petals so every single 5-petal silhouette reads razor sharp!
+          const notch = u > 0.70 ? 1 - Math.pow((u - 0.70) / 0.30, 2) * 0.42 : 1;
+          const width = Math.sin(Math.pow(u, 0.74) * Math.PI * 0.96) * scale * 0.50;
           const row = [];
           for (let iv = 0; iv <= vSegs; iv++) {
             const v = (iv / vSegs) * 2 - 1;
-            const heartCut = u > 0.78 ? (1 - Math.min(1, Math.abs(v) * 2.2)) * (u - 0.78) * 0.96 : 0;
+            const heartCut = u > 0.76 ? (1 - Math.min(1, Math.abs(v) * 2.4)) * (u - 0.76) * 1.1 : 0;
             const r = (u - heartCut) * scale * notch;
-            const cup = Math.sin(u * Math.PI * 0.74) * 0.35 * scale - u * u * 0.16 * scale;
-            const ruffle = Math.sin(v * Math.PI * 2.0 + p) * 0.036 * scale * u * u;
-            const curl = (1 - v * v) * -0.075 * scale * u + ruffle;
-            const pos = vAdd(vAdd(center, vScale(dir, r)), vAdd(vScale(lat, v * width), vScale(f, cup + curl)));
-            const norm = vNorm(vAdd(vScale(f, 0.84), vAdd(vScale(dir, -0.36 * (u - 0.42)), vScale(lat, -v * 0.30))));
-            row.push(pushV(pos, norm, u, v * 0.5 + 0.5, mat, rev, sway, phase + p * 0.25));
+            const cup = Math.sin(u * Math.PI * 0.74) * 0.38 * scale - u * u * 0.18 * scale;
+            const midCrease = (1 - Math.abs(v)) * -0.06 * scale * Math.sin(u * Math.PI);
+            const ruffle = Math.sin(v * Math.PI * 2.0 + p) * 0.04 * scale * u * u;
+            const pos = vAdd(vAdd(center, vScale(dir, r)), vAdd(vScale(lat, v * width), vScale(f, cup + midCrease + ruffle)));
+            const norm = vNorm(vAdd(vScale(f, 0.80), vAdd(vScale(dir, -0.40 * (u - 0.42)), vScale(lat, -v * 0.38))));
+            row.push(pushV(pos, norm, u, v * 0.5 + 0.5, mat, rev, sway, phase + p * 0.3));
           }
           grid.push(row);
         }
@@ -1020,14 +1006,15 @@ body.ui-hidden .author-sign {
           pushTri(a, c, b); pushTri(b, c, d);
         }
       }
+      // Slender golden filaments + bright glowing pollen anthers
       for (let s = 0; s < stCount; s++) {
         const a = (s / stCount) * Math.PI * 2 + phase * 1.1;
         const dir = vNorm(vAdd(vScale(right, Math.cos(a)), vScale(up, Math.sin(a))));
-        const lenK = 0.27 + (s % 3) * 0.065;
-        const tip = vAdd(vAdd(center, vScale(dir, scale * lenK)), vScale(f, scale * (0.38 + (s % 2) * 0.10)));
-        const mid = vAdd(vAdd(center, vScale(dir, scale * lenK * 0.38)), vScale(f, scale * 0.26));
-        addTube(vAdd(center, vScale(f, scale * 0.02)), mid, tip, scale * 0.022, scale * 0.012, 2, 3, 2.0, rev + 0.03, rev + 0.07, sway, phase, 0);
-        addDisk(tip, f, scale * (tier === 2 ? 0.050 : 0.044), 5, 2.0, rev + 0.06, sway, phase);
+        const lenK = 0.25 + (s % 3) * 0.07;
+        const tip = vAdd(vAdd(center, vScale(dir, scale * lenK)), vScale(f, scale * (0.40 + (s % 2) * 0.12)));
+        const mid = vAdd(vAdd(center, vScale(dir, scale * lenK * 0.36)), vScale(f, scale * 0.26));
+        addTube(vAdd(center, vScale(f, scale * 0.02)), mid, tip, scale * 0.020, scale * 0.011, 2, 3, 2.0, rev + 0.03, rev + 0.07, sway, phase, 0);
+        addDisk(tip, f, scale * (tier === 2 ? 0.052 : 0.044), 6, 2.0, rev + 0.06, sway, phase);
       }
     }
 
@@ -1039,181 +1026,206 @@ body.ui-hidden .author-sign {
     return { batches, addTube, addDisk, addRibbon, addTorii, addStoneLantern, addFlower, addBud, rngCreate, lerp, clamp, quadPos, quadTan };
   }
 
-  window.SakuraV5._MeshKit = { createMultiBuilder };
+  // Real 3D parametric Koi fish mesh with sculpted body, flowing veil tail & paired pectoral fins!
+  function buildKoiMesh() {
+    const data = [], idx = [];
+    let count = 0;
+    const pushV = (x, y, z, nx, ny, nz, u, v, part) => {
+      data.push(x, y, z, nx, ny, nz, u, v, part);
+      return count++;
+    };
+    const L = 24, S = 10, rings = [];
+    for (let i = 0; i <= L; i++) {
+      const u = i / L; // 0 = snout, 1 = tail base
+      const x = (0.5 - u) * 1.85;
+      const w = u < 0.22 ? Math.sin((u / 0.22) * Math.PI * 0.5) * 0.26 : Math.pow(Math.max(0, 1 - (u - 0.22) / 0.78), 1.15) * 0.26 + 0.025;
+      const h = w * 0.62;
+      const ring = [];
+      for (let j = 0; j <= S; j++) {
+        const v = j / S, a = v * Math.PI * 2;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        ring.push(pushV(x, sa * h, ca * w, 0, sa, ca, u, v, 0.0));
+      }
+      rings.push(ring);
+    }
+    for (let i = 0; i < L; i++) for (let j = 0; j < S; j++) {
+      const a = rings[i][j], b = rings[i][j + 1], c = rings[i + 1][j], d = rings[i + 1][j + 1];
+      idx.push(a, c, b, b, c, d);
+    }
+    // Wide billowing bifurcated veil tail fin (part = 1.0)
+    const tPairs = [];
+    for (let i = 0; i <= 10; i++) {
+      const t = i / 10, x = -0.90 - t * 0.95;
+      const spread = 0.05 + t * 0.56;
+      const a = pushV(x, 0.02, spread, 0, 1, 0, t, 0, 1.0);
+      const b = pushV(x, 0.02, -spread, 0, 1, 0, t, 1, 1.0);
+      tPairs.push([a, b]);
+    }
+    for (let i = 0; i < 10; i++) idx.push(tPairs[i][0], tPairs[i][1], tPairs[i + 1][0], tPairs[i + 1][0], tPairs[i][1], tPairs[i + 1][1]);
+    // Paired sweeping pectoral veil fins (part = 1.0)
+    [-1, 1].forEach((side) => {
+      const p0 = pushV(0.32, 0.0, side * 0.22, 0, 1, 0, 0, 0.5, 1.0);
+      const p1 = pushV(0.18, 0.0, side * 0.72, 0, 1, 0, 1, 0.1, 1.0);
+      const p2 = pushV(-0.24, 0.0, side * 0.62, 0, 1, 0, 1, 0.9, 1.0);
+      const p3 = pushV(-0.08, 0.0, side * 0.18, 0, 1, 0, 0.2, 0.8, 1.0);
+      idx.push(p0, p1, p2, p0, p2, p3);
+    });
+    return { vertices: new Float32Array(data), indices: new Uint16Array(idx), indexCount: idx.length };
+  }
+
+  window.SakuraV6._MeshKit = { createMultiBuilder, buildKoiMesh };
 })();
 
-/* Hyper-detailed multi-batch 3D Sakura World v5 — Part 2: full scene composition */
+/* High-definition 3D Sakura World v6 — Part 2: airy sumi-e composition & 7 macro hero blooms */
 (function () {
-  const { createMultiBuilder } = window.SakuraV5._MeshKit;
+  const { createMultiBuilder, buildKoiMesh } = window.SakuraV6._MeshKit;
 
   function buildWorld() {
     const mb = createMultiBuilder();
-    const rng = mb.rngCreate(20261226);
+    const rng = mb.rngCreate(20261227);
     const { lerp, clamp, quadPos, quadTan } = mb;
     const blossomAnchors = [];
 
-    // 1. Three atmospheric mountain ridges across the horizon
-    for (let layer = 0; layer < 3; layer++) {
-      const pts = [];
-      const z = -9.6 + layer * 1.9;
-      for (let i = 0; i <= 40; i++) {
-        const t = i / 40, x = lerp(-14, 14, t);
-        const h = (2.1 - layer * 0.55) * (0.62 + 0.34 * Math.sin(t * (6.8 + layer * 2.1) + layer * 1.8) + 0.18 * Math.cos(t * 16.5 + layer));
-        const dip = (t > 0.36 && t < 0.84) ? 0.44 + layer * 0.08 : 0.92;
+    // 1. Subtle distant mountain silhouettes (clean, low, never cluttering the blossoms)
+    for (let layer = 0; layer < 2; layer++) {
+      const pts = [], z = -9.2 + layer * 2.2;
+      for (let i = 0; i <= 36; i++) {
+        const t = i / 36, x = lerp(-13, 13, t);
+        const h = (1.55 - layer * 0.55) * (0.55 + 0.38 * Math.sin(t * (6.2 + layer * 2.4) + layer * 1.9));
+        const dip = (t > 0.34 && t < 0.86) ? 0.38 : 0.90;
         pts.push([x, h * dip, z]);
       }
-      mb.addRibbon(pts, (t) => (0.9 - layer * 0.22) + 0.22 * Math.sin(t * Math.PI), 7.0, 0.06 + layer * 0.03, 0.02, layer * 1.9);
+      mb.addRibbon(pts, (t) => (0.55 - layer * 0.16) + 0.14 * Math.sin(t * Math.PI), 7.0, 0.08 + layer * 0.03, 0.015, layer * 2.1);
     }
 
-    // 2. Seven translucent swirling silk mist ribbons
-    for (let i = 0; i < 7; i++) {
-      const low = i >= 4;
-      const yBase = low ? 0.22 + (i - 4) * 0.34 : 1.50 + i * 1.02;
-      const z = low ? -1.6 - (i - 4) * 0.85 : -4.2 - i * 0.58;
+    // 2. Crisp delicate mist wisps (minimal so pitch-black void keeps flowers razor sharp!)
+    for (let i = 0; i < 3; i++) {
+      const yBase = i === 0 ? 0.25 : 1.7 + i * 1.45, z = i === 0 ? -2.2 : -4.8 - i * 0.6;
       const pts = [];
-      for (let k = 0; k <= 36; k++) {
-        const t = k / 36;
-        pts.push([lerp(-11.2, 11.2, t), yBase + Math.sin(t * Math.PI * 2.6 + i * 1.3) * (low ? 0.18 : 0.72), z + Math.cos(t * Math.PI * 1.8 + i) * 0.45]);
+      for (let k = 0; k <= 32; k++) {
+        const t = k / 32;
+        pts.push([lerp(-10.5, 10.5, t), yBase + Math.sin(t * Math.PI * 2.4 + i * 1.7) * (i === 0 ? 0.16 : 0.55), z]);
       }
-      mb.addRibbon(pts, (t) => Math.sin(t * Math.PI) * (low ? 0.24 : 0.46), 7.0, 0.10 + i * 0.035, 0.50, i * 1.5);
+      mb.addRibbon(pts, (t) => Math.sin(t * Math.PI) * (i === 0 ? 0.22 : 0.34), 7.0, 0.12 + i * 0.04, 0.42, i * 1.6);
     }
 
-    // 3. Sculpted cratered full moon + dual atmospheric corona halos
-    const moonPos = [4.55, 3.92, -3.9];
-    mb.addDisk(moonPos, [0, 0, 1], 1.58, 56, 6.0, 0.05, 0.0, 0.4);
-    mb.addDisk([4.55, 3.92, -4.02], [0, 0, 1], 2.15, 48, 7.0, 0.08, 0.0, 1.3);
-    mb.addDisk([4.55, 3.92, -4.14], [0, 0, 1], 2.75, 42, 7.0, 0.12, 0.0, 2.4);
+    // 3. Crisp cratered full moon + single subtle corona halo (upper-right clearing)
+    const moonPos = [3.65, 4.15, -3.6];
+    mb.addDisk(moonPos, [0, 0, 1], 1.48, 56, 6.0, 0.05, 0.0, 0.4);
+    mb.addDisk([3.65, 4.15, -3.72], [0, 0, 1], 1.98, 48, 7.0, 0.09, 0.0, 1.3);
 
-    // 4. Distant moonlit Torii gate rising quietly from misty lake
-    mb.addTorii(5.55, -4.25, 0.88, 0.28);
+    // 4. Distant moonlit vermilion Torii gate rising quietly from glassy black pond
+    mb.addTorii(4.65, -4.15, 0.84, 0.26);
 
-    // 5. Mossy rocky left bank, stone lantern & wet stepping stones (tobi-ishi)
-    mb.addTube([-10.2, -0.24, 0.42], [-5.0, -0.02, 0.12], [-0.85, -0.28, -0.25], 1.08, 0.28, 26, 10, 5.0, 0.16, 0.32, 0, 0.1, 0.08);
-    mb.addTube([-8.4, -0.18, 0.88], [-4.5, -0.06, 0.56], [-2.05, -0.26, 0.35], 0.58, 0.18, 16, 8, 5.0, 0.20, 0.34, 0, 1.4, 0.07);
-    mb.addStoneLantern(-2.62, -0.02, 0.34, 0.28);
-    // Stepping stones leading gently from the bank into still water
-    [[-1.35, 0.68, 0.30], [-0.72, 0.82, 0.24], [-0.08, 0.66, 0.20]].forEach((st, i) => {
+    // 5. Left mossy bank, carved stone lantern (tōrō), stepping stones & crisp reeds
+    mb.addTube([-9.4, -0.22, 0.40], [-4.8, -0.02, 0.12], [-0.95, -0.28, -0.25], 0.96, 0.26, 24, 9, 5.0, 0.16, 0.32, 0, 0.1, 0.08);
+    mb.addStoneLantern(-2.55, -0.02, 0.32, 0.28);
+    [[-1.25, 0.66, 0.28], [-0.62, 0.80, 0.22]].forEach((st, i) => {
       mb.addDisk([st[0], 0.03, st[1]], [0, 1, 0], st[2], 10, 8.0, 0.34 + i * 0.03, 0, i * 0.9);
     });
-
-    // 6. Delicate swaying shoreline reeds with feathered seed tips
-    for (let r = 0; r < 32; r++) {
-      const rx = -4.3 + rng() * 3.7, rz = -0.38 + rng() * 1.32, h = 0.52 + rng() * 1.30, lean = (rng() - 0.34) * 0.72;
-      mb.addTube([rx, -0.12, rz], [rx + lean * 0.45, h * 0.55, rz], [rx + lean, h, rz + 0.08], 0.032, 0.007, 5, 3, 5.0, 0.26, 0.42, 0.58, rng() * 6.28, 0);
-      if (r % 3 === 0) mb.addBud([rx + lean, h, rz + 0.08], [lean, 1.0, 0.2], 0.13, 0.38, 0.68, rng() * 6.28);
+    for (let r = 0; r < 18; r++) {
+      const rx = -4.1 + rng() * 3.4, rz = -0.35 + rng() * 1.25, h = 0.55 + rng() * 1.20, lean = (rng() - 0.35) * 0.68;
+      mb.addTube([rx, -0.12, rz], [rx + lean * 0.45, h * 0.55, rz], [rx + lean, h, rz + 0.08], 0.030, 0.007, 5, 3, 5.0, 0.26, 0.42, 0.55, rng() * 6.28, 0);
     }
 
-    // 7. Three floating glowing paper lanterns forming a romantic diagonal arc
-    const lanterns = [
-      { x: 2.55, z: 0.72, s: 1.04 },
-      { x: 4.65, z: -1.15, s: 0.68 },
-      { x: 1.25, z: -1.85, s: 0.50 }
-    ];
+    // 6. Two crisp bamboo-ribbed floating paper lanterns
+    const lanterns = [{ x: 2.35, z: 0.78, s: 1.04 }, { x: 4.15, z: -1.35, s: 0.66 }];
     for (let i = 0; i < lanterns.length; i++) {
       const ln = lanterns[i];
-      mb.addTube([ln.x, 0.02, ln.z], [ln.x, 0.35 * ln.s, ln.z], [ln.x, 0.68 * ln.s, ln.z], 0.28 * ln.s, 0.31 * ln.s, 8, 12, 4.0, 0.40 + i * 0.05, 0.54 + i * 0.05, 0.12, i * 2.1, 0);
-      mb.addTube([ln.x, -0.01, ln.z], [ln.x, 0.045 * ln.s, ln.z], [ln.x, 0.095 * ln.s, ln.z], 0.48 * ln.s, 0.40 * ln.s, 3, 12, 8.0, 0.38 + i * 0.05, 0.46 + i * 0.05, 0.04, 0, 0);
+      mb.addTube([ln.x, 0.02, ln.z], [ln.x, 0.35 * ln.s, ln.z], [ln.x, 0.68 * ln.s, ln.z], 0.28 * ln.s, 0.31 * ln.s, 8, 12, 4.0, 0.40 + i * 0.06, 0.54 + i * 0.06, 0.10, i * 2.1, 0);
+      mb.addTube([ln.x, -0.01, ln.z], [ln.x, 0.045 * ln.s, ln.z], [ln.x, 0.095 * ln.s, ln.z], 0.48 * ln.s, 0.40 * ln.s, 3, 12, 8.0, 0.38 + i * 0.06, 0.46 + i * 0.06, 0.03, 0, 0);
     }
 
-    // Floating lotus pads resting on mirror pond
-    [[0.48, 0.62, 0.22], [1.45, -0.38, 0.28], [3.75, 0.36, 0.20], [1.92, 0.96, 0.18], [3.32, -0.78, 0.22], [-0.25, 0.18, 0.20]].forEach((pd, i) => {
-      mb.addDisk([pd[0], 0.02, pd[1]], [0, 1, 0], pd[2], 14, 5.0, 0.38, 0.05, i * 1.4);
-    });
+    // 7. Iconic gnarled bonsai-sweeping 3D sakura trunk & roots
+    mb.addTube([-4.42, 0.54, 0.16], [-5.75, 0.12, 0.54], [-6.85, -0.18, 0.84], 0.44, 0.12, 12, 8, 0.0, 0.15, 0.27, 0.02, 1.1);
+    mb.addTube([-4.08, 0.44, 0.05], [-2.95, 0.06, 0.30], [-1.85, -0.20, 0.46], 0.40, 0.10, 12, 8, 0.0, 0.15, 0.27, 0.02, 2.3);
+    mb.addTube([-4.22, -0.18, 0.0], [-3.42, 2.18, 0.24], [-1.52, 3.88, 0.10], 0.72, 0.30, 34, 12, 0.0, 0.13, 0.40, 0.10, 0.0);
+    mb.addTube([-3.75, 1.72, 0.10], [-3.25, 3.25, -0.26], [-2.35, 4.50, -0.34], 0.28, 0.11, 18, 8, 0.0, 0.24, 0.44, 0.18, 1.7);
 
-    // 8. Ancient gnarled roots & sweeping twin-leader 3D sakura trunk
-    mb.addTube([-4.78, 0.56, 0.16], [-6.1, 0.14, 0.54], [-7.25, -0.18, 0.84], 0.46, 0.12, 12, 8, 0.0, 0.15, 0.27, 0.02, 1.1);
-    mb.addTube([-4.45, 0.44, 0.05], [-3.35, 0.06, 0.30], [-2.15, -0.20, 0.46], 0.42, 0.10, 12, 8, 0.0, 0.15, 0.27, 0.02, 2.3);
-    mb.addTube([-4.58, 0.34, -0.14], [-5.25, 0.04, -0.48], [-6.25, -0.18, -0.72], 0.36, 0.09, 10, 6, 0.0, 0.17, 0.28, 0.02, 3.6);
-    mb.addTube([-4.62, -0.18, 0.0], [-3.82, 2.15, 0.26], [-1.90, 3.92, 0.10], 0.74, 0.33, 34, 12, 0.0, 0.13, 0.40, 0.12, 0.0);
-    mb.addTube([-4.15, 1.72, 0.12], [-3.65, 3.25, -0.26], [-2.65, 4.45, -0.34], 0.28, 0.12, 18, 8, 0.0, 0.24, 0.44, 0.20, 1.7);
-
-    // 9. Ten arching multi-tier boughs + dense botanical clusters
+    // 8. Airy, sculptural arching boughs with crisp sky breathing room between flower pads!
     const boughs = [
-      { p0: [-1.90, 3.92, 0.10], p1: [0.70, 5.28, 0.38], p2: [3.62, 3.92, 0.68], r0: 0.31, r1: 0.062, cl: 19 },
-      { p0: [-2.40, 3.42, 0.16], p1: [0.20, 3.80, -0.16], p2: [2.85, 2.38, 0.24], r0: 0.24, r1: 0.050, cl: 17 },
-      { p0: [-1.90, 3.92, 0.10], p1: [-1.52, 5.68, -0.32], p2: [0.85, 5.98, -0.10], r0: 0.22, r1: 0.048, cl: 15 },
-      { p0: [-3.12, 2.82, 0.20], p1: [-5.32, 4.30, 0.42], p2: [-6.95, 3.50, 0.04], r0: 0.25, r1: 0.056, cl: 15 },
-      { p0: [-2.65, 4.45, -0.34], p1: [-4.15, 5.45, -0.50], p2: [-5.75, 5.05, -0.22], r0: 0.19, r1: 0.044, cl: 13 },
-      { p0: [-3.72, 1.98, 0.24], p1: [-5.42, 2.52, 0.68], p2: [-6.65, 1.80, 0.46], r0: 0.16, r1: 0.038, cl: 11 },
-      { p0: [0.28, 4.74, 0.26], p1: [2.02, 5.14, 0.55], p2: [4.02, 4.76, 0.18], r0: 0.15, r1: 0.032, cl: 11 },
-      { p0: [-0.85, 3.58, 0.0], p1: [0.58, 3.02, 0.48], p2: [1.98, 2.15, 0.62], r0: 0.14, r1: 0.030, cl: 10 },
-      { p0: [-2.65, 4.45, -0.34], p1: [-1.15, 5.25, -0.42], p2: [0.42, 5.08, -0.38], r0: 0.13, r1: 0.028, cl: 9 },
-      { p0: [1.22, 3.12, 0.12], p1: [2.35, 3.28, -0.18], p2: [3.38, 2.75, -0.28], r0: 0.11, r1: 0.026, cl: 8 }
+      { p0: [-1.52, 3.88, 0.10], p1: [0.65, 5.18, 0.38], p2: [3.15, 3.88, 0.65], r0: 0.29, r1: 0.058, cl: 12 },
+      { p0: [-2.02, 3.42, 0.16], p1: [0.22, 3.72, -0.16], p2: [2.42, 2.48, 0.24], r0: 0.22, r1: 0.048, cl: 11 },
+      { p0: [-1.52, 3.88, 0.10], p1: [-1.12, 5.55, -0.30], p2: [0.95, 5.75, -0.08], r0: 0.20, r1: 0.046, cl: 9 },
+      { p0: [-2.72, 2.82, 0.20], p1: [-4.65, 4.18, 0.40], p2: [-6.15, 3.42, 0.04], r0: 0.23, r1: 0.052, cl: 10 },
+      { p0: [-2.35, 4.50, -0.34], p1: [-3.75, 5.38, -0.46], p2: [-5.15, 4.95, -0.20], r0: 0.18, r1: 0.042, cl: 8 },
+      { p0: [-3.35, 2.02, 0.24], p1: [-4.85, 2.48, 0.66], p2: [-5.95, 1.85, 0.44], r0: 0.15, r1: 0.036, cl: 7 },
+      { p0: [-0.45, 3.55, 0.0], p1: [0.75, 2.98, 0.46], p2: [1.85, 2.22, 0.58], r0: 0.13, r1: 0.028, cl: 7 }
     ];
 
     for (let b = 0; b < boughs.length; b++) {
       const br = boughs[b];
-      mb.addTube(br.p0, br.p1, br.p2, br.r0, br.r1, 20, 8, 0.0, 0.28, 0.50, 0.35, b * 0.85);
+      mb.addTube(br.p0, br.p1, br.p2, br.r0, br.r1, 20, 8, 0.0, 0.28, 0.50, 0.34, b * 0.85);
       for (let i = 1; i <= br.cl; i++) {
-        const t = 0.10 + (i / br.cl) * 0.90;
+        const t = 0.16 + (i / br.cl) * 0.84;
         const p = quadPos(br.p0, br.p1, br.p2, t);
         const tan = quadTan(br.p0, br.p1, br.p2, t);
-        const rev = clamp(0.34 + t * 0.34 + rng() * 0.10, 0.32, 0.85);
-        const sw = 0.26 + t * 0.52;
+        const rev = clamp(0.34 + t * 0.34 + rng() * 0.10, 0.32, 0.84);
+        const sw = 0.26 + t * 0.50;
 
+        // Distinct delicate dark twigs forked off main boughs
         if (i % 2 === 1 && t < 0.90) {
-          const tx = p[0] + (rng() - 0.32) * 1.48, ty = p[1] + (rng() - 0.34) * 1.30, tz = p[2] + (rng() - 0.5) * 1.05;
-          mb.addTube(p, [(p[0] + tx) * 0.5, (p[1] + ty) * 0.5 + 0.16, (p[2] + tz) * 0.5], [tx, ty, tz], 0.062, 0.015, 7, 4, 0.0, rev - 0.08, rev, sw, rng() * 6.28);
-          mb.addFlower([tx, ty, tz], [rng() - 0.3, rng() - 0.3, 0.82 + rng() * 0.4], 0.40 + rng() * 0.26, 1.0, rev, sw, rng() * 6.28, 1);
+          const tx = p[0] + (rng() - 0.32) * 1.45, ty = p[1] + (rng() - 0.34) * 1.25, tz = p[2] + (rng() - 0.5) * 0.95;
+          mb.addTube(p, [(p[0] + tx) * 0.5, (p[1] + ty) * 0.5 + 0.16, (p[2] + tz) * 0.5], [tx, ty, tz], 0.056, 0.015, 7, 4, 0.0, rev - 0.08, rev, sw, rng() * 6.28);
+          mb.addFlower([tx, ty, tz], [rng() - 0.25, rng() - 0.25, 0.88 + rng() * 0.3], 0.48 + rng() * 0.22, 1.0, rev, sw, rng() * 6.28, 1);
           blossomAnchors.push([tx, ty, tz]);
-          if (rng() > 0.30) mb.addBud([lerp(p[0], tx, 0.62), lerp(p[1], ty, 0.62), lerp(p[2], tz, 0.62)], [tx - p[0], ty - p[1] + 0.45, 0.6], 0.20 + rng() * 0.11, rev + 0.04, sw, rng() * 6.28);
+          mb.addBud([lerp(p[0], tx, 0.58), lerp(p[1], ty, 0.58), lerp(p[2], tz, 0.58)], [tx - p[0], ty - p[1] + 0.45, 0.6], 0.22 + rng() * 0.10, rev + 0.04, sw, rng() * 6.28);
         }
-        const fc = 1 + (rng() > 0.24 ? 1 : 0);
-        for (let k = 0; k < fc; k++) {
-          const fp = [p[0] + (rng() - 0.5) * 1.22, p[1] + (rng() - 0.40) * 0.98, p[2] + (rng() - 0.5) * 1.18];
-          const sc = 0.34 + rng() * 0.36;
-          mb.addFlower(fp, [tan[0] * 0.2 + (rng() - 0.5) * 0.72, (rng() - 0.28) * 0.65, 0.76 + rng() * 0.5], sc, 1.0, rev, sw, rng() * 6.28, rng() > 0.48 ? 1 : 0);
-          blossomAnchors.push(fp);
-        }
-        if (i % 3 === 0 && t > 0.28 && p[1] > 2.15) {
-          const gLen = 1.10 + rng() * 1.95;
-          const gTop = [p[0] + (rng() - 0.5) * 0.5, p[1], p[2] + (rng() - 0.5) * 0.5];
-          const gBot = [gTop[0] + 0.16, Math.max(0.72, gTop[1] - gLen), gTop[2]];
-          mb.addTube(gTop, [(gTop[0] + gBot[0]) * 0.5, (gTop[1] + gBot[1]) * 0.5, gTop[2]], gBot, 0.015, 0.007, 7, 3, 3.0, rev + 0.04, rev + 0.14, sw * 1.38, rng() * 6.28, 0);
-          const beads = Math.max(3, Math.round(gLen * 2.5));
-          for (let bd = 1; bd <= beads; bd++) {
-            const bt = bd / beads;
-            mb.addFlower([lerp(gTop[0], gBot[0], bt), lerp(gTop[1], gBot[1], bt), gTop[2]], [rng() - 0.5, -0.2, 0.9], lerp(0.28, 0.16, bt), 3.0, clamp(rev + bt * 0.12, 0.42, 0.9), sw * (1 + bt * 0.95), rng() * 6.28, 0);
+
+        // Spaced-out distinct readable 3D flowers (NO overlapping mush!)
+        const fp = [p[0] + (rng() - 0.5) * 0.95, p[1] + (rng() - 0.38) * 0.80, p[2] + (rng() - 0.5) * 0.90];
+        mb.addFlower(fp, [tan[0] * 0.18 + (rng() - 0.5) * 0.65, (rng() - 0.25) * 0.58, 0.82 + rng() * 0.4], 0.44 + rng() * 0.28, 1.0, rev, sw, rng() * 6.28, 1);
+        blossomAnchors.push(fp);
+
+        // Weeping beaded shidare-zakura garlands hanging lightly toward water
+        if (i % 4 === 0 && t > 0.38 && p[1] > 2.3) {
+          const gLen = 1.25 + rng() * 1.65;
+          const gTop = [p[0] + 0.2, p[1], p[2] + 0.1], gBot = [gTop[0] + 0.18, Math.max(0.85, gTop[1] - gLen), gTop[2]];
+          mb.addTube(gTop, [(gTop[0] + gBot[0]) * 0.5, (gTop[1] + gBot[1]) * 0.5, gTop[2]], gBot, 0.014, 0.007, 7, 3, 3.0, rev + 0.04, rev + 0.14, sw * 1.35, rng() * 6.28, 0);
+          for (let bd = 1; bd <= 4; bd++) {
+            const bt = bd / 4;
+            mb.addFlower([lerp(gTop[0], gBot[0], bt), lerp(gTop[1], gBot[1], bt), gTop[2]], [rng() - 0.4, -0.15, 0.92], lerp(0.32, 0.20, bt), 3.0, clamp(rev + bt * 0.12, 0.42, 0.9), sw * (1 + bt * 0.95), rng() * 6.28, 0);
           }
         }
       }
     }
 
-    // 10. Six ultra-high-resolution foreground HERO blossoms (tier 2: 12x7 ruffled petals + 16 golden stamens!)
-    mb.addFlower([-3.58, 3.70, 1.65], [0.24, -0.06, 0.96], 1.02, 1.0, 0.46, 0.28, 0.25, 2);
-    mb.addFlower([-0.66, 4.44, 1.46], [0.12, -0.18, 0.96], 0.95, 1.0, 0.52, 0.34, 1.45, 2);
-    mb.addFlower([1.95, 3.30, 1.36], [-0.14, -0.12, 0.97], 0.86, 1.0, 0.58, 0.42, 2.75, 2);
-    mb.addFlower([-4.92, 4.38, 1.30], [0.32, 0.08, 0.94], 0.78, 1.0, 0.56, 0.36, 3.90, 2);
-    mb.addFlower([0.85, 2.66, 1.22], [-0.08, 0.14, 0.98], 0.74, 1.0, 0.62, 0.44, 5.10, 2);
-    mb.addFlower([-2.15, 5.05, 1.18], [0.18, -0.10, 0.97], 0.80, 1.0, 0.60, 0.38, 0.85, 2);
+    // 9. SEVEN BOLD MACRO FOREGROUND HERO BLOSSOMS (lily-level anatomical clarity: 14x9 petals, deep folds, 18 golden stamens!)
+    mb.addFlower([-3.10, 3.55, 1.85], [0.22, -0.04, 0.97], 1.22, 1.0, 0.42, 0.26, 0.20, 2);
+    mb.addFlower([-0.32, 4.32, 1.72], [0.08, -0.16, 0.98], 1.18, 1.0, 0.48, 0.30, 1.35, 2);
+    mb.addFlower([2.05, 3.12, 1.62], [-0.14, -0.10, 0.98], 1.05, 1.0, 0.54, 0.38, 2.65, 2);
+    mb.addFlower([-4.35, 4.55, 1.50], [0.28, 0.06, 0.95], 0.92, 1.0, 0.56, 0.34, 3.85, 2);
+    mb.addFlower([0.85, 2.48, 1.52], [-0.08, 0.12, 0.99], 0.96, 1.0, 0.60, 0.40, 5.00, 2);
+    mb.addFlower([-1.72, 5.08, 1.48], [0.16, -0.10, 0.98], 0.98, 1.0, 0.58, 0.36, 0.92, 2);
+    mb.addFlower([-1.55, 2.68, 1.65], [0.12, 0.10, 0.98], 0.88, 1.0, 0.62, 0.36, 4.20, 2);
 
     return {
       batches: mb.batches.map((b) => ({ vertices: new Float32Array(b.data), indices: new Uint16Array(b.idx), vertexCount: b.count, indexCount: b.idx.length })),
+      koiMesh: buildKoiMesh(),
       blossomAnchors, lanterns, moonPos
     };
   }
 
-  window.SakuraV5.Mesh = { buildWorld };
+  window.SakuraV6.Mesh = { buildWorld };
 })();
 
 
 /* === js/gl_engine.js === */
-/* WebGL1 v5 micro-ASCII + dual-scale HDR Bloom (by dont) — Part 1: atlas, FBOs, shaders */
+/* WebGL1 v6 edge-sharpened diamond-art micro-ASCII + 3D koi shader (by dont) — Part 1 */
 (function () {
-  window.SakuraV5 = window.SakuraV5 || {};
+  window.SakuraV6 = window.SakuraV6 || {};
 
   const GLYPHS = [' ', '.', '·', ':', '-', '~', '+', '*', '=', 'c', 'o', 'x', '#', '%', 'W', '@'];
 
   function createGlyphAtlas(gl) {
-    const cell = 48, c = document.createElement('canvas');
+    const cell = 64, c = document.createElement('canvas');
     c.width = cell * GLYPHS.length; c.height = cell;
     const g = c.getContext('2d');
     g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height);
     g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '700 37px "IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace';
+    g.font = '700 48px "IBM Plex Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace';
     for (let i = 0; i < GLYPHS.length; i++) g.fillText(GLYPHS[i], i * cell + cell * 0.5, cell * 0.52);
-    const tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -1283,23 +1295,23 @@ body.ui-hidden .author-sign {
     varying vec4 vMeta;
     void main() {
       vec3 p = aPos;
-      float sway = aMeta.z * (0.30 + uWind * 1.25);
+      float sway = aMeta.z * (0.28 + uWind * 1.15);
       if (sway > 0.001) {
         float gust = sin(uTime * 0.56 - p.x * 0.34) * 0.5 + 0.5;
-        p.x += sin(uTime * 1.04 + p.y * 0.60 + aMeta.w) * (0.11 + gust * 0.11) * sway;
-        p.y += cos(uTime * 0.78 + p.x * 0.52 + aMeta.w) * 0.055 * sway;
-        p.z += sin(uTime * 0.85 + p.x * 0.38 + aMeta.w) * 0.075 * sway;
+        p.x += sin(uTime * 1.02 + p.y * 0.58 + aMeta.w) * (0.09 + gust * 0.09) * sway;
+        p.y += cos(uTime * 0.78 + p.x * 0.52 + aMeta.w) * 0.045 * sway;
+        p.z += sin(uTime * 0.85 + p.x * 0.38 + aMeta.w) * 0.065 * sway;
         float td = distance(p.xy, uTouchForce.xy);
-        float push = exp(-td * td * 0.15) * sway;
-        p.x += uTouchForce.z * push * 0.68;
-        p.y += uTouchForce.w * push * 0.48;
+        float push = exp(-td * td * 0.16) * sway;
+        p.x += uTouchForce.z * push * 0.65;
+        p.y += uTouchForce.w * push * 0.45;
       }
       if (aMeta.x > 3.5 && aMeta.x < 4.5) p.y += sin(uTime * 1.9 + aMeta.w) * 0.045;
       if (uMirror > 0.5) {
         float depth = max(0.0, p.y);
         p.y = -p.y;
-        p.x += sin(depth * 4.2 - uTime * (2.6 + uWind * 1.5)) * (0.042 + depth * 0.034);
-        p.x += sin(depth * 2.1 + p.z * 2.0 + uTime * 1.4) * 0.028;
+        p.x += sin(depth * 4.2 - uTime * (2.6 + uWind * 1.5)) * (0.036 + depth * 0.028);
+        p.x += sin(depth * 2.1 + p.z * 2.0 + uTime * 1.4) * 0.022;
       }
       vWorld = p;
       vNorm = normalize(vec3(aNorm.x, uMirror > 0.5 ? -aNorm.y : aNorm.y, aNorm.z));
@@ -1332,16 +1344,14 @@ body.ui-hidden .author-sign {
 
       vec3 N = normalize(vNorm);
       vec3 moonDir = normalize(vec3(0.56, 0.58, 0.59));
-      vec3 lv1 = vec3(2.55, 0.35, 0.72) - vWorld;
-      vec3 lv2 = vec3(-2.62, 1.26, 0.34) - vWorld;
-      vec3 lv3 = vec3(4.65, 0.24, -1.15) - vWorld;
-      float ld1 = length(lv1), ld2 = length(lv2), ld3 = length(lv3);
-      float flk = 0.88 + 0.12 * sin(uTime * 5.8 + vMeta.w);
-      float ll1 = flk / (1.0 + ld1 * ld1 * 0.13);
-      float ll2 = flk / (1.0 + ld2 * ld2 * 0.20);
-      float ll3 = flk / (1.0 + ld3 * ld3 * 0.22);
+      vec3 lv1 = vec3(2.35, 0.35, 0.78) - vWorld;
+      vec3 lv2 = vec3(-2.55, 1.24, 0.32) - vWorld;
+      float ld1 = length(lv1), ld2 = length(lv2);
+      float flk = 0.90 + 0.10 * sin(uTime * 5.8 + vMeta.w);
+      float ll1 = flk / (1.0 + ld1 * ld1 * 0.14);
+      float ll2 = flk / (1.0 + ld2 * ld2 * 0.22);
       float ndl = max(0.0, dot(N, moonDir));
-      float rim = pow(max(0.0, 1.0 - abs(N.z)), 1.9);
+      float rim = pow(max(0.0, 1.0 - abs(N.z)), 2.2);
       float pulseGlow = 0.0;
       if (uPulse.w > 0.01) {
         float pd = abs(distance(vWorld.xy, uPulse.xy) - uPulse.z);
@@ -1352,64 +1362,119 @@ body.ui-hidden .author-sign {
       float alpha = rev;
 
       if (mat < 0.5) {
-        float furrow = 0.5 + 0.5 * sin(vUv.x * 34.0 + sin(vUv.y * 24.0) * 2.5);
-        float moss = smoothstep(0.52, 0.90, sin(vUv.y * 14.0 + vUv.x * 9.0) * 0.5 + 0.5) * (1.0 - vUv.y);
-        col = mix(uBarkDark, uBarkLit, 0.16 + ndl * 0.66 + furrow * 0.26 + rim * 0.32);
-        col += uStone * moss * 0.16;
-        col += uLanternGlow * (max(0.0, dot(N, lv1 / max(0.05, ld1))) * ll1 * 0.52 + max(0.0, dot(N, lv2 / max(0.05, ld2))) * ll2 * 0.78);
+        // High-contrast carved bark crevices + silver moon rim
+        float furrow = pow(max(0.0, sin(vUv.x * 36.0 + sin(vUv.y * 24.0) * 2.4) * 0.5 + 0.5), 1.6);
+        col = mix(uBarkDark, uBarkLit, 0.08 + ndl * 0.62 * furrow + rim * 0.42);
+        col += uLanternGlow * max(0.0, dot(N, lv2 / max(0.05, ld2))) * ll2 * 0.85;
+        col += uLanternGlow * max(0.0, dot(N, lv1 / max(0.05, ld1))) * ll1 * 0.48;
       } else if (mat < 1.5 || (mat > 2.5 && mat < 3.5)) {
+        // Deep sculpted petal folds + glowing branching veins + bright pearlescent margins (zero flat mush!)
         float u = vUv.x, v = abs(vUv.y * 2.0 - 1.0);
-        float midrib = (1.0 - smoothstep(0.0, 0.11, v)) * (1.0 - u * 0.28);
-        float vBranch = pow(max(0.0, sin(v * 36.0 - u * 15.0 + sin(u * 10.0) * 1.4)), 7.0) * 0.58 * (1.0 - v * 0.30);
-        float vCross = pow(max(0.0, sin(u * 28.0 + v * 6.0)), 10.0) * 0.24 * u;
-        float freckle = pow(max(0.0, sin(u * 56.0 + vMeta.w * 7.0) * sin((vUv.y - 0.5) * 44.0 + vMeta.w)), 14.0) * (1.0 - u) * 0.75;
-        float edgeGlow = smoothstep(0.72, 0.99, v) * 0.54 + smoothstep(0.78, 1.0, u) * 0.46;
-        vec3 base = mix(uBlossomDeep, uBlossomMid, smoothstep(0.06, 0.64, u));
-        base = mix(base, uBlossomEdge, clamp(smoothstep(0.50, 1.0, u) * 0.82 + edgeGlow * 0.60, 0.0, 1.0));
-        base = mix(uBlossomCore, base, smoothstep(0.0, 0.26, u));
-        float lit = 0.38 + 0.46 * abs(N.z) + 0.30 * ndl + 0.25 * rim + midrib * 0.65 + vBranch + vCross + freckle * 0.40;
-        col = base * lit + uBlossomCore * (midrib * 0.50 + edgeGlow * 0.36 + pulseGlow * 0.80);
-        col += uLanternGlow * (ll1 * 0.26 + ll2 * 0.34 + ll3 * 0.16);
-        if (mat > 2.5) col *= 0.92;
+        float midrib = (1.0 - smoothstep(0.0, 0.085, v)) * (1.0 - u * 0.25);
+        float vein = pow(max(0.0, sin(v * 38.0 - u * 16.0 + sin(u * 9.0) * 1.3)), 9.0) * 0.85 * (1.0 - v * 0.22);
+        float freckle = pow(max(0.0, sin(u * 54.0 + vMeta.w * 7.0) * sin((vUv.y - 0.5) * 44.0 + vMeta.w)), 16.0) * (1.0 - u) * 0.85;
+        float outline = smoothstep(0.76, 0.99, v) * 0.82 + smoothstep(0.84, 1.0, u) * 0.72;
+        float shadeFold = 0.26 + 0.52 * smoothstep(0.10, 0.85, u) * (0.45 + 0.55 * ndl);
+        vec3 base = mix(uBlossomDeep, uBlossomMid, smoothstep(0.12, 0.66, u));
+        base = mix(base, uBlossomEdge, clamp(smoothstep(0.60, 1.0, u) * 0.78 + outline * 0.65, 0.0, 1.0));
+        // Darker crimson-plum throat with bright pale-veined midrib creates unmistakable 3D depth!
+        col = base * (shadeFold + 0.35 * rim)
+            + uBlossomCore * (midrib * 0.72 + vein * 0.42 + outline * 0.58 + freckle * 0.25 + pulseGlow * 0.85);
+        col += uLanternGlow * (ll1 * 0.24 + ll2 * 0.30);
+        if (mat > 2.5) col *= 0.86;
       } else if (mat < 2.5) {
-        float tip = smoothstep(0.42, 1.0, vUv.y);
-        col = mix(uStamen * 0.80, uStamen * 1.62, tip) + vec3(0.46) * tip;
+        float tip = smoothstep(0.38, 1.0, vUv.y);
+        col = mix(uStamen * 0.70, uStamen * 1.75, tip) + vec3(0.45) * tip;
       } else if (mat < 4.5) {
-        float rib = 0.62 + 0.38 * smoothstep(0.12, 0.42, abs(sin(vUv.x * 18.85)));
+        float rib = 0.45 + 0.55 * smoothstep(0.14, 0.42, abs(sin(vUv.x * 18.85)));
         float core = 0.88 + 0.12 * sin(uTime * 6.8 + vMeta.w);
-        col = mix(uLanternGlow, uLanternCore, (1.0 - abs(vUv.y - 0.5) * 1.8) * 0.88) * rib * core * 1.68;
+        col = mix(uLanternGlow, uLanternCore, (1.0 - abs(vUv.y - 0.5) * 1.8) * 0.90) * rib * core * 1.72;
       } else if (mat < 5.5) {
-        float grain = 0.5 + 0.5 * sin(vUv.x * 22.0 + vUv.y * 16.0);
-        col = mix(uBarkDark, uStone, 0.28 + grain * 0.30 + ndl * 0.32) + uBlossomMid * 0.15 + uLanternGlow * (ll1 * 0.30 + ll2 * 0.68);
+        float grain = 0.5 + 0.5 * sin(vUv.x * 24.0 + vUv.y * 16.0);
+        col = mix(uBarkDark, uStone, 0.22 + grain * 0.28 + ndl * 0.34) + uLanternGlow * (ll1 * 0.28 + ll2 * 0.72);
       } else if (mat < 6.5) {
         vec2 m = vUv * 2.0 - 1.0;
         float r = length(m);
-        float c1 = 0.5 + 0.5 * sin(m.x * 6.8 + m.y * 4.8) * cos(m.y * 6.1 - m.x * 3.4);
-        float c2 = 0.5 + 0.5 * sin(m.x * 14.0 - m.y * 11.0);
-        float limb = 1.0 - smoothstep(0.18, 1.02, r);
-        col = mix(uMoonRim, uMoon, limb * (0.88 - c1 * 0.22 - c2 * 0.08)) * (0.90 + limb * 0.62);
-        alpha *= 1.0 - smoothstep(0.86, 1.0, r);
+        float c1 = 0.5 + 0.5 * sin(m.x * 7.2 + m.y * 5.0) * cos(m.y * 6.4 - m.x * 3.8);
+        float c2 = 0.5 + 0.5 * sin(m.x * 16.0 - m.y * 12.0);
+        float limb = 1.0 - smoothstep(0.14, 1.02, r);
+        float edgeRing = smoothstep(0.76, 0.94, r) * (1.0 - smoothstep(0.94, 1.0, r));
+        col = mix(uMoonRim * 0.5, uMoon, limb * (0.90 - c1 * 0.34 - c2 * 0.12)) * (0.75 + limb * 0.65) + uMoon * edgeRing * 0.55;
+        alpha *= 1.0 - smoothstep(0.88, 1.0, r);
       } else if (mat < 7.5) {
         float band = sin(vUv.y * 3.14159);
-        float silk = pow(max(0.0, sin(vUv.x * 20.0 - uTime * 0.55 + vMeta.w + sin(vUv.y * 8.0) * 1.8)), 3.0);
-        col = uMist * (band * band * (0.20 + silk * 0.52));
-        alpha *= band * band * 0.40;
+        float silk = pow(max(0.0, sin(vUv.x * 20.0 - uTime * 0.55 + vMeta.w + sin(vUv.y * 8.0) * 1.8)), 4.0);
+        col = uMist * (band * band * (0.14 + silk * 0.45));
+        alpha *= band * band * 0.34;
       } else if (mat < 8.5) {
         float stoneG = 0.5 + 0.5 * sin(vUv.x * 28.0) * cos(vUv.y * 22.0);
-        col = uStone * (0.36 + ndl * 0.56 + stoneG * 0.18 + rim * 0.24) + uLanternGlow * ll2 * 0.88;
+        col = uStone * (0.30 + ndl * 0.58 + stoneG * 0.18 + rim * 0.28) + uLanternGlow * ll2 * 0.88;
       } else {
-        // Distant moonlit vermilion Torii gate lacquer
-        float sheen = 0.45 + 0.55 * ndl + rim * 0.36;
-        col = uTorii * sheen + uMoonRim * rim * 0.22 + uLanternGlow * ll3 * 0.45;
+        float sheen = 0.36 + 0.64 * ndl + rim * 0.42;
+        col = uTorii * sheen + uMoonRim * rim * 0.28;
       }
 
       if (uMirror > 0.5) {
-        float fade = exp(-abs(vWorld.y) * 0.35);
-        col *= fade * 0.76;
+        float fade = exp(-abs(vWorld.y) * 0.34);
+        col *= fade * 0.72;
         alpha *= fade;
       }
-      col += uBlossomCore * pulseGlow * 0.34;
+      col += uBlossomCore * pulseGlow * 0.28;
       gl_FragColor = vec4(col * rev, alpha);
+    }
+  `;
+
+  // Real 3D animated Koi fish with hexagonal glowing scales & translucent ribbed veil fins!
+  const VS_KOI = `
+    precision mediump float;
+    attribute vec3 aPos;
+    attribute vec3 aNorm;
+    attribute vec2 aUv;
+    attribute float aPart;
+    uniform mat4 uMVP;
+    uniform float uTime;
+    uniform float uAngle;
+    uniform vec3 uCenter;
+    uniform float uScale;
+    varying vec2 vUv;
+    varying float vPart;
+    varying vec3 vNorm;
+    void main() {
+      vec3 p = aPos;
+      float tailT = clamp((0.5 - p.x / 1.85), 0.0, 1.0);
+      float wag = sin(uTime * 5.4 - tailT * 4.8) * tailT * tailT * (aPart > 0.5 ? 0.38 : 0.26);
+      p.z += wag;
+      float ca = cos(uAngle), sa = sin(uAngle);
+      vec3 rotP = vec3(p.x * ca - p.z * sa, p.y, p.x * sa + p.z * ca) * uScale + uCenter;
+      vNorm = normalize(vec3(aNorm.x * ca - aNorm.z * sa, aNorm.y, aNorm.x * sa + aNorm.z * ca));
+      vUv = aUv; vPart = aPart;
+      gl_Position = uMVP * vec4(rotP, 1.0);
+    }
+  `;
+  const FS_KOI = `
+    precision mediump float;
+    varying vec2 vUv;
+    varying float vPart;
+    varying vec3 vNorm;
+    uniform vec3 uColor;
+    uniform float uIntro;
+    void main() {
+      float rev = smoothstep(0.45, 0.78, uIntro);
+      if (rev <= 0.01) discard;
+      if (vPart < 0.5) {
+        // Overlapping diamond koi scale lattice
+        float sx = abs(sin(vUv.x * 48.0));
+        float sy = abs(sin((vUv.y + floor(vUv.x * 15.3) * 0.5) * 32.0));
+        float scalePat = smoothstep(0.15, 0.72, sx * sy);
+        float rim = pow(max(0.0, 1.0 - abs(vNorm.y)), 1.6);
+        vec3 col = uColor * (0.28 + scalePat * 0.68 + rim * 0.45) + vec3(0.28) * pow(scalePat, 4.0);
+        gl_FragColor = vec4(col * rev, rev * 0.92);
+      } else {
+        // Translucent silk fin with radiating fin rays!
+        float rays = 0.35 + 0.65 * pow(max(0.0, sin(vUv.y * 42.0)), 4.0);
+        float fade = 1.0 - smoothstep(0.15, 1.0, vUv.x) * 0.55;
+        gl_FragColor = vec4(uColor * (rays * fade * 1.15), rev * fade * 0.65);
+      }
     }
   `;
 
@@ -1429,17 +1494,18 @@ body.ui-hidden .author-sign {
     uniform float uTime;
     uniform float uStars;
     uniform float uWaterY;
-    uniform float uMoonX, uLant1X, uLant2X, uLant3X;
+    uniform float uMoonX, uLant1X, uLant2X;
     uniform vec3 uSkyTop, uSkyHorizon, uWaterDeep, uMoonRim, uLanternGlow, uStarCol;
     uniform vec2 uPointer;
     uniform vec4 uPulse;
     uniform vec4 uRip0, uRip1, uRip2, uRip3;
 
     float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+    float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
 
     float rippleWave(vec2 uv, vec4 rp, float aspect) {
       if (rp.w <= 0.005) return 0.0;
-      vec2 d = uv - rp.xy; d.x *= aspect; d.y *= 2.4;
+      vec2 d = uv - rp.xy; d.x *= aspect; d.y *= 2.3;
       float dist = length(d);
       return exp(-(dist - rp.z) * (dist - rp.z) * 1450.0) * rp.w;
     }
@@ -1448,6 +1514,7 @@ body.ui-hidden .author-sign {
       vec2 cellId = floor(vUv * uGrid);
       vec2 cellUv = (cellId + 0.5) / uGrid;
       vec2 local = fract(vUv * uGrid);
+      vec2 stepUv = 1.0 / uGrid;
       float aspect = uGrid.x / max(1.0, uGrid.y);
 
       float ripSum = 0.0;
@@ -1456,62 +1523,68 @@ body.ui-hidden .author-sign {
         ripSum = rippleWave(cellUv, uRip0, aspect) + rippleWave(cellUv, uRip1, aspect)
                + rippleWave(cellUv, uRip2, aspect) + rippleWave(cellUv, uRip3, aspect);
         float wt = (uWaterY - vUv.y) / max(0.01, uWaterY);
-        sampleUv.x += sin(cellId.y * 0.85 - uTime * 2.8) * (0.002 + wt * 0.004) + ripSum * 0.013;
+        sampleUv.x += sin(cellId.y * 0.85 - uTime * 2.8) * (0.002 + wt * 0.004) + ripSum * 0.014;
       }
 
       vec3 bg = vUv.y >= uWaterY
         ? mix(uSkyHorizon, uSkyTop, smoothstep(uWaterY, 1.0, vUv.y))
-        : mix(uWaterDeep, uSkyHorizon * 0.84, smoothstep(0.0, uWaterY, vUv.y));
+        : mix(uWaterDeep, uSkyHorizon * 0.82, smoothstep(0.0, uWaterY, vUv.y));
 
+      // Sobel edge-luminance sharpening directly from full-res sceneFBO!
       vec3 samp = texture2D(uScene, clamp(sampleUv, 0.0, 1.0)).rgb;
-      float lum = dot(samp, vec3(0.299, 0.587, 0.114));
+      float lumC = luma(samp);
+      float lumR = luma(texture2D(uScene, clamp(sampleUv + vec2(stepUv.x, 0.0), 0.0, 1.0)).rgb);
+      float lumL = luma(texture2D(uScene, clamp(sampleUv - vec2(stepUv.x, 0.0), 0.0, 1.0)).rgb);
+      float lumU = luma(texture2D(uScene, clamp(sampleUv + vec2(0.0, stepUv.y), 0.0, 1.0)).rgb);
+      float lumD = luma(texture2D(uScene, clamp(sampleUv - vec2(0.0, stepUv.y), 0.0, 1.0)).rgb);
+      float edge = clamp((abs(lumR - lumL) + abs(lumU - lumD)) * 1.45, 0.0, 1.0);
+      float lum = lumC + edge * 0.34;
+      samp += samp * edge * 0.45;
 
-      if (uStars > 0.5 && vUv.y > uWaterY + 0.03 && lum < 0.08) {
+      if (uStars > 0.5 && vUv.y > uWaterY + 0.02 && lum < 0.06) {
         float h = hash(cellId);
-        if (h > 0.989) {
-          float tw = 0.42 + 0.58 * sin(uTime * (1.2 + fract(h * 19.0) * 2.5) + h * 45.0);
-          samp += uStarCol * (0.48 + 0.55 * tw);
-          lum = max(lum, 0.50 * tw);
+        if (h > 0.990) {
+          float tw = 0.40 + 0.60 * sin(uTime * (1.2 + fract(h * 19.0) * 2.5) + h * 45.0);
+          samp += uStarCol * (0.48 + 0.58 * tw);
+          lum = max(lum, 0.52 * tw);
         }
       }
 
       if (vUv.y < uWaterY) {
         float wt = (uWaterY - vUv.y) / max(0.01, uWaterY);
-        float wave = sin(cellId.y * 0.82 - uTime * 2.5) * 0.022 + sin(cellId.x * 0.35 + uTime * 1.4) * 0.012;
-        float horizon = 1.0 - smoothstep(0.0, 0.016, abs(vUv.y - uWaterY));
-        float md = (vUv.x - uMoonX + wave) / (0.024 + wt * 0.085);
-        float l1d = (vUv.x - uLant1X + wave * 0.7) / (0.016 + wt * 0.048);
-        float l2d = (vUv.x - uLant2X + wave * 0.6) / (0.012 + wt * 0.032);
-        float l3d = (vUv.x - uLant3X + wave * 0.5) / (0.009 + wt * 0.024);
-        float sh = 0.5 + 0.5 * sin(cellId.y * 2.0 - uTime * 3.6 + cellId.x * 0.45);
-        float micro = 0.5 + 0.5 * sin(cellId.y * 4.4 + uTime * 2.3 - cellId.x * 0.85);
-        samp += uMoonRim * exp(-md * md) * sh * (1.0 - wt * 0.42) * 0.64;
-        samp += uLanternGlow * exp(-l1d * l1d) * (0.55 + 0.45 * sh) * (1.0 - wt * 0.50) * 0.80;
-        samp += uLanternGlow * exp(-l2d * l2d) * (0.50 + 0.50 * sh) * (1.0 - wt * 0.54) * 0.56;
-        samp += uLanternGlow * exp(-l3d * l3d) * (0.48 + 0.52 * sh) * (1.0 - wt * 0.58) * 0.42;
-        samp += uMoonRim * horizon * (0.30 + 0.22 * micro);
+        float wave = sin(cellId.y * 0.85 - uTime * 2.5) * 0.020 + sin(cellId.x * 0.36 + uTime * 1.4) * 0.010;
+        float horizon = 1.0 - smoothstep(0.0, 0.014, abs(vUv.y - uWaterY));
+        float md = (vUv.x - uMoonX + wave) / (0.022 + wt * 0.075);
+        float l1d = (vUv.x - uLant1X + wave * 0.7) / (0.015 + wt * 0.044);
+        float l2d = (vUv.x - uLant2X + wave * 0.6) / (0.010 + wt * 0.028);
+        float sh = 0.5 + 0.5 * sin(cellId.y * 2.1 - uTime * 3.6 + cellId.x * 0.48);
+        samp += uMoonRim * exp(-md * md) * sh * (1.0 - wt * 0.42) * 0.58;
+        samp += uLanternGlow * exp(-l1d * l1d) * (0.55 + 0.45 * sh) * (1.0 - wt * 0.50) * 0.78;
+        samp += uLanternGlow * exp(-l2d * l2d) * (0.50 + 0.50 * sh) * (1.0 - wt * 0.54) * 0.52;
+        samp += uMoonRim * horizon * 0.28;
         samp += uStarCol * ripSum * 0.96;
-        lum = max(lum, dot(samp, vec3(0.299, 0.587, 0.114)));
+        lum = max(lum, luma(samp));
       }
 
       float pd = distance(vUv, uPointer);
-      float ph = exp(-pd * pd * 68.0) * 0.22;
+      float ph = exp(-pd * pd * 68.0) * 0.20;
       samp += mix(uMoonRim, uLanternGlow, 0.35) * ph;
-      lum += ph * 0.88;
+      lum += ph * 0.85;
 
       if (uPulse.w > 0.01) {
         float rd = abs(distance(vUv, uPulse.xy) - uPulse.z);
-        float ring = (1.0 - smoothstep(0.0, 0.022, rd)) * uPulse.w;
+        float ring = (1.0 - smoothstep(0.0, 0.018, rd)) * uPulse.w;
         samp += uStarCol * ring * 1.0;
         lum += ring * 1.0;
       }
 
-      float q = clamp(pow(max(0.0, lum), 0.75), 0.0, 0.999);
+      // Shadow-preserving contrast curve (pow 1.18) -> razor-sharp dark gaps & diamond-art sparkle!
+      float q = clamp(pow(max(0.0, lum), 1.18), 0.0, 0.999);
       float gi = floor(q * 16.0);
-      float gMask = texture2D(uAtlas, vec2((gi + clamp(local.x, 0.05, 0.95)) / 16.0, 1.0 - clamp(local.y, 0.05, 0.95))).r;
+      float gMask = texture2D(uAtlas, vec2((gi + clamp(local.x, 0.04, 0.96)) / 16.0, 1.0 - clamp(local.y, 0.04, 0.96))).r;
 
-      vec3 boosted = samp * 1.62 + vec3(pow(max(0.0, lum), 2.8) * 0.30);
-      gl_FragColor = vec4(bg + boosted * (gMask * 1.42 + 0.04), 1.0);
+      vec3 finalCol = bg + samp * (gMask * 1.72 + 0.028);
+      gl_FragColor = vec4(finalCol, 1.0);
     }
   `;
 
@@ -1525,7 +1598,7 @@ body.ui-hidden .author-sign {
       vec3 c = texture2D(uTex, uv).rgb;
       if (uExtract > 0.5) {
         float l = dot(c, vec3(0.299, 0.587, 0.114));
-        c *= smoothstep(0.24, 0.86, l);
+        c *= smoothstep(0.42, 0.94, l);
       }
       return c;
     }
@@ -1550,47 +1623,45 @@ body.ui-hidden .author-sign {
       vec3 base = texture2D(uAscii, vUv).rgb;
       vec3 b1 = texture2D(uBloomTight, vUv).rgb;
       vec3 b2 = texture2D(uBloomWide, vUv).rgb;
-      vec3 col = base + (b1 * 0.92 + b2 * 0.72) * uGlow;
-      // Subtle ACES-inspired filmic shoulder for luminous porcelain highlights
+      vec3 col = base + (b1 * 0.52 + b2 * 0.30) * uGlow;
       col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
-      float vig = 1.0 - smoothstep(0.46, 0.99, distance(vUv, vec2(0.5, 0.48)));
-      col *= (0.78 + 0.22 * vig);
-      gl_FragColor = vec4(pow(max(col, vec3(0.0)), vec3(0.95)), 1.0);
+      float vig = 1.0 - smoothstep(0.48, 0.99, distance(vUv, vec2(0.5, 0.48)));
+      col *= (0.80 + 0.20 * vig);
+      gl_FragColor = vec4(pow(max(col, vec3(0.0)), vec3(0.96)), 1.0);
     }
   `;
 
-  window.SakuraV5._GLCore = { createGlyphAtlas, createProgram, createFBO, destroyFBO, VS_SCENE, FS_SCENE, VS_QUAD, FS_ASCII, FS_BLUR, FS_COMP };
+  window.SakuraV6._GLCore = { createGlyphAtlas, createProgram, createFBO, destroyFBO, VS_SCENE, FS_SCENE, VS_KOI, FS_KOI, VS_QUAD, FS_ASCII, FS_BLUR, FS_COMP };
 })();
 
-/* WebGL1 v5 micro-ASCII engine (by dont) — Part 2: loop, 3D koi fins, hold-vortex */
+/* WebGL1 v6 engine (by dont) — Part 2: full-res Sobel pipeline, 3D koi, pinch/wheel zoom */
 (function () {
-  const G = window.SakuraV5._GLCore, Pal = window.SakuraV5.Palettes, MeshMod = window.SakuraV5.Mesh;
-  const VS_PTS = `precision mediump float; attribute vec3 aPos; attribute vec3 aCol; attribute float aSize; uniform mat4 uMVP; uniform float uScale; varying vec3 vCol; void main() { vCol = aCol; vec4 c = uMVP * vec4(aPos, 1.0); gl_Position = c; gl_PointSize = max(1.5, aSize * uScale / max(1.0, c.w)); }`;
-  const FS_PTS = `precision mediump float; varying vec3 vCol; void main() { float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard; float a = pow(1.0 - r, 1.55); gl_FragColor = vec4(vCol * a, a); }`;
+  const G = window.SakuraV6._GLCore, Pal = window.SakuraV6.Palettes, MeshMod = window.SakuraV6.Mesh;
+  const VS_PTS = `precision mediump float; attribute vec3 aPos; attribute vec3 aCol; attribute float aSize; uniform mat4 uMVP; uniform float uScale; varying vec3 vCol; void main() { vCol = aCol; vec4 c = uMVP * vec4(aPos, 1.0); gl_Position = c; gl_PointSize = max(1.8, aSize * uScale / max(1.0, c.w)); }`;
+  const FS_PTS = `precision mediump float; varying vec3 vCol; void main() { float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard; float a = pow(1.0 - r, 1.6); gl_FragColor = vec4(vCol * a, a); }`;
 
-  function mat4Perspective(fov, asp, n, f) { const k = 1 / Math.tan(fov * 0.5), nf = 1 / (n - f); return new Float32Array([k / asp, 0, 0, 0, 0, k, 0, 0, 0, 0, (f + n) * nf, -1, 0, 0, 2 * f * n * nf, 0]); }
-  function mat4LookAt(e, t, u) {
+  function mPersp(fov, asp, n, f) { const k = 1 / Math.tan(fov * 0.5), nf = 1 / (n - f); return new Float32Array([k / asp, 0, 0, 0, 0, k, 0, 0, 0, 0, (f + n) * nf, -1, 0, 0, 2 * f * n * nf, 0]); }
+  function mLook(e, t, u) {
     let zx = e[0] - t[0], zy = e[1] - t[1], zz = e[2] - t[2], l = Math.hypot(zx, zy, zz) || 1; zx /= l; zy /= l; zz /= l;
     let xx = u[1] * zz - u[2] * zy, xy = u[2] * zx - u[0] * zz, xz = u[0] * zy - u[1] * zx; l = Math.hypot(xx, xy, xz) || 1; xx /= l; xy /= l; xz /= l;
     const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
     return new Float32Array([xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0, -(xx * e[0] + xy * e[1] + xz * e[2]), -(yx * e[0] + yy * e[1] + yz * e[2]), -(zx * e[0] + zy * e[1] + zz * e[2]), 1]);
   }
-  function mat4Mul(a, b) {
+  function mMul(a, b) {
     const o = new Float32Array(16);
     for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) o[j * 4 + i] = a[i] * b[j * 4] + a[4 + i] * b[j * 4 + 1] + a[8 + i] * b[j * 4 + 2] + a[12 + i] * b[j * 4 + 3];
     return o;
   }
-  function projX(m, p) {
-    const cw = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15], cx = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12];
-    return Math.max(0.02, Math.min(0.98, (cx / Math.max(0.001, cw)) * 0.5 + 0.5));
-  }
+  function projX(m, p) { const cw = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return Math.max(0.02, Math.min(0.98, ((m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / Math.max(0.001, cw)) * 0.5 + 0.5)); }
 
   function createRenderer(canvas, msgCanvas, getState) {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' }) || canvas.getContext('experimental-webgl', { alpha: false });
     if (!gl) return null;
     const msgCtx = msgCanvas ? msgCanvas.getContext('2d') : null;
-    const maxTex = Math.min(1280, gl.getParameter(gl.MAX_TEXTURE_SIZE) || 1024);
+    const maxTex = Math.min(1440, gl.getParameter(gl.MAX_TEXTURE_SIZE) || 1024);
+
     const progScene = G.createProgram(gl, G.VS_SCENE, G.FS_SCENE, 'SCENE');
+    const progKoi = G.createProgram(gl, G.VS_KOI, G.FS_KOI, 'KOI');
     const progPts = G.createProgram(gl, VS_PTS, FS_PTS, 'PTS');
     const progAscii = G.createProgram(gl, G.VS_QUAD, G.FS_ASCII, 'ASCII');
     const progBlur = G.createProgram(gl, G.VS_QUAD, G.FS_BLUR, 'BLUR');
@@ -1603,32 +1674,37 @@ body.ui-hidden .author-sign {
       const ibo = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, b.indices, gl.STATIC_DRAW);
       return { vbo, ibo, indexCount: b.indexCount };
     });
+    const koiVbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, koiVbo); gl.bufferData(gl.ARRAY_BUFFER, mesh.koiMesh.vertices, gl.STATIC_DRAW);
+    const koiIbo = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, koiIbo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.koiMesh.indices, gl.STATIC_DRAW);
     const quadBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const MAX_PTS = 1080, ptData = new Float32Array(MAX_PTS * 7), ptBuf = gl.createBuffer();
+    const MAX_PTS = 860, ptData = new Float32Array(MAX_PTS * 7), ptBuf = gl.createBuffer();
 
     const uLoc = (p, ns) => { const m = {}; ns.forEach((n) => { m[n] = gl.getUniformLocation(p, n); }); return m; };
     const aScene = { pos: gl.getAttribLocation(progScene, 'aPos'), norm: gl.getAttribLocation(progScene, 'aNorm'), uv: gl.getAttribLocation(progScene, 'aUv'), meta: gl.getAttribLocation(progScene, 'aMeta') };
     const uScene = uLoc(progScene, ['uMVP', 'uTime', 'uWind', 'uMirror', 'uIntro', 'uPulse', 'uTouchForce', 'uBarkDark', 'uBarkLit', 'uStone', 'uTorii', 'uBlossomCore', 'uBlossomDeep', 'uBlossomMid', 'uBlossomEdge', 'uStamen', 'uMoon', 'uMoonRim', 'uLanternCore', 'uLanternGlow', 'uMist']);
+    const aKoi = { pos: gl.getAttribLocation(progKoi, 'aPos'), norm: gl.getAttribLocation(progKoi, 'aNorm'), uv: gl.getAttribLocation(progKoi, 'aUv'), part: gl.getAttribLocation(progKoi, 'aPart') };
+    const uKoi = uLoc(progKoi, ['uMVP', 'uTime', 'uAngle', 'uCenter', 'uScale', 'uColor', 'uIntro']);
     const aPts = { pos: gl.getAttribLocation(progPts, 'aPos'), col: gl.getAttribLocation(progPts, 'aCol'), size: gl.getAttribLocation(progPts, 'aSize') };
     const uPts = uLoc(progPts, ['uMVP', 'uScale']);
-    const uAscii = uLoc(progAscii, ['uScene', 'uAtlas', 'uGrid', 'uTime', 'uStars', 'uWaterY', 'uMoonX', 'uLant1X', 'uLant2X', 'uLant3X', 'uSkyTop', 'uSkyHorizon', 'uWaterDeep', 'uMoonRim', 'uLanternGlow', 'uStarCol', 'uPointer', 'uPulse', 'uRip0', 'uRip1', 'uRip2', 'uRip3']);
+    const uAscii = uLoc(progAscii, ['uScene', 'uAtlas', 'uGrid', 'uTime', 'uStars', 'uWaterY', 'uMoonX', 'uLant1X', 'uLant2X', 'uSkyTop', 'uSkyHorizon', 'uWaterDeep', 'uMoonRim', 'uLanternGlow', 'uStarCol', 'uPointer', 'uPulse', 'uRip0', 'uRip1', 'uRip2', 'uRip3']);
     const uBlur = uLoc(progBlur, ['uTex', 'uDir', 'uExtract']);
     const uComp = uLoc(progComp, ['uAscii', 'uBloomTight', 'uBloomWide', 'uGlow']);
     const aQA = gl.getAttribLocation(progAscii, 'aPos'), aQB = gl.getAttribLocation(progBlur, 'aPos'), aQC = gl.getAttribLocation(progComp, 'aPos');
 
-    let w = 1, h = 1, dpr = 1, cols = 240, rows = 130, lastDensity = -1, sceneFBO = null, asciiFBO = null, bT1 = null, bT2 = null, bW1 = null, bW2 = null;
+    let w = 1, h = 1, dpr = 1, cols = 160, rows = 100, lastDensity = -1, sceneFBO = null, asciiFBO = null, bT1 = null, bT2 = null, bW1 = null, bW2 = null;
     let rafId = 0, lastTs = 0, elapsed = 0, introElapsed = 0, palId = '', palCur = null, palTgt = null, shootTimer = 4.5, shoot = null, ripIdx = 0;
     const ptr = { x: 0.5, y: 0.5, wx: 0, wy: 2.5, vx: 0, vy: 0, sx: 0, sy: 0, active: false, down: false, holdSec: 0 };
+    const zoom = { cur: 1.0, tgt: 1.0 };
     const pulse = { x: 0.5, y: 0.5, wx: 0, wy: 2.8, r: 0, w: 0 };
     const ripples = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
     const petals = [], flies = [], sparks = [], koiAng = [0.2, Math.PI + 0.2], anc = mesh.blossomAnchors;
 
     const mkPetal = (init) => {
       const a = anc.length ? anc[Math.floor(Math.random() * anc.length)] : [0, 3.5, 0];
-      return { x: init ? (Math.random() - 0.48) * 14 : a[0] + (Math.random() - 0.5) * 1.5, y: init ? Math.random() * 6.0 : a[1], z: init ? (Math.random() - 0.5) * 3.2 : a[2], vx: (Math.random() - 0.2) * 0.4, vy: -(0.30 + Math.random() * 0.52), ph: Math.random() * 6.28, sz: 1.7 + Math.random() * 2.2 };
+      return { x: init ? (Math.random() - 0.48) * 13 : a[0] + (Math.random() - 0.5) * 1.4, y: init ? Math.random() * 5.8 : a[1], z: init ? (Math.random() - 0.5) * 3.0 : a[2], vx: (Math.random() - 0.2) * 0.4, vy: -(0.32 + Math.random() * 0.52), ph: Math.random() * 6.28, sz: 1.6 + Math.random() * 2.1 };
     };
-    for (let i = 0; i < 300; i++) petals.push(mkPetal(true));
-    for (let i = 0; i < 70; i++) flies.push({ x: (Math.random() - 0.5) * 12, y: 0.22 + Math.random() * 4.6, z: (Math.random() - 0.5) * 2.8, ph: Math.random() * 6.28, sp: 0.6 + Math.random() * 1.25 });
+    for (let i = 0; i < 220; i++) petals.push(mkPetal(true));
+    for (let i = 0; i < 55; i++) flies.push({ x: (Math.random() - 0.5) * 11, y: 0.22 + Math.random() * 4.5, z: (Math.random() - 0.5) * 2.6, ph: Math.random() * 6.28, sp: 0.6 + Math.random() * 1.25 });
 
     const pKeys = ['skyTop', 'skyHorizon', 'waterDeep', 'barkDark', 'barkLit', 'blossomCore', 'blossomDeep', 'blossomMid', 'blossomEdge', 'stamen', 'moon', 'moonRim', 'lanternCore', 'lanternGlow', 'mist', 'star', 'koiA', 'koiB', 'stone', 'torii'];
     function setPal(id, instant) {
@@ -1639,15 +1715,15 @@ body.ui-hidden .author-sign {
     }
     const addRipple = (nx, ny, s) => { ripples[ripIdx] = [nx, 1 - ny, 0.004, s]; ripIdx = (ripIdx + 1) % 4; };
     function burst(nx, ny, cnt) {
-      const wx = (nx - 0.5) * 12.2, wy = (0.7 - ny) * 6.9;
-      if (ny > 0.65) { addRipple(nx, ny, 1.0); setTimeout(() => addRipple(nx, ny, 0.72), 160); }
-      else if (ny < 0.28 && !shoot) shoot = { x: -7 + nx * 10, y: 5.6 - ny * 2.4, z: -2.8, vx: 6.4, vy: -2.0, life: 1.0 };
+      const wx = (nx - 0.5) * 10.6, wy = (0.68 - ny) * 6.2;
+      if (ny > 0.64) { addRipple(nx, ny, 1.0); setTimeout(() => addRipple(nx, ny, 0.70), 160); }
+      else if (ny < 0.28 && !shoot) shoot = { x: -6 + nx * 9, y: 5.5 - ny * 2.2, z: -2.8, vx: 6.4, vy: -2.0, life: 1.0 };
       pulse.x = nx; pulse.y = 1 - ny; pulse.wx = wx; pulse.wy = wy; pulse.r = 0.01; pulse.w = 1.0;
-      for (let i = 0; i < (cnt || 84); i++) {
-        const a = Math.random() * Math.PI * 2, sp = 0.9 + Math.random() * 3.8;
-        sparks.push({ x: wx, y: Math.max(0.08, wy), z: 0.5 + (Math.random() - 0.5) * 1.4, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp + 0.95, vz: (Math.random() - 0.5) * 1.5, life: 1, decay: 0.4 + Math.random() * 0.48, sz: 2.0 + Math.random() * 3.1, gold: Math.random() > 0.46 });
+      for (let i = 0; i < (cnt || 76); i++) {
+        const a = Math.random() * Math.PI * 2, sp = 0.9 + Math.random() * 3.5;
+        sparks.push({ x: wx, y: Math.max(0.08, wy), z: 0.6 + (Math.random() - 0.5) * 1.4, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp + 0.9, vz: (Math.random() - 0.5) * 1.4, life: 1, decay: 0.42 + Math.random() * 0.48, sz: 1.9 + Math.random() * 2.8, gold: Math.random() > 0.45 });
       }
-      if (sparks.length > 440) sparks.splice(0, sparks.length - 440);
+      if (sparks.length > 360) sparks.splice(0, sparks.length - 360);
     }
 
     function resize(force) {
@@ -1655,12 +1731,14 @@ body.ui-hidden .author-sign {
       w = Math.max(1, Math.round(r.width || window.innerWidth)); h = Math.max(1, Math.round(r.height || window.innerHeight));
       dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       if (msgCanvas) { msgCanvas.width = canvas.width; msgCanvas.height = canvas.height; }
-      const cellPx = Math.max(2.5, (w < 560 ? 3.4 : w < 1080 ? 3.8 : 4.1) / Math.pow(state.density / 100, 0.58));
-      cols = Math.max(108, Math.min(440, Math.floor(w / cellPx))); rows = Math.max(82, Math.min(270, Math.floor(h / (cellPx * 1.12))));
+      // Readable crisp diamond-art cell pitch (~3.8-6.2px) so EVERY single ASCII glyph shines cleanly!
+      const cellPx = Math.max(3.6, (w < 560 ? 4.4 : w < 1080 ? 5.0 : 5.4) / Math.pow(state.density / 100, 0.52));
+      cols = Math.max(76, Math.min(280, Math.floor(w / cellPx))); rows = Math.max(60, Math.min(220, Math.floor(h / (cellPx * 1.08))));
       if (!force && lastDensity === state.density && asciiFBO && asciiFBO.w === canvas.width && asciiFBO.h === canvas.height) return;
       lastDensity = state.density;
       [sceneFBO, asciiFBO, bT1, bT2, bW1, bW2].forEach((f) => G.destroyFBO(gl, f));
-      sceneFBO = G.createFBO(gl, Math.min(maxTex, cols * 2), Math.min(maxTex, rows * 2), true);
+      // FULL-RES sceneFBO so Sobel edge-sharpening extracts laser-sharp veins, petals & scales!
+      sceneFBO = G.createFBO(gl, Math.min(maxTex, canvas.width), Math.min(maxTex, canvas.height), true);
       asciiFBO = G.createFBO(gl, canvas.width, canvas.height, false);
       const tw = Math.max(128, Math.floor(canvas.width * 0.5)), th = Math.max(128, Math.floor(canvas.height * 0.5));
       bT1 = G.createFBO(gl, tw, th, false); bT2 = G.createFBO(gl, tw, th, false);
@@ -1675,11 +1753,11 @@ body.ui-hidden .author-sign {
       msgCtx.setTransform(dpr, 0, 0, dpr, 0, 0); msgCtx.clearRect(0, 0, w, h);
       const txt = (state.message || '').trim().slice(0, 32); if (!txt) return;
       const a = Math.max(0, Math.min(1, (introProg - 0.65) / 0.25)); if (a <= 0.01) return;
-      const c = palCur, fsz = Math.max(18, Math.min(36, w * 0.036)), mx = w * (w < 640 ? 0.5 : 0.68), my = h * (w < 640 ? 0.58 : 0.50);
+      const c = palCur, fsz = Math.max(18, Math.min(34, w * 0.036)), mx = w * (w < 640 ? 0.5 : 0.68), my = h * (w < 640 ? 0.58 : 0.50);
       msgCtx.font = `500 ${fsz.toFixed(1)}px "Golos Text", sans-serif`; msgCtx.textAlign = 'center'; msgCtx.textBaseline = 'middle';
-      msgCtx.save(); msgCtx.globalAlpha = a * (0.85 + 0.15 * Math.sin(elapsed * 1.9));
+      msgCtx.save(); msgCtx.globalAlpha = a * (0.86 + 0.14 * Math.sin(elapsed * 1.9));
       msgCtx.shadowColor = `rgba(${Math.round(c.blossomMid[0] * 255)},${Math.round(c.blossomMid[1] * 255)},${Math.round(c.blossomMid[2] * 255)},0.75)`;
-      msgCtx.shadowBlur = 14 * (state.glow / 85); msgCtx.fillStyle = `rgb(${Math.round(c.blossomCore[0] * 255)},${Math.round(c.blossomCore[1] * 255)},${Math.round(c.blossomCore[2] * 255)})`;
+      msgCtx.shadowBlur = 12 * (state.glow / 85); msgCtx.fillStyle = `rgb(${Math.round(c.blossomCore[0] * 255)},${Math.round(c.blossomCore[1] * 255)},${Math.round(c.blossomCore[2] * 255)})`;
       msgCtx.fillText(txt, mx, my); msgCtx.globalAlpha = a * 0.2; msgCtx.translate(mx, h * 0.80); msgCtx.scale(1, -0.52); msgCtx.fillText(txt, 0, 0); msgCtx.restore();
     }
 
@@ -1688,25 +1766,29 @@ body.ui-hidden .author-sign {
       const state = getState(), dt = Math.min(lastTs ? (ts - lastTs) / 1000 : 1 / 60, 0.05); lastTs = ts;
       const red = state.reducedMotion, simDt = dt * (red ? 0.2 : state.speed);
       elapsed += simDt; introElapsed = red ? 10 : introElapsed + dt;
-      const introProg = Math.min(1, introElapsed / 3.6), wind = (state.wind / 100) * (0.72 + 0.28 * Math.sin(elapsed * 0.42));
+      const introProg = Math.min(1, introElapsed / 3.4), wind = (state.wind / 100) * (0.72 + 0.28 * Math.sin(elapsed * 0.42));
       if (state.palette !== palId) setPal(state.palette, false);
       const ma = Math.min(1, dt * 4.5); pKeys.forEach((k) => { for (let i = 0; i < 3; i++) palCur[k][i] += (palTgt[k][i] - palCur[k][i]) * ma; });
       if (ptr.down) ptr.holdSec = Math.min(2.5, ptr.holdSec + dt);
-      ptr.sx += ((ptr.active ? (ptr.x - 0.5) * 2 : Math.sin(elapsed * 0.16) * 0.28) - ptr.sx) * Math.min(1, dt * 3.0);
-      ptr.sy += ((ptr.active ? (ptr.y - 0.5) * 2 : Math.cos(elapsed * 0.14) * 0.12) - ptr.sy) * Math.min(1, dt * 3.0);
+      zoom.cur += (zoom.tgt - zoom.cur) * Math.min(1, dt * 6.5);
+      ptr.sx += ((ptr.active ? (ptr.x - 0.5) * 2 : Math.sin(elapsed * 0.16) * 0.24) - ptr.sx) * Math.min(1, dt * 3.0);
+      ptr.sy += ((ptr.active ? (ptr.y - 0.5) * 2 : Math.cos(elapsed * 0.14) * 0.10) - ptr.sy) * Math.min(1, dt * 3.0);
       ptr.vx *= Math.pow(0.05, dt); ptr.vy *= Math.pow(0.05, dt);
       if (pulse.w > 0.005) { pulse.r += dt * 0.58; pulse.w -= dt * 0.70; } else pulse.w = 0;
       for (let i = 0; i < 4; i++) if (ripples[i][3] > 0.005) { ripples[i][2] += dt * 0.26; ripples[i][3] -= dt * 0.42; } else ripples[i][3] = 0;
 
+      // Closer, bold cinematic framing so flowers & veins fill the frame!
       const isPort = w < h * 0.92;
-      const mvp = mat4Mul(mat4Perspective(isPort ? 0.78 : 0.66, w / h, 0.5, 50), mat4LookAt([(isPort ? -0.3 : -0.05) + ptr.sx * 1.75, (isPort ? 2.55 : 2.38) - ptr.sy * 0.85, isPort ? 16.2 : 12.8], [isPort ? -0.45 : -0.05, 1.9, 0], [0, 1, 0]));
+      const baseZ = isPort ? 12.2 : 10.6;
+      const tgt = [isPort ? -0.65 : -0.35, isPort ? 2.85 : 2.35, 0.4];
+      const mvp = mMul(mPersp(isPort ? 0.72 : 0.64, w / h, 0.5, 48), mLook([tgt[0] + ptr.sx * 1.45, tgt[1] + 0.35 - ptr.sy * 0.75, baseZ / zoom.cur], tgt, [0, 1, 0]));
 
       gl.bindFramebuffer(gl.FRAMEBUFFER, sceneFBO.fb); gl.viewport(0, 0, sceneFBO.w, sceneFBO.h);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(progScene);
       gl.uniformMatrix4fv(uScene.uMVP, false, mvp); gl.uniform1f(uScene.uTime, elapsed); gl.uniform1f(uScene.uWind, wind); gl.uniform1f(uScene.uIntro, introProg);
-      gl.uniform4f(uScene.uPulse, pulse.wx, pulse.wy, pulse.r * 14, pulse.w); gl.uniform4f(uScene.uTouchForce, ptr.wx, ptr.wy, ptr.vx, ptr.vy);
+      gl.uniform4f(uScene.uPulse, pulse.wx, pulse.wy, pulse.r * 12, pulse.w); gl.uniform4f(uScene.uTouchForce, ptr.wx, ptr.wy, ptr.vx, ptr.vy);
       gl.uniform3fv(uScene.uBarkDark, palCur.barkDark); gl.uniform3fv(uScene.uBarkLit, palCur.barkLit); gl.uniform3fv(uScene.uStone, palCur.stone); gl.uniform3fv(uScene.uTorii, palCur.torii);
       gl.uniform3fv(uScene.uBlossomCore, palCur.blossomCore); gl.uniform3fv(uScene.uBlossomDeep, palCur.blossomDeep); gl.uniform3fv(uScene.uBlossomMid, palCur.blossomMid); gl.uniform3fv(uScene.uBlossomEdge, palCur.blossomEdge);
       gl.uniform3fv(uScene.uStamen, palCur.stamen); gl.uniform3fv(uScene.uMoon, palCur.moon); gl.uniform3fv(uScene.uMoonRim, palCur.moonRim);
@@ -1721,6 +1803,25 @@ body.ui-hidden .author-sign {
         gl.depthMask(false); gl.uniform1f(uScene.uMirror, 1.0); gl.drawElements(gl.TRIANGLES, b.indexCount, gl.UNSIGNED_SHORT, 0); gl.depthMask(true);
       }
 
+      // Draw real 3D animated Koi pair beneath water surface (diamond scales + translucent ribbed fins!)
+      gl.depthMask(false);
+      gl.useProgram(progKoi);
+      gl.bindBuffer(gl.ARRAY_BUFFER, koiVbo); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, koiIbo);
+      gl.enableVertexAttribArray(aKoi.pos); gl.vertexAttribPointer(aKoi.pos, 3, gl.FLOAT, false, 36, 0);
+      gl.enableVertexAttribArray(aKoi.norm); gl.vertexAttribPointer(aKoi.norm, 3, gl.FLOAT, false, 36, 12);
+      gl.enableVertexAttribArray(aKoi.uv); gl.vertexAttribPointer(aKoi.uv, 2, gl.FLOAT, false, 36, 24);
+      gl.enableVertexAttribArray(aKoi.part); gl.vertexAttribPointer(aKoi.part, 1, gl.FLOAT, false, 36, 32);
+      gl.uniformMatrix4fv(uKoi.uMVP, false, mvp); gl.uniform1f(uKoi.uTime, elapsed); gl.uniform1f(uKoi.uIntro, introProg);
+      for (let ki = 0; ki < 2; ki++) {
+        koiAng[ki] += simDt * 0.34; const a = koiAng[ki];
+        const kx = 1.65 + Math.cos(a) * 1.45, kz = 0.25 + Math.sin(a) * 0.85;
+        const heading = Math.atan2(-Math.cos(a) * 0.85, -Math.sin(a) * 1.45);
+        gl.uniform1f(uKoi.uAngle, -heading); gl.uniform3f(uKoi.uCenter, kx, -0.42 - kz * 0.48, kz);
+        gl.uniform1f(uKoi.uScale, ki === 0 ? 0.72 : 0.62); gl.uniform3fv(uKoi.uColor, ki === 0 ? palCur.koiA : palCur.koiB);
+        gl.drawElements(gl.TRIANGLES, mesh.koiMesh.indexCount, gl.UNSIGNED_SHORT, 0);
+      }
+
+      gl.depthMask(true);
       let pn = 0;
       const pushPt = (x, y, z, c, sz) => { if (pn >= MAX_PTS) return; const o = pn * 7; ptData[o] = x; ptData[o + 1] = y; ptData[o + 2] = z; ptData[o + 3] = c[0]; ptData[o + 4] = c[1]; ptData[o + 5] = c[2]; ptData[o + 6] = sz; pn++; };
       if (state.petals) {
@@ -1728,10 +1829,9 @@ body.ui-hidden .author-sign {
           const p = petals[i]; p.ph += simDt * 1.9;
           if (ptr.down) { const dx = ptr.wx - p.x, dy = ptr.wy - p.y, d = Math.hypot(dx, dy) + 0.35; p.x += (dx / d * 2.4 - dy / d * 1.4) * dt; p.y += (dy / d * 2.4 + dx / d * 1.4) * dt; }
           else { p.x += (p.vx + wind * 0.98 + Math.sin(p.ph) * 0.44 + ptr.vx * Math.exp(-Math.hypot(p.x - ptr.wx, p.y - ptr.wy) * 0.4)) * simDt; p.y += p.vy * simDt; }
-          if (p.y < -0.14 || p.x > 8.9 || p.x < -8.9) { if (p.y < -0.14 && Math.random() < 0.025) addRipple(Math.max(0.1, Math.min(0.9, p.x / 12 + 0.5)), 0.78, 0.35); petals[i] = mkPetal(false); }
+          if (p.y < -0.14 || p.x > 8.9 || p.x < -8.9) { if (p.y < -0.14 && Math.random() < 0.025) addRipple(Math.max(0.1, Math.min(0.9, p.x / 10 + 0.5)), 0.78, 0.35); petals[i] = mkPetal(false); }
           const pc = i % 3 === 0 ? palCur.blossomEdge : palCur.blossomMid;
           pushPt(p.x, p.y, p.z, pc, p.sz * introProg);
-          if (p.y < 1.1) pushPt(p.x, -p.y * 0.62, p.z, pc, p.sz * 0.58 * introProg);
         }
       }
       if (state.fireflies) {
@@ -1739,35 +1839,15 @@ body.ui-hidden .author-sign {
           const f = flies[i]; f.ph += simDt * f.sp;
           if (ptr.down) { f.x += (ptr.wx - f.x) * dt * 2.5; f.y += (ptr.wy - f.y) * dt * 2.5; }
           const br = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(f.ph * 2.3), 2.0);
-          pushPt(f.x + Math.sin(f.ph * 0.7) * 0.65, f.y + Math.cos(f.ph * 0.9) * 0.45, f.z, [palCur.stamen[0] * br, palCur.stamen[1] * br, palCur.stamen[2] * br], 3.3 * introProg);
-        }
-      }
-      // Sculpted glowing pair of koi fish with undulating spine, pectoral fins & flowing veil tail!
-      for (let ki = 0; ki < 2; ki++) {
-        koiAng[ki] += simDt * 0.36; const kc = ki === 0 ? palCur.koiA : palCur.koiB;
-        for (let seg = 0; seg < 22; seg++) {
-          const st = seg / 21, a = koiAng[ki] - seg * 0.068, wave = Math.sin(elapsed * 5.6 - seg * 0.52 + ki * 2.1) * st * st * 0.22;
-          const kx = 1.95 + Math.cos(a) * (1.92 + wave), kz = 0.35 + Math.sin(a) * 0.98, fade = (1 - st * 0.78) * 0.92 * introProg;
-          const sz = seg < 3 ? 2.6 : seg < 8 ? 3.8 : seg < 16 ? 3.4 - st * 1.4 : 2.6 + (seg - 16) * 0.16;
-          pushPt(kx, -0.34 - kz * 0.52, kz, [kc[0] * fade, kc[1] * fade, kc[2] * fade], sz);
-          if (seg === 5 || seg === 6) {
-            const nx = -Math.sin(a), nz = Math.cos(a);
-            pushPt(kx + nx * 0.24, -0.34 - (kz + nz * 0.24) * 0.52, kz + nz * 0.24, [kc[0] * fade * 0.75, kc[1] * fade * 0.75, kc[2] * fade * 0.75], 2.1);
-            pushPt(kx - nx * 0.24, -0.34 - (kz - nz * 0.24) * 0.52, kz - nz * 0.24, [kc[0] * fade * 0.75, kc[1] * fade * 0.75, kc[2] * fade * 0.75], 2.1);
-          }
-          if (seg > 17) {
-            const nx = -Math.sin(a) * (seg - 16) * 0.06, nz = Math.cos(a) * (seg - 16) * 0.06;
-            pushPt(kx + nx, -0.34 - (kz + nz) * 0.52, kz + nz, [kc[0] * fade * 0.6, kc[1] * fade * 0.6, kc[2] * fade * 0.6], 1.9);
-            pushPt(kx - nx, -0.34 - (kz - nz) * 0.52, kz - nz, [kc[0] * fade * 0.6, kc[1] * fade * 0.6, kc[2] * fade * 0.6], 1.9);
-          }
+          pushPt(f.x + Math.sin(f.ph * 0.7) * 0.65, f.y + Math.cos(f.ph * 0.9) * 0.45, f.z, [palCur.stamen[0] * br, palCur.stamen[1] * br, palCur.stamen[2] * br], 3.1 * introProg);
         }
       }
       if (!red && state.stars) {
         shootTimer -= dt;
-        if (!shoot && shootTimer <= 0) { shoot = { x: -4.5 + Math.random() * 5, y: 5.9, z: -2.6, vx: 6.6, vy: -2.1, life: 1 }; shootTimer = 8.5 + Math.random() * 9; }
+        if (!shoot && shootTimer <= 0) { shoot = { x: -4.2 + Math.random() * 4.5, y: 5.8, z: -2.6, vx: 6.6, vy: -2.1, life: 1 }; shootTimer = 8.5 + Math.random() * 9; }
         if (shoot) {
           shoot.x += shoot.vx * dt; shoot.y += shoot.vy * dt; shoot.life -= dt * 1.05;
-          for (let k = 0; k < 12; k++) { const sA = shoot.life * (1 - k * 0.085); pushPt(shoot.x - shoot.vx * k * 0.032, shoot.y - shoot.vy * k * 0.032, shoot.z, [palCur.star[0] * sA * 1.6, palCur.star[1] * sA * 1.6, palCur.star[2] * sA * 1.6], 3.4 - k * 0.2); }
+          for (let k = 0; k < 12; k++) { const sA = shoot.life * (1 - k * 0.085); pushPt(shoot.x - shoot.vx * k * 0.032, shoot.y - shoot.vy * k * 0.032, shoot.z, [palCur.star[0] * sA * 1.6, palCur.star[1] * sA * 1.6, palCur.star[2] * sA * 1.6], 3.2 - k * 0.2); }
           if (shoot.life <= 0) shoot = null;
         }
       }
@@ -1779,7 +1859,7 @@ body.ui-hidden .author-sign {
       }
       if (pn > 0) {
         gl.depthMask(false); gl.useProgram(progPts); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-        gl.uniformMatrix4fv(uPts.uMVP, false, mvp); gl.uniform1f(uPts.uScale, sceneFBO.h * 0.044);
+        gl.uniformMatrix4fv(uPts.uMVP, false, mvp); gl.uniform1f(uPts.uScale, sceneFBO.h * 0.038);
         gl.bindBuffer(gl.ARRAY_BUFFER, ptBuf); gl.bufferData(gl.ARRAY_BUFFER, ptData.subarray(0, pn * 7), gl.DYNAMIC_DRAW);
         gl.enableVertexAttribArray(aPts.pos); gl.vertexAttribPointer(aPts.pos, 3, gl.FLOAT, false, 28, 0);
         gl.enableVertexAttribArray(aPts.col); gl.vertexAttribPointer(aPts.col, 3, gl.FLOAT, false, 28, 12);
@@ -1796,7 +1876,6 @@ body.ui-hidden .author-sign {
       gl.uniform1f(uAscii.uMoonX, projX(mvp, mesh.moonPos));
       gl.uniform1f(uAscii.uLant1X, projX(mvp, [mesh.lanterns[0].x, 0.35, mesh.lanterns[0].z]));
       gl.uniform1f(uAscii.uLant2X, projX(mvp, [mesh.lanterns[1].x, 0.24, mesh.lanterns[1].z]));
-      gl.uniform1f(uAscii.uLant3X, projX(mvp, [mesh.lanterns[2].x, 0.18, mesh.lanterns[2].z]));
       gl.uniform3fv(uAscii.uSkyTop, palCur.skyTop); gl.uniform3fv(uAscii.uSkyHorizon, palCur.skyHorizon); gl.uniform3fv(uAscii.uWaterDeep, palCur.waterDeep);
       gl.uniform3fv(uAscii.uMoonRim, palCur.moonRim); gl.uniform3fv(uAscii.uLanternGlow, palCur.lanternGlow); gl.uniform3fv(uAscii.uStarCol, palCur.star);
       gl.uniform2f(uAscii.uPointer, ptr.active ? ptr.x : -1, ptr.active ? 1 - ptr.y : -1); gl.uniform4f(uAscii.uPulse, pulse.x, pulse.y, pulse.r, pulse.w);
@@ -1805,10 +1884,10 @@ body.ui-hidden .author-sign {
 
       gl.useProgram(progBlur);
       gl.bindFramebuffer(gl.FRAMEBUFFER, bT1.fb); gl.viewport(0, 0, bT1.w, bT1.h); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, asciiFBO.tex); gl.uniform1i(uBlur.uTex, 0);
-      gl.uniform2f(uBlur.uDir, 1.3 / bT1.w, 0); gl.uniform1f(uBlur.uExtract, 1.0); drawQuad(aQB);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, bT2.fb); gl.bindTexture(gl.TEXTURE_2D, bT1.tex); gl.uniform2f(uBlur.uDir, 0, 1.3 / bT1.h); gl.uniform1f(uBlur.uExtract, 0.0); drawQuad(aQB);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, bW1.fb); gl.viewport(0, 0, bW1.w, bW1.h); gl.bindTexture(gl.TEXTURE_2D, bT2.tex); gl.uniform2f(uBlur.uDir, 2.5 / bW1.w, 0); drawQuad(aQB);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, bW2.fb); gl.bindTexture(gl.TEXTURE_2D, bW1.tex); gl.uniform2f(uBlur.uDir, 0, 2.5 / bW1.h); drawQuad(aQB);
+      gl.uniform2f(uBlur.uDir, 1.2 / bT1.w, 0); gl.uniform1f(uBlur.uExtract, 1.0); drawQuad(aQB);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bT2.fb); gl.bindTexture(gl.TEXTURE_2D, bT1.tex); gl.uniform2f(uBlur.uDir, 0, 1.2 / bT1.h); gl.uniform1f(uBlur.uExtract, 0.0); drawQuad(aQB);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bW1.fb); gl.viewport(0, 0, bW1.w, bW1.h); gl.bindTexture(gl.TEXTURE_2D, bT2.tex); gl.uniform2f(uBlur.uDir, 2.2 / bW1.w, 0); drawQuad(aQB);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bW2.fb); gl.bindTexture(gl.TEXTURE_2D, bW1.tex); gl.uniform2f(uBlur.uDir, 0, 2.2 / bW1.h); drawQuad(aQB);
 
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.useProgram(progComp);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, asciiFBO.tex); gl.uniform1i(uComp.uAscii, 0);
@@ -1822,8 +1901,8 @@ body.ui-hidden .author-sign {
     const setPtr = (cx, cy) => {
       const r = canvas.getBoundingClientRect(), nx = (cx - r.left) / Math.max(1, r.width), ny = (cy - r.top) / Math.max(1, r.height);
       if (ptr.active) { ptr.vx = (nx - ptr.x) * 28; ptr.vy = (ptr.y - ny) * 28; }
-      ptr.x = nx; ptr.y = ny; ptr.wx = (nx - 0.5) * 12.2; ptr.wy = (0.7 - ny) * 6.9; ptr.active = true;
-      if (ny > 0.65 && Math.random() < 0.25) addRipple(nx, ny, 0.58);
+      ptr.x = nx; ptr.y = ny; ptr.wx = (nx - 0.5) * 10.6; ptr.wy = (0.68 - ny) * 6.2; ptr.active = true;
+      if (ny > 0.64 && Math.random() < 0.25) addRipple(nx, ny, 0.58);
     };
 
     return {
@@ -1832,21 +1911,22 @@ body.ui-hidden .author-sign {
       resize() { resize(false); },
       replayIntro() { introElapsed = 0; },
       triggerCenterBurst() { burst(0.48, 0.40, 96); },
+      adjustZoom(delta) { zoom.tgt = Math.max(0.82, Math.min(2.25, zoom.tgt * delta)); },
       pointerMove: setPtr,
-      pointerDown(cx, cy) { setPtr(cx, cy); ptr.down = true; ptr.holdSec = 0; burst(ptr.x, ptr.y, 82); },
-      pointerUp() { if (ptr.down) { burst(ptr.x, ptr.y, Math.round(40 + ptr.holdSec * 42)); ptr.down = false; ptr.holdSec = 0; } },
+      pointerDown(cx, cy) { setPtr(cx, cy); ptr.down = true; ptr.holdSec = 0; burst(ptr.x, ptr.y, 78); },
+      pointerUp() { if (ptr.down) { burst(ptr.x, ptr.y, Math.round(38 + ptr.holdSec * 40)); ptr.down = false; ptr.holdSec = 0; } },
       pointerLeave() { ptr.active = false; ptr.down = false; ptr.holdSec = 0; }
     };
   }
-  window.SakuraV5.Renderer = { create: createRenderer };
+  window.SakuraV6.Renderer = { create: createRenderer };
 })();
 
 
 /* === js/app.js === */
 /* App controller for Sakura v4 (hold-vortex, drag wind, water ripples, safe WebGL init) */
 (function () {
-  const STORAGE_KEY = 'sakura-ascii-v5-settings';
-  const DEFAULTS = { palette: 'ink', density: 135, speed: 1.0, wind: 42, glow: 90, petals: true, fireflies: true, stars: true, message: '' };
+  const STORAGE_KEY = 'sakura-ascii-v6-settings';
+  const DEFAULTS = { palette: 'ink', density: 115, speed: 1.0, wind: 42, glow: 90, petals: true, fireflies: true, stars: true, message: '' };
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function loadState() {
@@ -1854,7 +1934,7 @@ body.ui-hidden .author-sign {
     try {
       const sv = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (sv && typeof sv === 'object') {
-        if (window.SakuraV5.Palettes.MAP[sv.palette]) s.palette = sv.palette;
+        if (window.SakuraV6.Palettes.MAP[sv.palette]) s.palette = sv.palette;
         if (typeof sv.density === 'number') s.density = Math.max(60, Math.min(160, sv.density));
         if (typeof sv.speed === 'number') s.speed = Math.max(0.2, Math.min(2.0, sv.speed));
         if (typeof sv.wind === 'number') s.wind = Math.max(0, Math.min(100, sv.wind));
@@ -1934,6 +2014,26 @@ body.ui-hidden .author-sign {
       if (renderer) renderer.pointerDown(e.clientX, e.clientY);
     }, { passive: true });
 
+
+    let pinchDist = 0;
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      if (renderer && renderer.adjustZoom) renderer.adjustZoom(e.deltaY < 0 ? 1.12 : 0.89);
+    }, { passive: false });
+    canvas.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) {
+        pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      }
+    }, { passive: true });
+    canvas.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 2 && pinchDist > 0) {
+        const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        if (renderer && renderer.adjustZoom) renderer.adjustZoom(d / pinchDist);
+        pinchDist = d;
+      }
+    }, { passive: true });
+    canvas.addEventListener("touchend", () => { pinchDist = 0; }, { passive: true });
+
     window.addEventListener('keydown', (e) => {
       const tag = document.activeElement && document.activeElement.tagName;
       if (e.key === 'Escape') { if (document.body.classList.contains('ui-hidden')) setUiHidden(false); else if (settingsDrawer.classList.contains('is-open')) setDrawerOpen(false); return; }
@@ -1948,10 +2048,10 @@ body.ui-hidden .author-sign {
     if (motionQuery.addEventListener) motionQuery.addEventListener('change', (e) => { state.reducedMotion = e.matches; });
 
     syncControls();
-    window.SakuraV5.Palettes.applyCSS(window.SakuraV5.Palettes.MAP[state.palette] || window.SakuraV5.Palettes.MAP.ink);
+    window.SakuraV6.Palettes.applyCSS(window.SakuraV6.Palettes.MAP[state.palette] || window.SakuraV6.Palettes.MAP.ink);
 
     try {
-      renderer = window.SakuraV5.Renderer.create(canvas, msgCanvas, () => state);
+      renderer = window.SakuraV6.Renderer.create(canvas, msgCanvas, () => state);
       if (!renderer) { introCaption.querySelector('.intro-line').textContent = 'WebGL недоступен в этом браузере.'; return; }
       renderer.start();
     } catch (err) {
